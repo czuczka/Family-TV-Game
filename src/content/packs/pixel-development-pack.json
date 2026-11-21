@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "pixel-development",
+  "titleHu": "Pixeltipp fejlesztői csomag",
+  "questions": [
+    {
+      "id": "pixel-ananasz",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "easy",
+      "tags": ["development", "etel"],
+      "imageAssetId": "pixel-ananasz-kep",
+      "answerHu": "Ananász",
+      "aliasesHu": ["egy ananász"],
+      "categoryHu": "Étel"
+    },
+    {
+      "id": "pixel-holegballon",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "easy",
+      "tags": ["development", "jarmu"],
+      "imageAssetId": "pixel-holegballon-kep",
+      "answerHu": "Hőlégballon",
+      "aliasesHu": ["léggömb"],
+      "categoryHu": "Jármű"
+    },
+    {
+      "id": "pixel-bagoly",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "easy",
+      "tags": ["development", "allat"],
+      "imageAssetId": "pixel-bagoly-kep",
+      "answerHu": "Bagoly",
+      "aliasesHu": ["egy bagoly"],
+      "categoryHu": "Állat"
+    },
+    {
+      "id": "pixel-vilagitotorony",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "epulet"],
+      "imageAssetId": "pixel-vilagitotorony-kep",
+      "answerHu": "Világítótorony",
+      "aliasesHu": ["egy világítótorony"],
+      "categoryHu": "Épület"
+    },
+    {
+      "id": "pixel-kerekpar",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "easy",
+      "tags": ["development", "jarmu"],
+      "imageAssetId": "pixel-kerekpar-kep",
+      "answerHu": "Kerékpár",
+      "aliasesHu": ["bicikli", "bringa"],
+      "categoryHu": "Jármű"
+    },
+    {
+      "id": "pixel-napraforgo",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "easy",
+      "tags": ["development", "noveny"],
+      "imageAssetId": "pixel-napraforgo-kep",
+      "answerHu": "Napraforgó",
+      "aliasesHu": ["egy napraforgó"],
+      "categoryHu": "Növény"
+    }
+  ],
+  "assets": [
+    {
+      "id": "pixel-ananasz-kep",
+      "path": "assets/pixel/ananasz.svg",
+      "altHu": "Színes rajz a Pixeltipp játékhoz",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    },
+    {
+      "id": "pixel-holegballon-kep",
+      "path": "assets/pixel/holegballon.svg",
+      "altHu": "Színes rajz a Pixeltipp játékhoz",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    },
+    {
+      "id": "pixel-bagoly-kep",
+      "path": "assets/pixel/bagoly.svg",
+      "altHu": "Színes rajz a Pixeltipp játékhoz",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    },
+    {
+      "id": "pixel-vilagitotorony-kep",
+      "path": "assets/pixel/vilagitotorony.svg",
+      "altHu": "Színes rajz a Pixeltipp játékhoz",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    },
+    {
+      "id": "pixel-kerekpar-kep",
+      "path": "assets/pixel/kerekpar.svg",
+      "altHu": "Színes rajz a Pixeltipp játékhoz",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    },
+    {
+      "id": "pixel-napraforgo-kep",
+      "path": "assets/pixel/napraforgo.svg",
+      "altHu": "Színes rajz a Pixeltipp játékhoz",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    }
+  ]
+}

@@ -19,6 +19,10 @@ export default defineConfig({
       name: 'tv-1080p',
       use: { ...devices['Desktop Chrome HiDPI'], viewport: { width: 1920, height: 1080 } },
     },
+    {
+      name: 'tv-1366',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1366, height: 768 } },
+    },
   ],
   webServer: {
     command: 'npm run preview -- --host 127.0.0.1',

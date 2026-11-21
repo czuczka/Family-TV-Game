@@ -11,6 +11,8 @@
   --color-coral: #ff6b6b;
   --color-mint: #65e0c2;
   --color-blue: #6ea8fe;
+  --color-danger: #ff7373;
+  --color-ink: #111632;
   --border-soft: rgba(255, 255, 255, 0.16);
   --shadow-stage: 0 2rem 6rem rgba(0, 0, 0, 0.42);
   --shadow-card: 0 0.8rem 2rem rgba(3, 5, 19, 0.28);

@@ -1,9 +1,22 @@
 # A Nagy Családi Vetélkedő
 
-Magyar nyelvű, egyetlen eszközön játszható, tévés családi vetélkedő. A projekt jelenleg a
-**0. mérföldkőnél** tart: a fejlesztési alapok, a TV-képernyőre tervezett kezdőképernyő, a
-tartalmi sémák és a tesztkörnyezet kész. Játszható fordulók szándékosan még nincsenek; ezek a
-későbbi mérföldkövek részei.
+Magyar nyelvű, egyetlen eszközön játszható, tévés családi vetélkedő. A projekt jelenleg az
+**1. mérföldkőnél** tart: a teljes, ötkörös Pixeltipp játékmenet közös vagy kétcsapatos módban
+játszható. A többi minijáték szándékosan még nincs bekapcsolva.
+
+## Jelenlegi játékmenet
+
+- Öt, ismétlés nélküli Pixeltipp-forduló hat eredeti, helyi képből.
+- Közös játék pontok nélkül, vagy két csapat opcionális kézi pontozással.
+- Fokozatos, valódi canvas-pixelesítés és bármikor kérhető megfejtés.
+- Szünet, körkihagyás, kilépési megerősítés, 50/100 pontos díjazás és visszavonás.
+- Automatikus helyi mentés; frissítés után a játék biztonságosan szüneteltetve folytatható.
+- A játékhoz csak egy TV-re kötött böngésző kell; a család szóban tippel.
+
+Billentyűzet játék közben:
+
+- `Szóköz` – az adott képernyő fő művelete (kezdés, élesítés, tovább)
+- `Esc` – szünet vagy folytatás; nyitott kilépési ablak bezárása
 
 ## Követelmények
 
@@ -63,11 +76,13 @@ egyben futtatja; a Playwright teszt külön parancs marad.
 ```text
 src/app/                 alkalmazásváz és képernyők
 src/content/             tartalmi sémák, betöltés és fixture csomag
+src/engine/              seeded ütemezés, session reducer és pontozás
 src/games/               a 11 minijáték nyilvántartási váza
 src/services/            böngésző- és eszközszolgáltatások
 src/styles/              design tokenek és TV-first elrendezés
 tests/unit/              unit- és React komponens-tesztek
-tests/e2e/               Playwright smoke tesztek
+public/assets/pixel/      eredeti, helyi Pixeltipp SVG-k
+tests/e2e/               Playwright smoke és teljes ötkörös tesztek
 ```
 
 A Vite `base: './'` beállítása és a `resolveAssetPath` segédfüggvény alkönyvtárba telepített

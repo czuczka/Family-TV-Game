@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title">
+  <title id="title">Eredeti színes illusztráció</title>
+  <defs><linearGradient id="sky" y2="1"><stop stop-color="#243c7a"/><stop offset="1" stop-color="#ee9d80"/></linearGradient></defs>
+  <rect width="1200" height="675" fill="url(#sky)"/><path d="M0 520q130-50 260 0t260 0 260 0 260 0 160 0v155H0z" fill="#175f83"/><path d="M0 575q120-34 240 0t240 0 240 0 240 0 240 0" fill="none" stroke="#9bd9e9" stroke-width="14"/>
+  <g transform="translate(600 365)">
+    <path d="M-105 215L-70-120H70l105 335z" fill="#f6f1dc" stroke="#5d3440" stroke-width="16"/>
+    <path d="M-79-30H91l28 82H-87zM-98 84h235l27 88H-108z" fill="#e45050"/>
+    <path d="M-105-120h210v-86h-210z" fill="#ffe68f" stroke="#5d3440" stroke-width="16"/>
+    <path d="M-145-206h290L0-292z" fill="#cf3f4e" stroke="#5d3440" stroke-width="16" stroke-linejoin="round"/>
+    <path d="M-105-165H105" stroke="#7e532f" stroke-width="11"/><rect x="-22" y="120" width="54" height="95" rx="8" fill="#25456d"/>
+    <path d="M-105-160L-500-45v-95l395-66zM105-160l500 130v-100l-500-76z" fill="#ffe8a1" opacity=".55"/>
+  </g>
+</svg>

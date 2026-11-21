@@ -8,7 +8,13 @@ const experienceHighlights = [
   },
 ];
 
-export function HomeScreen() {
+type HomeScreenProps = Readonly<{
+  canResume?: boolean;
+  onResume?: () => void;
+  onStart?: () => void;
+}>;
+
+export function HomeScreen({ canResume = false, onResume, onStart }: HomeScreenProps) {
   return (
     <section className="tv-stage" aria-labelledby="home-title">
       <div className="ambient-shape ambient-shape--one" aria-hidden="true" />
@@ -31,6 +37,17 @@ export function HomeScreen() {
         <p className="lead">
           Vidám, beszélgetős játékélmény, amelyhez mindössze egyetlen képernyő kell.
         </p>
+
+        <div className="home-actions">
+          <button className="primary-button" type="button" onClick={onStart}>
+            Játék indítása
+          </button>
+          {canResume ? (
+            <button className="secondary-button" type="button" onClick={onResume}>
+              Folytatás
+            </button>
+          ) : null}
+        </div>
 
         <div className="highlight-grid" aria-label="A játék fő jellemzői">
           {experienceHighlights.map((highlight) => (

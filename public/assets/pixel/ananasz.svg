@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title">
+  <title id="title">Eredeti színes illusztráció</title>
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#77d7c8"/><stop offset="1" stop-color="#1b7697"/></linearGradient></defs>
+  <rect width="1200" height="675" fill="url(#bg)"/><circle cx="1040" cy="115" r="72" fill="#ffe28a" opacity=".8"/>
+  <g transform="translate(600 355)">
+    <path d="M-15-155C-90-220-105-285-78-305c40 25 72 62 92 112-5-76 12-137 48-165 26 51 23 111-4 179 39-58 84-91 123-92 2 49-37 100-112 153z" fill="#2f9b57" stroke="#17643a" stroke-width="16" stroke-linejoin="round"/>
+    <path d="M-155-105C-208 5-180 208 0 250c180-42 208-245 155-355-42-84-268-84-310 0z" fill="#f8bd2b" stroke="#9c6619" stroke-width="18"/>
+    <g stroke="#c47c18" stroke-width="13" opacity=".9"><path d="M-125-50L115 175M-150 35L70 240M-90-105L150 120"/><path d="M125-50L-115 175M150 35L-70 240M90-105L-150 120"/></g>
+  </g>
+  <ellipse cx="600" cy="616" rx="235" ry="28" fill="#073c55" opacity=".3"/>
+</svg>
