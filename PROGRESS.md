@@ -5,7 +5,7 @@ Current boundary: **Milestone 1 complete; Milestone 2 not started.**
 
 ## Completed in Milestone 1
 
-- Added a concrete, checked-off implementation plan in `MILESTONE-1-PLAN.md`.
+- Added a project-wide implementation roadmap for Milestones 0–7 in `MILESTONES.md`.
 - Added six original local SVG subjects and a validated Pixeltipp development pack. Neutral
   pre-reveal asset text does not disclose answers; all asset credits and ownership are recorded.
 - Added deterministic seeded scheduling for five unique questions selected from six eligible

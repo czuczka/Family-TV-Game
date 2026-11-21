@@ -87,5 +87,5 @@ tests/e2e/               Playwright smoke és teljes ötkörös tesztek
 
 A Vite `base: './'` beállítása és a `resolveAssetPath` segédfüggvény alkönyvtárba telepített
 statikus builddel is kompatibilis eszközútvonalakat ad. A részletes termékterv a [PLAN.md](PLAN.md),
-az aktuális állapot és valóban lefuttatott ellenőrzések a [PROGRESS.md](PROGRESS.md) fájlban
-találhatók.
+a végrehajtási sorrend a [MILESTONES.md](MILESTONES.md), az aktuális állapot és valóban lefuttatott
+ellenőrzések pedig a [PROGRESS.md](PROGRESS.md) fájlban találhatók.
