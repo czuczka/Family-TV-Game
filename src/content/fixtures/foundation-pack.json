@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "foundation-fixture",
+  "titleHu": "Alapozó tesztcsomag",
+  "questions": [
+    {
+      "id": "fixture-triangle",
+      "gameId": "truth",
+      "promptHu": "Döntsétek el együtt!",
+      "difficulty": "easy",
+      "tags": ["fixture"],
+      "claimHu": "Minden háromszögnek négy oldala van.",
+      "isTrue": false,
+      "explanationHu": "A háromszögnek három oldala van."
+    },
+    {
+      "id": "fixture-friendly-alien",
+      "gameId": "family_vote",
+      "promptHu": "Mutassatok rá egyszerre valakire!",
+      "difficulty": "easy",
+      "tags": ["fixture"],
+      "scenarioHu": "Ki barátkozna össze először egy földönkívülivel?"
+    }
+  ],
+  "assets": []
+}

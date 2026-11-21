@@ -1,0 +1,5 @@
+import foundationPackData from './fixtures/foundation-pack.json';
+import { parseQuestionPack } from './packLoader';
+
+/** Validation happens as soon as bundled content enters the application boundary. */
+export const foundationFixturePack = parseQuestionPack(foundationPackData);

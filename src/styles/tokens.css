@@ -1,0 +1,32 @@
+:root {
+  color-scheme: dark;
+  --color-bg-deep: #080b1f;
+  --color-bg: #111632;
+  --color-surface: rgba(31, 39, 82, 0.78);
+  --color-surface-strong: #252e63;
+  --color-text: #fffdf8;
+  --color-text-muted: #c8cae2;
+  --color-accent: #ffd447;
+  --color-accent-strong: #ffb703;
+  --color-coral: #ff6b6b;
+  --color-mint: #65e0c2;
+  --color-blue: #6ea8fe;
+  --border-soft: rgba(255, 255, 255, 0.16);
+  --shadow-stage: 0 2rem 6rem rgba(0, 0, 0, 0.42);
+  --shadow-card: 0 0.8rem 2rem rgba(3, 5, 19, 0.28);
+  --radius-sm: 0.75rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 2rem;
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --stage-inline: clamp(1.25rem, 4vw, 5rem);
+  --font-display: 'Arial Black', 'Aptos Display', 'Segoe UI', sans-serif;
+  --font-body: 'Aptos', 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
