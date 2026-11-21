@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties, type FormEvent } from 'react';
 import { getPixelAsset, pixelQuestions } from '../content/pixelContent';
 import {
   DEFAULT_REVEAL_STAGES,
@@ -8,6 +8,7 @@ import {
   type SessionState,
 } from '../engine/session';
 import { PixelCanvas } from '../games/pixel/PixelCanvas';
+import { isAcceptedPixelGuess } from '../games/pixel/guessMatcher';
 
 type SessionScreenProps = Readonly<{
   state: SessionState;
@@ -153,6 +154,11 @@ export function SessionScreen({ state, dispatch, onExit, onPlayAgain }: SessionS
                     ? `Javasolt érték ezen a szinten: ${suggestedPoints} pont`
                     : 'Szép találat! A következő kört ti indítjátok.'}
                 </p>
+                {round.guessAccepted && round.guess ? (
+                  <p className="accepted-guess">
+                    Elfogadott tipp: <strong>„{round.guess}”</strong>
+                  </p>
+                ) : null}
                 {state.phase === 'scoring' ? (
                   <ScoringPanel state={state} dispatch={dispatch} />
                 ) : null}
@@ -164,6 +170,12 @@ export function SessionScreen({ state, dispatch, onExit, onPlayAgain }: SessionS
                 <p>
                   Beszéljétek meg hangosan, majd kérjetek élesebb képet vagy fedjétek fel a választ.
                 </p>
+                <GuessForm
+                  answerHu={question.answerHu}
+                  aliasesHu={question.aliasesHu}
+                  round={round}
+                  dispatch={dispatch}
+                />
                 <div className="stage-meter">
                   <span>Részletesség</span>
                   <strong>
@@ -231,6 +243,57 @@ export function SessionScreen({ state, dispatch, onExit, onPlayAgain }: SessionS
         </div>
       ) : null}
     </section>
+  );
+}
+
+function GuessForm({
+  answerHu,
+  aliasesHu,
+  round,
+  dispatch,
+}: Readonly<{
+  answerHu: string;
+  aliasesHu: readonly string[];
+  round: SessionState['rounds'][number];
+  dispatch: (action: SessionAction) => void;
+}>) {
+  const submitGuess = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const input = form.elements.namedItem('pixel-guess');
+    if (!(input instanceof HTMLInputElement)) return;
+    const guess = input.value.trim();
+    if (!guess) return;
+
+    dispatch({
+      type: 'SUBMIT_GUESS',
+      guess,
+      accepted: isAcceptedPixelGuess(guess, [answerHu, ...aliasesHu]),
+    });
+    input.select();
+  };
+
+  return (
+    <form className="guess-form" onSubmit={submitGuess}>
+      <label htmlFor="pixel-guess">Írjátok be a tippet, ha szeretnétek</label>
+      <div className="guess-row">
+        <input
+          id="pixel-guess"
+          name="pixel-guess"
+          type="text"
+          maxLength={80}
+          autoComplete="off"
+          placeholder="Például: bicikli"
+          aria-describedby={round.guess && !round.guessAccepted ? 'guess-feedback' : undefined}
+        />
+        <button type="submit">Tipp</button>
+      </div>
+      {round.guess && !round.guessAccepted ? (
+        <p className="guess-feedback" id="guess-feedback" role="status">
+          Ez még nem talált. Próbáljátok újra, vagy kérjetek élesebb képet!
+        </p>
+      ) : null}
+    </form>
   );
 }
 

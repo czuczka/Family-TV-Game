@@ -9,6 +9,8 @@ játszható. A többi minijáték szándékosan még nincs bekapcsolva.
 - Öt, ismétlés nélküli Pixeltipp-forduló hat eredeti, helyi képből.
 - Közös játék pontok nélkül, vagy két csapat opcionális kézi pontozással.
 - Fokozatos, valódi canvas-pixelesítés és bármikor kérhető megfejtés.
+- Opcionális közös tippmező, amely elfogadja az ékezet nélküli alakokat, megadott rokon
+  válaszokat és kisebb elgépeléseket is.
 - Szünet, körkihagyás, kilépési megerősítés, 50/100 pontos díjazás és visszavonás.
 - Automatikus helyi mentés; frissítés után a játék biztonságosan szüneteltetve folytatható.
 - A játékhoz csak egy TV-re kötött böngésző kell; a család szóban tippel.

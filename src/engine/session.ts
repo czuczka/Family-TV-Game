@@ -22,6 +22,8 @@ export type SessionSettings = Readonly<{
 export type RoundProgress = Readonly<{
   questionId: string;
   stageIndex: number;
+  guess: string | null;
+  guessAccepted: boolean;
   skipped: boolean;
   completed: boolean;
 }>;
@@ -50,6 +52,7 @@ export type SessionState = Readonly<{
 export type SessionAction =
   | { type: 'START_ROUND' }
   | { type: 'ADVANCE_STAGE'; stageCount: number }
+  | { type: 'SUBMIT_GUESS'; guess: string; accepted: boolean }
   | { type: 'REVEAL' }
   | { type: 'OPEN_SCORING' }
   | { type: 'AWARD_POINTS'; recipientId: string; points: 50 | 100 }
@@ -81,6 +84,8 @@ export function createSession(
     rounds: schedule.map((questionId) => ({
       questionId,
       stageIndex: 0,
+      guess: null,
+      guessAccepted: false,
       skipped: false,
       completed: false,
     })),
@@ -117,6 +122,18 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
         ...round,
         stageIndex: Math.min(round.stageIndex + 1, Math.max(0, action.stageCount - 1)),
       }));
+
+    case 'SUBMIT_GUESS': {
+      if (state.phase !== 'challenge' || state.paused) return state;
+      const guess = action.guess.trim().slice(0, 80);
+      if (!guess) return state;
+      const guessed = updateCurrentRound(state, (round) => ({
+        ...round,
+        guess,
+        guessAccepted: action.accepted,
+      }));
+      return action.accepted ? { ...guessed, phase: 'reveal' } : guessed;
+    }
 
     case 'REVEAL':
       return state.phase === 'challenge' && !state.paused ? { ...state, phase: 'reveal' } : state;

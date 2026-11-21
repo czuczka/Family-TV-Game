@@ -24,6 +24,8 @@ const sessionStateSchema = z.object({
       z.object({
         questionId: z.string().min(1),
         stageIndex: z.number().int().nonnegative(),
+        guess: z.string().nullable().default(null),
+        guessAccepted: z.boolean().default(false),
         skipped: z.boolean(),
         completed: z.boolean(),
       }),

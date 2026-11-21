@@ -44,6 +44,28 @@ describe('sessionReducer', () => {
     expect(getScore(state, 'team-one')).toBe(0);
   });
 
+  it('records guesses and reveals only an accepted guess', () => {
+    let state = createSession(teamSettings, pixelQuestions, 10, 'test-session');
+    state = sessionReducer(state, { type: 'START_ROUND' });
+    state = sessionReducer(state, {
+      type: 'SUBMIT_GUESS',
+      guess: 'rossz tipp',
+      accepted: false,
+    });
+
+    expect(state.phase).toBe('challenge');
+    expect(state.rounds[0].guess).toBe('rossz tipp');
+    expect(state.rounds[0].guessAccepted).toBe(false);
+
+    state = sessionReducer(state, {
+      type: 'SUBMIT_GUESS',
+      guess: 'bicigli',
+      accepted: true,
+    });
+    expect(state.phase).toBe('reveal');
+    expect(state.rounds[0].guessAccepted).toBe(true);
+  });
+
   it('completes exactly five rounds and reaches the summary', () => {
     let state = createSession(teamSettings, pixelQuestions, 10, 'test-session');
 

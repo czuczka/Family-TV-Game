@@ -18,6 +18,9 @@ Current boundary: **Milestone 1 complete; Milestone 2 not started.**
   point-free progression and undo of the latest award.
 - Added real canvas downsampling with image smoothing disabled during pixel scaling. The original
   image is drawn only after reveal.
+- Added an optional shared Pixeltipp guess field. Matching ignores case, Hungarian accents,
+  punctuation and spacing, accepts declared aliases, and tolerates conservative edit-distance
+  spelling mistakes. Wrong guesses provide neutral feedback without revealing the answer.
 - Added visible same-screen host controls for starting, sharpening, revealing, skipping, pausing,
   exiting, scoring and advancing. No second device or hidden answer screen is used.
 - Added contextual `Space` and `Esc` keyboard controls with repeat and form-input guards.
@@ -31,14 +34,14 @@ Current boundary: **Milestone 1 complete; Milestone 2 not started.**
 
 - `npm run lint` — passed with no ESLint errors or warnings.
 - `npm run format:check` — passed.
-- `npm run test` — passed; 8 test files and 15 tests passed.
+- `npm run test` — passed; 9 test files and 21 tests passed.
 - `npm run build` — passed; TypeScript and Vite production build completed.
-- `npm run test:e2e` — passed; 9 Playwright tests passed across 1280×720, 1366×768 and
+- `npm run test:e2e` — passed; 12 Playwright tests passed across 1280×720, 1366×768 and
   1920×1080. Coverage includes the home screen, a complete five-round scored session, keyboard
-  controls, progressive sharpening, answer secrecy, five unique questions and paused refresh
-  recovery.
-- Visual review — setup, challenge, reveal and scoring screens inspected at 1280×720 from the
-  production build. No clipping or unreadable host controls observed.
+  controls, progressive sharpening, rejected guesses, similar-answer acceptance, answer secrecy,
+  five unique questions and paused refresh recovery.
+- Visual review — setup, challenge, typed-guess feedback, reveal and scoring screens inspected at
+  1280×720 from the production build. No clipping or unreadable host controls observed.
 - `npm audit --audit-level=moderate` — passed; 0 vulnerabilities.
 
 ## Completed in Milestone 0

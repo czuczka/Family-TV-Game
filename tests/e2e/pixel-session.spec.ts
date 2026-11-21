@@ -34,6 +34,14 @@ test('a family can complete a five-round scored Pixeltipp session', async ({ pag
     for (const answer of answers)
       await expect(page.getByText(answer, { exact: true })).toHaveCount(0);
 
+    if (round === 1) {
+      await page.getByRole('textbox', { name: /Írjátok be a tippet/ }).fill('teljesen rossz');
+      await page.getByRole('button', { name: 'Tipp' }).click();
+      await expect(page.getByRole('status')).toContainText('Ez még nem talált');
+      for (const answer of answers)
+        await expect(page.getByText(answer, { exact: true })).toHaveCount(0);
+    }
+
     await page.getByRole('button', { name: 'Megoldás' }).click();
     const canvasLabel = await page.getByRole('img').getAttribute('aria-label');
     expect(canvasLabel).toMatch(/^A megfejtés: /);
@@ -64,4 +72,34 @@ test('a refreshed active session can be resumed in a paused state', async ({ pag
   await expect(pauseDialog).toBeVisible();
   await pauseDialog.getByRole('button', { name: 'Folytatás' }).click();
   await expect(page.getByRole('button', { name: 'Megoldás' })).toBeVisible();
+});
+
+test('a similar typed answer is accepted and reveals the solution', async ({ page }) => {
+  const similarGuesses: Record<string, string> = {
+    'pixel-ananasz': 'ananaz',
+    'pixel-holegballon': 'holeg balon',
+    'pixel-bagoly': 'bagoj',
+    'pixel-vilagitotorony': 'vilagitotoron',
+    'pixel-kerekpar': 'kerekpar',
+    'pixel-napraforgo': 'napraforgo',
+  };
+
+  await page.goto('/');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await page.getByRole('button', { name: 'Játék indítása' }).click();
+  await page.getByRole('button', { name: 'Játék indítása' }).click();
+  await page.getByRole('button', { name: 'Kezdődhet' }).click();
+
+  const questionId = await page.evaluate(() => {
+    const serialized = localStorage.getItem('csaladi-vetelkedo.session.v1');
+    if (!serialized) throw new Error('A teszt session mentése hiányzik.');
+    return (JSON.parse(serialized) as { schedule: string[] }).schedule[0];
+  });
+  await page.getByRole('textbox', { name: /Írjátok be a tippet/ }).fill(similarGuesses[questionId]);
+  await page.getByRole('button', { name: 'Tipp' }).click();
+
+  await expect(page.getByText('A megfejtés', { exact: true })).toBeVisible();
+  await expect(page.getByText(/Elfogadott tipp:/)).toBeVisible();
+  await expect(page.getByRole('img')).toHaveAccessibleName(/^A megfejtés: /);
 });

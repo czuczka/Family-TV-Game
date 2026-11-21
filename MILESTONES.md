@@ -68,6 +68,7 @@ product specification; this file is the concise execution and status view.
 - Original local Pixeltipp SVG assets with neutral pre-reveal accessibility text.
 - Reducer-driven intro, challenge, reveal, scoring and summary phases.
 - Real canvas downsampling with host-controlled sharpening stages.
+- Optional shared guess input with accent-insensitive alias and typo-tolerant matching.
 - Reveal, skip, pause/resume, exit confirmation and deliberate next-round controls.
 - Optional manual 50/100 point awards, duplicate-award protection and undo.
 - Contextual `Space` and `Esc` keyboard controls.
@@ -79,6 +80,8 @@ product specification; this file is the concise execution and status view.
 - A family can complete five unique Pixeltipp rounds using one shared screen.
 - Answers are absent from visible and accessibility content before reveal.
 - The host can sharpen, reveal, skip, award or omit points and reach the summary.
+- Exact answers, aliases and conservative near-spellings are accepted without making typing
+  mandatory.
 - Refresh recovery returns to the active session safely paused.
 - Layouts work at 1280×720, 1366×768 and 1920×1080.
 - Unit/component tests, five-round Playwright session, audit and production build pass.
