@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { catalog } from '../content/catalog';
 import type { GameId, Question } from '../content/schemas';
-import { countAvailableRounds, type DifficultyFilter } from '../engine/scheduler';
+import {
+  countAvailableRounds,
+  type ContentTheme,
+  type DifficultyFilter,
+} from '../engine/scheduler';
 import { DEFAULT_ROUND_COUNT, ROUND_COUNT_OPTIONS, type SessionSettings } from '../engine/session';
 import { PLAYABLE_GAME_IDS, getGameDefinition } from '../games/registry';
 
@@ -25,10 +29,15 @@ export function SetupScreen({ onBack, onStart, questions = catalog.questions }: 
   const [gameIds, setGameIds] = useState<readonly GameId[]>(PLAYABLE_GAME_IDS);
   const [difficulty, setDifficulty] = useState<DifficultyFilter>('family');
   const [roundCount, setRoundCount] = useState<number>(DEFAULT_ROUND_COUNT);
+  const [freePlay, setFreePlay] = useState(false);
+  const [theme, setTheme] = useState<ContentTheme>('all');
 
-  const available = countAvailableRounds(questions, { gameIds, difficulty });
+  const filter = { gameIds, difficulty, theme };
+  const available = countAvailableRounds(questions, filter);
   const plannedRounds = Math.min(roundCount, available);
   const canStart = plannedRounds > 0;
+  const shortened = !freePlay && available < roundCount;
+  const allSelected = gameIds.length === PLAYABLE_GAME_IDS.length;
 
   const chooseMode = (nextMode: 'cooperative' | 'teams') => {
     setMode(nextMode);
@@ -58,7 +67,9 @@ export function SetupScreen({ onBack, onStart, questions = catalog.questions }: 
       participants,
       gameIds,
       difficulty,
-      roundCount: plannedRounds,
+      theme,
+      playMode: freePlay ? 'free' : 'mixed',
+      roundCount: freePlay ? available : plannedRounds,
     });
   };
 
@@ -67,7 +78,11 @@ export function SetupScreen({ onBack, onStart, questions = catalog.questions }: 
     availabilityNote = 'Válasszatok legalább egy játékot!';
   } else if (available === 0) {
     availabilityNote =
-      'Ezzel a nehézséggel nincs kérdés a választott játékokhoz. Próbáljátok a Családi szintet!';
+      theme === 'generations'
+        ? 'A választott játékokban nincs Generációk-kérdés ezen a szinten. Válasszatok mást!'
+        : 'Ezzel a nehézséggel nincs kérdés a választott játékokhoz. Próbáljátok a Családi szintet!';
+  } else if (freePlay) {
+    availabilityNote = `Szabad játék: minden kör előtt ti választotok játékot (${available} kérdés).`;
   } else if (available < roundCount) {
     availabilityNote = `Most csak ${available} különböző kérdés jut, ezért ${available} körös lesz a játék. Több játékkal vagy a Családi szinttel hosszabb is lehet.`;
   } else {
@@ -81,7 +96,7 @@ export function SetupScreen({ onBack, onStart, questions = catalog.questions }: 
           <span aria-hidden="true">‹</span> Vissza
         </button>
         <p>
-          {gameIds.length} játék · {plannedRounds} kör
+          {gameIds.length} játék · {freePlay ? 'szabad játék' : `${plannedRounds} kör`}
         </p>
         <span className="header-chip">Egy képernyő</span>
       </header>
@@ -102,7 +117,7 @@ export function SetupScreen({ onBack, onStart, questions = catalog.questions }: 
               {PLAYABLE_GAME_IDS.map((gameId) => {
                 const game = getGameDefinition(gameId);
                 const selected = gameIds.includes(gameId);
-                const count = countAvailableRounds(questions, { gameIds: [gameId], difficulty });
+                const count = countAvailableRounds(questions, { ...filter, gameIds: [gameId] });
                 return (
                   <button
                     key={gameId}
@@ -115,13 +130,30 @@ export function SetupScreen({ onBack, onStart, questions = catalog.questions }: 
                       {game.icon}
                     </span>
                     <strong>{game.labelHu}</strong>
-                    <small>{count > 0 ? `${count} kérdés` : 'Ezen a szinten nincs kérdés'}</small>
+                    <small>{count > 0 ? `${count} kérdés` : 'Most nincs kérdés'}</small>
                     <span className="game-tile-check" aria-hidden="true">
                       {selected ? '✓' : ''}
                     </span>
                   </button>
                 );
               })}
+            </div>
+            <div className="setup-inline-options">
+              <button
+                type="button"
+                className="chip-toggle"
+                onClick={() => setGameIds(allSelected ? [] : PLAYABLE_GAME_IDS)}
+              >
+                {allSelected ? 'Egyik sem' : 'Mindegyik'}
+              </button>
+              <button
+                type="button"
+                className={`chip-toggle ${theme === 'generations' ? 'is-selected' : ''}`}
+                aria-pressed={theme === 'generations'}
+                onClick={() => setTheme(theme === 'generations' ? 'all' : 'generations')}
+              >
+                <span aria-hidden="true">📼</span> Csak Generációk-kérdések
+              </button>
             </div>
           </fieldset>
 
@@ -145,19 +177,35 @@ export function SetupScreen({ onBack, onStart, questions = catalog.questions }: 
             </fieldset>
 
             <fieldset className="setup-section">
-              <legend>Körök száma</legend>
+              <legend>Játék hossza</legend>
               <div className="segmented">
-                {ROUND_COUNT_OPTIONS.map((count) => (
-                  <button
-                    key={count}
-                    type="button"
-                    className={roundCount === count ? 'is-selected' : ''}
-                    aria-pressed={roundCount === count}
-                    onClick={() => setRoundCount(count)}
-                  >
-                    <strong>{count} kör</strong>
-                  </button>
-                ))}
+                {ROUND_COUNT_OPTIONS.map((count) => {
+                  const selected = !freePlay && roundCount === count;
+                  return (
+                    <button
+                      key={count}
+                      type="button"
+                      className={selected ? 'is-selected' : ''}
+                      aria-pressed={selected}
+                      onClick={() => {
+                        setRoundCount(count);
+                        setFreePlay(false);
+                      }}
+                    >
+                      <strong>{count} kör</strong>
+                    </button>
+                  );
+                })}
+                <button
+                  type="button"
+                  className={freePlay ? 'is-selected' : ''}
+                  aria-pressed={freePlay}
+                  aria-label="Szabad játék"
+                  onClick={() => setFreePlay(true)}
+                >
+                  <strong>Szabad</strong>
+                  <small>körönként</small>
+                </button>
               </div>
             </fieldset>
 
@@ -226,11 +274,8 @@ export function SetupScreen({ onBack, onStart, questions = catalog.questions }: 
         ) : null}
 
         <div className="setup-footer">
-          <p
-            className={`setup-note ${canStart && available >= roundCount ? '' : 'is-warning'}`}
-            role="status"
-          >
-            <span aria-hidden="true">{canStart && available >= roundCount ? '💡' : '⚠️'}</span>
+          <p className={`setup-note ${canStart && !shortened ? '' : 'is-warning'}`} role="status">
+            <span aria-hidden="true">{canStart && !shortened ? '💡' : '⚠️'}</span>
             {availabilityNote}
           </p>
           <button
@@ -239,7 +284,7 @@ export function SetupScreen({ onBack, onStart, questions = catalog.questions }: 
             disabled={!canStart}
             onClick={start}
           >
-            Játék indítása{canStart && plannedRounds < roundCount ? ` (${plannedRounds} kör)` : ''}
+            Játék indítása{canStart && shortened ? ` (${plannedRounds} kör)` : ''}
           </button>
         </div>
       </div>

@@ -3,6 +3,7 @@ import {
   countAvailableRounds,
   createSchedule,
   getEligibleQuestions,
+  pickFreePlayQuestion,
 } from '../../src/engine/scheduler';
 import { PLAYABLE_GAME_IDS } from '../../src/games/registry';
 import { questions } from './helpers';
@@ -26,12 +27,12 @@ describe('createSchedule', () => {
     expect(createSchedule(questions, { ...request, seed: 2027 })).not.toEqual(first);
   });
 
-  it('plays every enabled game once per bag, so five rounds cover all five games', () => {
+  it('plays every enabled game once per bag, so one round per game covers all of them', () => {
     for (let seed = 0; seed < 25; seed += 1) {
       const schedule = createSchedule(questions, {
         gameIds: PLAYABLE_GAME_IDS,
         difficulty: 'family',
-        roundCount: 5,
+        roundCount: PLAYABLE_GAME_IDS.length,
         seed,
       });
       expect(new Set(schedule.map(gameOf))).toEqual(new Set(PLAYABLE_GAME_IDS));
@@ -129,5 +130,43 @@ describe('createSchedule', () => {
     expect(
       getEligibleQuestions(duplicated, { gameIds: [one.gameId], difficulty: 'family' }),
     ).toHaveLength(1);
+  });
+});
+
+describe('Generációk theme', () => {
+  it('keeps only generations-tagged questions across the selected games', () => {
+    const themed = getEligibleQuestions(questions, {
+      gameIds: PLAYABLE_GAME_IDS,
+      difficulty: 'family',
+      theme: 'generations',
+    });
+    expect(themed.length).toBeGreaterThanOrEqual(5);
+    expect(themed.every((question) => question.tags.includes('generations'))).toBe(true);
+    expect(new Set(themed.map((question) => question.id)).size).toBe(themed.length);
+  });
+
+  it('counts a tagged question once even if it is listed twice', () => {
+    const tagged = questions.find((question) => question.tags.includes('generations'))!;
+    const filter = {
+      gameIds: [tagged.gameId],
+      difficulty: 'family',
+      theme: 'generations',
+    } as const;
+    expect(countAvailableRounds([tagged, tagged], filter)).toBe(1);
+  });
+});
+
+describe('pickFreePlayQuestion', () => {
+  const request = { gameIds: PLAYABLE_GAME_IDS, difficulty: 'family', seed: 4 } as const;
+
+  it('draws unplayed questions of the chosen game deterministically', () => {
+    const first = pickFreePlayQuestion(questions, request, 'object', []);
+    expect(first?.gameId).toBe('object');
+    expect(pickFreePlayQuestion(questions, request, 'object', [])).toBe(first);
+    expect(pickFreePlayQuestion(questions, request, 'object', [first!.id])?.id).not.toBe(first!.id);
+  });
+
+  it('returns nothing for a game without eligible content', () => {
+    expect(pickFreePlayQuestion(questions, request, 'auction', [])).toBeNull();
   });
 });

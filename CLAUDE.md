@@ -5,13 +5,15 @@ Stack: Vite + React + TypeScript, Vitest + Testing Library, Playwright, ESLint, 
 
 ## Map
 
-- `src/app/` — screens (`App`, `HomeScreen`, `SetupScreen`, `SessionScreen`)
-- `src/engine/` — seeded `rng`, `scheduler` (mixed bag, filters), `timer` (elapsed-time), `session` reducer
+- `src/app/` — screens (`App`, `HomeScreen`, `SetupScreen`, `SessionScreen`, `FreePlayPicker`)
+- `src/engine/` — seeded `rng`, `scheduler` (mixed bag, filters, theme, free-play picks), `timer`,
+  `session` reducer (incl. free-play `pick` phase)
 - `src/games/registry.ts` — all 11 minigames + `PLAYABLE_GAME_IDS`; `src/games/<id>/<Name>Round.tsx` —
-  per-game renderers (memory, sort, compare, truth, pixel); `controls.ts` — host buttons + Space action
-- `src/components/` — shared `ChoiceCards`, `Countdown`, `OrderingBoard`, `RoundPanel`
+  per-game renderers (memory, sort, compare, truth, rebus, object, pixel); `controls.ts` — host buttons + Space action
+- `src/components/` — shared `AssetImage` (safe fallback), `ChoiceCards`, `Countdown`,
+  `OrderingBoard`, `RoundPanel` (+ hint/aliases), `ScoreStrip`
 - `src/content/` — zod `schemas`, `packLoader`, `bundledPacks`, `catalog` (merged packs), `packs/*.json`
-- `src/services/` — `assets` (`resolveAssetPath`, base `./`), `sessionStorage` (resume)
+- `src/services/` — `assets` (`resolveAssetPath`, base `./`), `preload`, `sessionStorage` (resume)
 - `src/styles/` — `tokens.css`, `global.css` (TV-first layout), `games.css` (round components)
 - `public/assets/<game>/` — original local SVG assets
 - `tests/unit/*.test.ts(x)`, `tests/e2e/*.spec.ts` (viewports tv-720p, tv-1080p, tv-1366)

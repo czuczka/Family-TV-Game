@@ -1,8 +1,11 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { ScoreStrip } from '../components/ScoreStrip';
 import { catalog as defaultCatalog, type ContentCatalog } from '../content/catalog';
+import { collectAssetIds } from '../content/assetRefs';
 import type { Question } from '../content/schemas';
 import {
   getCurrentRound,
+  getRoundId,
   getScore,
   type RoundProgress,
   type SessionAction,
@@ -12,10 +15,14 @@ import { CompareRound } from '../games/compare/CompareRound';
 import { getChallengeControls } from '../games/controls';
 import { articleFor } from '../games/format';
 import { MemoryRound } from '../games/memory/MemoryRound';
+import { ObjectRound } from '../games/object/ObjectRound';
 import { PixelRound } from '../games/pixel/PixelRound';
+import { RebusRound } from '../games/rebus/RebusRound';
 import { getGameDefinition, gameRegistry } from '../games/registry';
 import { SortRound } from '../games/sort/SortRound';
 import { TruthRound } from '../games/truth/TruthRound';
+import { preloadImages } from '../services/preload';
+import { FreePlayPicker } from './FreePlayPicker';
 
 type SessionScreenProps = Readonly<{
   state: SessionState;
@@ -33,8 +40,21 @@ export function SessionScreen({
   content = defaultCatalog,
 }: SessionScreenProps) {
   const [exitOpen, setExitOpen] = useState(false);
-  const round = state.phase === 'summary' ? null : getCurrentRound(state);
+  const betweenRounds = state.phase === 'summary' || state.phase === 'pick';
+  const round = betweenRounds ? null : getCurrentRound(state);
   const question = round ? content.findQuestion(round.questionId) : undefined;
+  const freePlay = state.settings.playMode === 'free';
+
+  useEffect(() => {
+    // Warm the cache for this round and the next one, so images are ready when they are shown.
+    const paths = [state.currentRoundIndex, state.currentRoundIndex + 1].flatMap((index) => {
+      const upcoming = state.schedule[index] ? content.findQuestion(state.schedule[index]) : null;
+      return upcoming
+        ? collectAssetIds(upcoming).map((id) => content.getAsset(id)?.path ?? '')
+        : [];
+    });
+    preloadImages(paths);
+  }, [content, state.currentRoundIndex, state.schedule]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -59,7 +79,7 @@ export function SessionScreen({
         return;
       }
 
-      if (event.code !== 'Space' || state.phase === 'summary' || !round || !question) return;
+      if (event.code !== 'Space' || betweenRounds || !round || !question) return;
       event.preventDefault();
 
       if (state.paused) {
@@ -78,8 +98,11 @@ export function SessionScreen({
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [dispatch, exitOpen, question, round, state]);
+  }, [betweenRounds, dispatch, exitOpen, question, round, state]);
 
+  if (state.phase === 'pick') {
+    return <FreePlayPicker state={state} questions={content.questions} dispatch={dispatch} />;
+  }
   if (state.phase === 'summary' || !round) {
     return <SummaryScreen state={state} onExit={onExit} onPlayAgain={onPlayAgain} />;
   }
@@ -99,28 +122,34 @@ export function SessionScreen({
         <button className="icon-button" type="button" onClick={() => setExitOpen(true)}>
           Kilépés
         </button>
-        <div
-          className="round-progress"
-          aria-label={`${state.currentRoundIndex + 1}. kör ${articleFor(total)} ${total}-ből`}
-        >
-          <span>
-            {state.currentRoundIndex + 1} / {total}. kör
-          </span>
-          <div aria-hidden="true">
-            {state.schedule.map((questionId, index) => (
-              <i
-                className={
-                  index < state.currentRoundIndex
-                    ? 'is-done'
-                    : index === state.currentRoundIndex
-                      ? 'is-current'
-                      : ''
-                }
-                key={questionId}
-              />
-            ))}
+        {freePlay ? (
+          <div className="round-progress">
+            <span>{state.currentRoundIndex + 1}. kör · Szabad játék</span>
           </div>
-        </div>
+        ) : (
+          <div
+            className="round-progress"
+            aria-label={`${state.currentRoundIndex + 1}. kör ${articleFor(total)} ${total}-ből`}
+          >
+            <span>
+              {state.currentRoundIndex + 1} / {total}. kör
+            </span>
+            <div aria-hidden="true">
+              {state.schedule.map((questionId, index) => (
+                <i
+                  className={
+                    index < state.currentRoundIndex
+                      ? 'is-done'
+                      : index === state.currentRoundIndex
+                        ? 'is-current'
+                        : ''
+                  }
+                  key={`${index}-${questionId}`}
+                />
+              ))}
+            </div>
+          </div>
+        )}
         <span className="game-chip">
           <span aria-hidden="true">{game.icon}</span> {game.labelHu}
         </span>
@@ -253,6 +282,10 @@ function GameRound({
       return <CompareRound question={question} {...shared} />;
     case 'truth':
       return <TruthRound question={question} {...shared} />;
+    case 'rebus':
+      return <RebusRound question={question} {...shared} />;
+    case 'object':
+      return <ObjectRound question={question} {...shared} />;
     case 'pixel':
       return <PixelRound question={question} scoringEnabled={scoringEnabled} {...shared} />;
     default:
@@ -268,24 +301,11 @@ function MissingQuestion() {
   );
 }
 
-function ScoreStrip({ state }: Readonly<{ state: SessionState }>) {
-  if (!state.settings.scoringEnabled) return <span className="header-chip">Közös játék</span>;
-  return (
-    <div className="score-strip" aria-label="Pontállás">
-      {state.settings.participants.map((participant) => (
-        <span key={participant.id} style={{ '--team-color': participant.color } as CSSProperties}>
-          {participant.name} <strong>{getScore(state, participant.id)}</strong>
-        </span>
-      ))}
-    </div>
-  );
-}
-
 function ScoringPanel({
   state,
   dispatch,
 }: Readonly<{ state: SessionState; dispatch: (action: SessionAction) => void }>) {
-  const roundId = state.schedule[state.currentRoundIndex];
+  const roundId = getRoundId(state);
   return (
     <div className="scoring-panel" aria-label="Pontok kiosztása">
       {state.settings.participants.map((participant) => {
@@ -379,7 +399,9 @@ function HostControls({
     );
   }
 
-  const isLast = state.currentRoundIndex === state.schedule.length - 1;
+  const freePlay = state.settings.playMode === 'free';
+  const isLast = !freePlay && state.currentRoundIndex === state.schedule.length - 1;
+  const nextLabel = freePlay ? 'Következő játék' : isLast ? 'Eredmények' : 'Következő kör';
   return (
     <footer className="host-bar">
       <span />
@@ -411,7 +433,7 @@ function HostControls({
           type="button"
           onClick={() => dispatch({ type: 'NEXT_ROUND' })}
         >
-          {isLast ? 'Eredmények' : 'Következő kör'}
+          {nextLabel}
         </button>
       )}
     </footer>

@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "id": "object-development",
+  "titleHu": "Mire való ez? fejlesztői csomag",
+  "questions": [
+    {
+      "id": "object-almahamozo",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "objectAssetId": "object-almahamozo-kep",
+      "answerHu": "Almahámozó",
+      "aliasesHu": ["almapucoló", "hámozó", "almát hámoz"],
+      "hintHu": "A konyhában használják, és egy gyümölcs héjával van dolga.",
+      "explanationHu": "A tekerővel forgatott almát egy rugós kis penge hámozza körbe, így a héj egyetlen hosszú szalagban jön le.",
+      "sources": ["https://en.wikipedia.org/wiki/Apple_peeler"],
+      "era": "shared",
+      "usageAssetId": "object-almahamozo-hasznalat"
+    },
+    {
+      "id": "object-tojasszeletelo",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "objectAssetId": "object-tojasszeletelo-kep",
+      "answerHu": "Tojásszeletelő",
+      "aliasesHu": ["tojásvágó", "tojást szeletel"],
+      "hintHu": "Reggelinél jól jön, ha szép, egyforma szeletek kellenek.",
+      "explanationHu": "A főtt tojást a mélyedésbe kell tenni, majd a feszes drótokat lenyomva egyforma szeletekre vágja.",
+      "sources": ["https://en.wikipedia.org/wiki/Egg_slicer"],
+      "era": "shared",
+      "options": [
+        {
+          "id": "tojasszeletelo",
+          "labelHu": "Tojásszeletelő"
+        },
+        {
+          "id": "harfa",
+          "labelHu": "Játékhárfa babáknak"
+        },
+        {
+          "id": "szappantarto",
+          "labelHu": "Szappantartó"
+        }
+      ],
+      "correctOptionId": "tojasszeletelo"
+    },
+    {
+      "id": "object-tarcsas-telefon",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development", "generations"],
+      "objectAssetId": "object-tarcsas-telefon-kep",
+      "answerHu": "Tárcsás telefon",
+      "aliasesHu": ["telefon", "vezetékes telefon", "telefonálásra"],
+      "hintHu": "Régen ezzel lehetett otthonról felhívni valakit.",
+      "explanationHu": "Minden számjegynél az ujjat a lyukba kellett tenni, és a tárcsát az ütközőig húzni. Visszaforduláskor a készülék annyi jelet küldött, ahányas volt a szám (a 0 tízet).",
+      "sources": ["https://en.wikipedia.org/wiki/Rotary_dial"],
+      "era": "retro"
+    },
+    {
+      "id": "object-floppy",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development", "generations"],
+      "objectAssetId": "object-floppy-kep",
+      "answerHu": "Hajlékonylemez (floppy)",
+      "aliasesHu": ["floppy", "floppylemez", "lemez", "adattárolás"],
+      "hintHu": "A számítógép régi „zsebe” volt.",
+      "explanationHu": "Számítógépes adatokat tároltak rajta. Egy 3,5 hüvelykes lemezre nagyjából 1,44 MB fért; sok program „Mentés” ikonja ma is ezt formázza.",
+      "sources": ["https://en.wikipedia.org/wiki/Floppy_disk"],
+      "era": "retro"
+    },
+    {
+      "id": "object-cipokanal",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "objectAssetId": "object-cipokanal-kep",
+      "answerHu": "Cipőkanál",
+      "aliasesHu": ["cipőhúzó", "cipőt húzni"],
+      "hintHu": "Az előszobában a helye, indulás előtt használják.",
+      "explanationHu": "A cipő sarkába csúsztatva segít, hogy a sarok könnyen becsússzon, és a cipő hátulja ne gyűrődjön meg.",
+      "sources": ["https://en.wikipedia.org/wiki/Shoehorn"],
+      "era": "shared",
+      "usageAssetId": "object-cipokanal-hasznalat",
+      "options": [
+        {
+          "id": "cipokanal",
+          "labelHu": "Cipőkanál"
+        },
+        {
+          "id": "merokanal",
+          "labelHu": "Levesmerő kanál"
+        },
+        {
+          "id": "hajcsat",
+          "labelHu": "Hajcsat"
+        }
+      ],
+      "correctOptionId": "cipokanal"
+    },
+    {
+      "id": "object-mosodeszka",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development", "generations"],
+      "objectAssetId": "object-mosodeszka-kep",
+      "answerHu": "Mosódeszka",
+      "aliasesHu": ["mosótábla", "ruhamosás", "mosáshoz"],
+      "hintHu": "Egy nagy lavór víz mellett használták.",
+      "explanationHu": "A bordázott fémlapon dörzsölték a szappanos ruhát, így jött ki belőle a kosz. A mosógép elterjedése előtt a kézi mosás fontos eszköze volt.",
+      "sources": ["https://en.wikipedia.org/wiki/Washboard_(laundry)"],
+      "era": "retro"
+    },
+    {
+      "id": "object-kavedaralo",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development", "generations"],
+      "objectAssetId": "object-kavedaralo-kep",
+      "answerHu": "Kézi kávédaráló",
+      "aliasesHu": ["kávédaráló", "daráló", "kávéőrlő", "kávét darál"],
+      "hintHu": "Reggelente illatos lesz tőle a konyha.",
+      "explanationHu": "A tetején a karral tekerve az őrlő megdarálja a szemes kávét, a kávépor az alsó kis fiókba hull.",
+      "sources": ["https://en.wikipedia.org/wiki/Burr_mill"],
+      "era": "retro"
+    },
+    {
+      "id": "object-pendrive",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development", "generations"],
+      "objectAssetId": "object-pendrive-kep",
+      "answerHu": "Pendrive (USB-kulcs)",
+      "aliasesHu": ["pendrive", "USB-kulcs", "USB-s tároló", "adattárolás"],
+      "hintHu": "Ha fotókat vinnétek át a nagyi gépére, ez kell hozzá.",
+      "explanationHu": "Számítógépbe vagy tévébe dugva fájlokat – fotókat, dokumentumokat – lehet rajta tárolni és magunkkal vinni.",
+      "sources": ["https://en.wikipedia.org/wiki/USB_flash_drive"],
+      "era": "modern"
+    }
+  ],
+  "assets": [
+    {
+      "id": "object-almahamozo-kep",
+      "path": "assets/object/almahamozo.svg",
+      "altHu": "Egy ismeretlen tárgy rajza",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    },
+    {
+      "id": "object-almahamozo-hasznalat",
+      "path": "assets/object/almahamozo-hasznalat.svg",
+      "altHu": "A tárgy használat közben",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    },
+    {
+      "id": "object-tojasszeletelo-kep",
+      "path": "assets/object/tojasszeletelo.svg",
+      "altHu": "Egy ismeretlen tárgy rajza",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    },
+    {
+      "id": "object-tarcsas-telefon-kep",
+      "path": "assets/object/tarcsas-telefon.svg",
+      "altHu": "Egy ismeretlen tárgy rajza",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    },
+    {
+      "id": "object-floppy-kep",
+      "path": "assets/object/floppy.svg",
+      "altHu": "Egy ismeretlen tárgy rajza",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    },
+    {
+      "id": "object-cipokanal-kep",
+      "path": "assets/object/cipokanal.svg",
+      "altHu": "Egy ismeretlen tárgy rajza",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    },
+    {
+      "id": "object-cipokanal-hasznalat",
+      "path": "assets/object/cipokanal-hasznalat.svg",
+      "altHu": "A tárgy használat közben",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    },
+    {
+      "id": "object-mosodeszka-kep",
+      "path": "assets/object/mosodeszka.svg",
+      "altHu": "Egy ismeretlen tárgy rajza",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    },
+    {
+      "id": "object-kavedaralo-kep",
+      "path": "assets/object/kavedaralo.svg",
+      "altHu": "Egy ismeretlen tárgy rajza",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    },
+    {
+      "id": "object-pendrive-kep",
+      "path": "assets/object/pendrive.svg",
+      "altHu": "Egy ismeretlen tárgy rajza",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    }
+  ]
+}

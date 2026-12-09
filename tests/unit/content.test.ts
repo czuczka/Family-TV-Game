@@ -44,6 +44,27 @@ describe('bundled development content', () => {
     }
   });
 
+  it('keeps object alt text neutral and rebus clue labels free of the answer', () => {
+    for (const question of catalog.questions) {
+      if (question.gameId === 'object') {
+        const alt = catalog.getAsset(question.objectAssetId)!.altHu.toLocaleLowerCase('hu-HU');
+        for (const answer of [question.answerHu, ...question.aliasesHu]) {
+          expect(alt, question.id).not.toContain(answer.toLocaleLowerCase('hu-HU'));
+        }
+        expect(question.explanationHu, question.id).toBeTruthy();
+      }
+      if (question.gameId === 'rebus') {
+        const labels = question.clues.map((clue) => clue.labelHu.toLocaleLowerCase('hu-HU'));
+        expect(labels, question.id).not.toContain(question.answerHu.toLocaleLowerCase('hu-HU'));
+      }
+    }
+  });
+
+  it('has Generációk-tagged content for the themed filter', () => {
+    const tagged = catalog.questions.filter((question) => question.tags.includes('generations'));
+    expect(tagged.length).toBeGreaterThanOrEqual(5);
+  });
+
   it('gives every truth claim a source for its explanation', () => {
     for (const question of catalog.questions) {
       if (question.gameId !== 'truth') continue;

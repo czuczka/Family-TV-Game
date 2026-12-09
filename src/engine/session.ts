@@ -1,6 +1,11 @@
 import type { GameId, Question } from '../content/schemas';
 import { hashString, seededShuffle } from './rng';
-import { createSchedule, type DifficultyFilter } from './scheduler';
+import {
+  countAvailableRounds,
+  createSchedule,
+  type ContentTheme,
+  type DifficultyFilter,
+} from './scheduler';
 import { createTimer, pauseTimer, startTimer, type TimerState } from './timer';
 
 export const DEFAULT_REVEAL_STAGES = [8, 16, 32, 64, 128, 256] as const;
@@ -8,6 +13,8 @@ export const ROUND_COUNT_OPTIONS = [5, 10, 15, 20] as const;
 export const DEFAULT_ROUND_COUNT = 15;
 
 export type SessionMode = 'cooperative' | 'teams';
+/** `mixed`: a fixed, pre-scheduled session. `free`: the host picks the game before every round. */
+export type PlayMode = 'mixed' | 'free';
 export type RoundPhase = 'intro' | 'challenge' | 'reveal' | 'scoring';
 
 export type Participant = Readonly<{
@@ -22,6 +29,9 @@ export type SessionSettings = Readonly<{
   participants: readonly Participant[];
   gameIds: readonly GameId[];
   difficulty: DifficultyFilter;
+  theme: ContentTheme;
+  playMode: PlayMode;
+  /** Planned length of a mixed session; free play has no fixed length and ignores it. */
   roundCount: number;
 }>;
 
@@ -39,6 +49,8 @@ export type RoundProgress = Readonly<{
   selection: readonly string[];
   /** Figyeltél?: the scene has been hidden for good and the question may be shown. */
   observationDone: boolean;
+  /** Képbeszéd / Mire való ez?: the host has shown the optional hint. */
+  hintShown: boolean;
   timer: TimerState | null;
   skipped: boolean;
   completed: boolean;
@@ -59,7 +71,8 @@ export type SessionState = Readonly<{
   schedule: readonly string[];
   rounds: readonly RoundProgress[];
   currentRoundIndex: number;
-  phase: RoundPhase | 'summary';
+  /** `pick`: free play waits for the host to choose the next game. */
+  phase: RoundPhase | 'pick' | 'summary';
   paused: boolean;
   awards: readonly ScoreAward[];
   completedAt: string | null;
@@ -74,6 +87,9 @@ export type SessionAction =
   | { type: 'SORT_PICK'; itemId: string }
   | { type: 'SORT_UNDO' }
   | { type: 'SORT_RESET' }
+  | { type: 'SHOW_HINT' }
+  | { type: 'PLAY_GAME'; question: Question; replay?: boolean }
+  | { type: 'FINISH_SESSION'; completedAt?: string }
   | { type: 'REVEAL' }
   | { type: 'OPEN_SCORING' }
   | { type: 'AWARD_POINTS'; recipientId: string; points: 50 | 100 }
@@ -125,6 +141,8 @@ function getChoices(question: Question, seed: number): string[] {
       return question.allowEqual ? ['left', 'equal', 'right'] : ['left', 'right'];
     case 'truth':
       return ['true', 'false'];
+    case 'object':
+      return question.options?.map((option) => option.id) ?? [];
     default:
       return [];
   }
@@ -140,6 +158,7 @@ function createRound(question: Question, seed: number): RoundProgress {
     choices: getChoices(question, seed),
     selection: [],
     observationDone: false,
+    hintShown: false,
     timer: question.gameId === 'memory' ? createTimer(question.observeSeconds * 1000) : null,
     skipped: false,
     completed: false,
@@ -152,29 +171,38 @@ export function createSession(
   seed = Date.now(),
   sessionId = createSessionId(),
 ): SessionState {
-  const schedule = createSchedule(questions, {
-    gameIds: settings.gameIds,
-    difficulty: settings.difficulty,
-    roundCount: settings.roundCount,
+  const base = {
+    schemaVersion: 1,
+    sessionId,
     seed,
-  });
+    currentRoundIndex: 0,
+    paused: false,
+    awards: [],
+    completedAt: null,
+  } as const;
+
+  if (settings.playMode === 'free') {
+    if (countAvailableRounds(questions, settings) === 0) throw new InsufficientContentError();
+    return { ...base, settings, schedule: [], rounds: [], phase: 'pick' };
+  }
+
+  const schedule = createSchedule(questions, { ...settings, seed });
   if (schedule.length === 0) throw new InsufficientContentError();
 
   const byId = new Map(questions.map((question) => [question.id, question]));
 
   return {
-    schemaVersion: 1,
-    sessionId,
-    seed,
+    ...base,
     settings: { ...settings, roundCount: schedule.length },
     schedule,
     rounds: schedule.map((questionId) => createRound(byId.get(questionId)!, seed)),
-    currentRoundIndex: 0,
     phase: 'intro',
-    paused: false,
-    awards: [],
-    completedAt: null,
   };
+}
+
+/** Award key of a round; includes the position because free-play replay can repeat a question. */
+export function getRoundId(state: SessionState, index = state.currentRoundIndex): string {
+  return `${index + 1}:${state.schedule[index]}`;
 }
 
 export function getCurrentRound(state: SessionState): RoundProgress {
@@ -197,10 +225,40 @@ function isObserving(round: RoundProgress): boolean {
   return round.gameId === 'memory' && !round.observationDone;
 }
 
-const CHOICE_GAMES: ReadonlySet<GameId> = new Set(['memory', 'compare', 'truth']);
+const CHOICE_GAMES: ReadonlySet<GameId> = new Set(['memory', 'compare', 'truth', 'object']);
+const HINT_GAMES: ReadonlySet<GameId> = new Set(['rebus', 'object']);
+
+/** Free play between rounds: only choosing the next game or finishing is possible. */
+function pickReducer(state: SessionState, action: SessionAction): SessionState {
+  switch (action.type) {
+    case 'PLAY_GAME': {
+      const { question } = action;
+      if (!state.settings.gameIds.includes(question.gameId)) return state;
+      if (state.schedule.includes(question.id) && !action.replay) return state;
+      return {
+        ...state,
+        schedule: [...state.schedule, question.id],
+        rounds: [...state.rounds, createRound(question, state.seed + state.schedule.length)],
+        currentRoundIndex: state.schedule.length,
+        phase: 'intro',
+        paused: false,
+      };
+    }
+    case 'FINISH_SESSION':
+      return {
+        ...state,
+        phase: 'summary',
+        paused: false,
+        completedAt: action.completedAt ?? new Date().toISOString(),
+      };
+    default:
+      return state;
+  }
+}
 
 export function sessionReducer(state: SessionState, action: SessionAction): SessionState {
   if (state.phase === 'summary') return state;
+  if (state.phase === 'pick') return pickReducer(state, action);
   const round = getCurrentRound(state);
   const inPlay = state.phase === 'challenge' && !state.paused;
 
@@ -273,6 +331,14 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
       if (!inPlay || round.gameId !== 'sort' || round.selection.length === 0) return state;
       return updateCurrentRound(state, (current) => ({ ...current, selection: [] }));
 
+    case 'SHOW_HINT':
+      if (!inPlay || !HINT_GAMES.has(round.gameId) || round.hintShown) return state;
+      return updateCurrentRound(state, (current) => ({ ...current, hintShown: true }));
+
+    case 'PLAY_GAME':
+    case 'FINISH_SESSION':
+      return state;
+
     case 'REVEAL':
       // The memory question must be on screen first, so the scene can never be revealed early.
       return inPlay && !isObserving(round) ? { ...state, phase: 'reveal' } : state;
@@ -283,7 +349,7 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
 
     case 'AWARD_POINTS': {
       if (state.phase !== 'scoring' || state.paused || !state.settings.scoringEnabled) return state;
-      const roundId = state.schedule[state.currentRoundIndex];
+      const roundId = getRoundId(state);
       const validRecipient = state.settings.participants.some(
         (participant) => participant.id === action.recipientId,
       );
@@ -355,6 +421,7 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
 }
 
 function advanceToNextRound(state: SessionState, completedAt?: string): SessionState {
+  if (state.settings.playMode === 'free') return { ...state, phase: 'pick', paused: false };
   const isLastRound = state.currentRoundIndex >= state.schedule.length - 1;
   if (isLastRound) {
     return {

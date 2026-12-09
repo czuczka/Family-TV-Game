@@ -1,4 +1,4 @@
-/* Shared round components and per-game stages (Milestone 2). */
+/* Shared round components and per-game stages (Milestones 2–3). */
 
 .game-chip {
   display: inline-flex;
@@ -68,7 +68,31 @@
 
 .game-tile-grid {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
+}
+
+.setup-inline-options {
+  display: flex;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip-toggle {
+  min-height: 2.6rem;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid var(--border-soft);
+  border-radius: 999px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.chip-toggle.is-selected {
+  border-color: var(--color-accent);
+  background: rgba(65, 70, 126, 0.9);
 }
 
 .game-tile {
@@ -87,7 +111,8 @@
 }
 
 .game-tile strong {
-  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  font-size: clamp(0.98rem, 1.45vw, 1.25rem);
+  line-height: 1.1;
 }
 
 .game-tile small {
@@ -102,8 +127,8 @@
 
 .game-tile-check {
   display: grid;
-  width: 2rem;
-  height: 2rem;
+  width: 1.7rem;
+  height: 1.7rem;
   grid-row: 1 / span 2;
   grid-column: 3;
   place-items: center;
@@ -690,6 +715,194 @@
   min-height: clamp(4.5rem, 12vh, 7rem);
 }
 
+/* ---------- Shared image fallback, hint, accepted answers ---------- */
+
+.image-fallback {
+  display: grid;
+  max-width: 28rem;
+  padding: 1.2rem 1.5rem;
+  gap: 0.6rem;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background: rgba(8, 11, 31, 0.86);
+  text-align: center;
+}
+
+.image-fallback span {
+  font-size: 2.4rem;
+}
+
+.image-fallback p {
+  margin: 0;
+  color: #ffe7e7;
+  font-weight: 800;
+}
+
+.hint-card {
+  display: grid;
+  margin: 1rem 0 0;
+  padding: 0.75rem 0.9rem;
+  gap: 0.25rem;
+  border-left: 0.3rem solid var(--color-accent);
+  border-radius: 0.5rem;
+  color: var(--color-text) !important;
+  background: rgba(255, 212, 71, 0.12);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 700;
+}
+
+.hint-card span {
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.accepted-answers {
+  margin: 0.7rem 0 0;
+  font-size: 0.95rem;
+}
+
+/* ---------- Képbeszéd ---------- */
+
+.rebus-stage {
+  display: grid;
+  min-height: 0;
+  align-content: center;
+  gap: clamp(0.8rem, 2vh, 1.4rem);
+  border: 0.2rem solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-lg);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: linear-gradient(150deg, rgba(60, 48, 130, 0.95), rgba(31, 39, 82, 0.95));
+  box-shadow: var(--shadow-card);
+}
+
+.rebus-clues {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  gap: clamp(0.6rem, 2vw, 1.6rem);
+  align-items: center;
+  justify-content: center;
+  list-style: none;
+}
+
+.rebus-clues li {
+  display: grid;
+  min-width: clamp(5rem, 11vw, 9rem);
+  min-height: clamp(5rem, 11vw, 9rem);
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.rebus-symbol {
+  font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: clamp(3.4rem, 8vw, 6.5rem);
+  line-height: 1;
+}
+
+.rebus-word {
+  padding: 0.5rem;
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  font-weight: 900;
+  text-align: center;
+}
+
+.rebus-image {
+  width: clamp(4.5rem, 10vw, 8rem);
+  height: clamp(4.5rem, 10vw, 8rem);
+  object-fit: contain;
+}
+
+.rebus-answer-art {
+  display: grid;
+  max-height: 30vh;
+  place-items: center;
+}
+
+.rebus-answer-art img {
+  max-width: 100%;
+  max-height: 30vh;
+  object-fit: contain;
+}
+
+/* ---------- Mire való ez? ---------- */
+
+.object-stage {
+  display: grid;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(0.6rem, 1.6vh, 1rem);
+}
+
+.object-frame {
+  position: relative;
+  display: grid;
+  min-height: 0;
+  overflow: hidden;
+  place-items: center;
+  border: 0.2rem solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--radius-md);
+  background: #f4ecdc;
+  box-shadow: var(--shadow-card);
+}
+
+.object-frame img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.object-choices .choice-card {
+  min-height: clamp(3.2rem, 8vh, 4.8rem);
+}
+
+/* ---------- Szabad játék ---------- */
+
+.free-play-content {
+  display: flex;
+  width: min(72rem, 100%);
+  margin: auto;
+  padding: clamp(1.1rem, 2.5vh, 2.5rem) var(--stage-inline);
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.8rem, 2vh, 1.4rem);
+}
+
+.free-play-grid {
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+}
+
+.free-play-grid .game-tile {
+  min-height: 4.4rem;
+}
+
+.free-play-grid .game-tile:hover:not(:disabled),
+.free-play-grid .game-tile:focus-visible {
+  border-color: var(--color-accent);
+}
+
+.free-play-grid .game-tile:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.free-play-grid .game-tile.is-replay small {
+  color: #ffe9a3;
+}
+
+.free-play-content .setup-footer {
+  margin-top: 0;
+}
+
 /* ---------- Summary ---------- */
 
 .summary-games {
@@ -717,6 +930,7 @@
 
 @media (max-width: 50rem) {
   .setup-grid,
+  .game-tile-grid,
   .choice-cards,
   .compare-pair {
     grid-template-columns: 1fr;

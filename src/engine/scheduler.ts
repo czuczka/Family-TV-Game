@@ -10,9 +10,14 @@ export const DIFFICULTY_LEVELS: Readonly<Record<DifficultyFilter, readonly Diffi
   adult: ['medium', 'hard'],
 };
 
+/** `generations` keeps only questions tagged as Generációk content, across every selected game. */
+export type ContentTheme = 'all' | 'generations';
+export const GENERATIONS_TAG = 'generations';
+
 export type ContentFilter = Readonly<{
   gameIds: readonly GameId[];
   difficulty: DifficultyFilter;
+  theme?: ContentTheme;
 }>;
 
 export type ScheduleRequest = ContentFilter &
@@ -27,11 +32,17 @@ export function getEligibleQuestions(
 ): Question[] {
   const levels = DIFFICULTY_LEVELS[filter.difficulty];
   const games = new Set(filter.gameIds);
+  const themed = filter.theme === 'generations';
   const seen = new Set<string>();
+  // De-duplicating by ID means a tagged question is never counted twice in one session.
   return questions.filter((question) => {
     if (seen.has(question.id)) return false;
     seen.add(question.id);
-    return games.has(question.gameId) && levels.includes(question.difficulty);
+    return (
+      games.has(question.gameId) &&
+      levels.includes(question.difficulty) &&
+      (!themed || question.tags.includes(GENERATIONS_TAG))
+    );
   });
 }
 
@@ -122,4 +133,42 @@ function findUrgentGame(
     if (gameId !== previous && count > total - count) return gameId;
   }
   return null;
+}
+
+export type FreePlayAvailability = Readonly<{ total: number; remaining: number }>;
+
+/** Per-game question counts for the free-play picker; `used` is the session's schedule so far. */
+export function getFreePlayAvailability(
+  questions: readonly Question[],
+  filter: ContentFilter,
+  gameId: GameId,
+  used: readonly string[],
+): FreePlayAvailability {
+  const ids = getEligibleQuestions(questions, { ...filter, gameIds: [gameId] }).map((q) => q.id);
+  const usedIds = new Set(used);
+  return { total: ids.length, remaining: ids.filter((id) => !usedIds.has(id)).length };
+}
+
+/**
+ * The next free-play question of one game: a seeded draw from the questions not played yet. With
+ * `replay` (an explicit host choice once a game runs dry) played questions may return, but never
+ * the one that was just played when another exists.
+ */
+export function pickFreePlayQuestion(
+  questions: readonly Question[],
+  request: ContentFilter & Readonly<{ seed: number }>,
+  gameId: GameId,
+  used: readonly string[],
+  replay = false,
+): Question | null {
+  const eligible = getEligibleQuestions(questions, { ...request, gameIds: [gameId] });
+  const usedIds = new Set(used);
+  let candidates = eligible.filter((question) => !usedIds.has(question.id));
+  if (candidates.length === 0 && replay) {
+    const last = used.at(-1);
+    candidates = eligible.length > 1 ? eligible.filter((q) => q.id !== last) : eligible;
+  }
+  if (candidates.length === 0) return null;
+  const seed = (request.seed ^ hashString(gameId) ^ Math.imul(used.length + 1, 0x9e3779b1)) >>> 0;
+  return seededShuffle(candidates, seed)[0];
 }

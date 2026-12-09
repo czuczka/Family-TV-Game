@@ -22,6 +22,27 @@ export function Explanation({ text }: Readonly<{ text?: string }>) {
   return text ? <p className="reveal-explanation">{text}</p> : null;
 }
 
+/** The optional host hint; rendered only once the host asked for it. */
+export function HintCard({ text, shown }: Readonly<{ text?: string; shown: boolean }>) {
+  if (!text || !shown) return null;
+  return (
+    <p className="hint-card" role="status">
+      <span>💡 Segítség</span>
+      {text}
+    </p>
+  );
+}
+
+/** Alternative accepted answers, shown only on reveal so the host can accept close guesses. */
+export function AcceptedAnswers({ aliases }: Readonly<{ aliases: readonly string[] }>) {
+  if (aliases.length === 0) return null;
+  return (
+    <p className="accepted-answers">
+      Ez is jó válasz: <strong>{aliases.join(' · ')}</strong>
+    </p>
+  );
+}
+
 function sourceLabel(url: string): string {
   try {
     const parsed = new URL(url);

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title">
+  <title id="title">Eredeti tárgyillusztráció</title>
+  <rect width="1200" height="675" fill="#f4ecdc"/><ellipse cx="600" cy="600" rx="430" ry="38" fill="#e2d6bf"/>
+  <g stroke="#2f3a4a" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M330 560l70-290h400l70 290z" fill="#2f7d6b"/>
+    <path d="M300 250c0-60 30-90 90-90h420c60 0 90 30 90 90v30h-150v-40H450v40H300z" fill="#2f7d6b"/>
+    <rect x="290" y="230" width="140" height="70" rx="30" fill="#25695a"/>
+    <rect x="770" y="230" width="140" height="70" rx="30" fill="#25695a"/>
+    <circle cx="600" cy="430" r="118" fill="#f4f1e8"/>
+    <circle cx="600" cy="430" r="46" fill="#e0dbcd"/>
+    <g fill="#f4f1e8" stroke-width="7">
+      <circle cx="579" cy="509" r="17"/><circle cx="542" cy="488" r="17"/><circle cx="521" cy="451" r="17"/><circle cx="521" cy="409" r="17"/><circle cx="542" cy="372" r="17"/><circle cx="579" cy="351" r="17"/><circle cx="621" cy="351" r="17"/><circle cx="658" cy="372" r="17"/><circle cx="679" cy="409" r="17"/><circle cx="679" cy="451" r="17"/>
+    </g>
+    <path d="M650 518l18 30" stroke-width="14"/>
+    <path d="M870 560c60 0 80 30 120 30" fill="none" stroke-width="8"/>
+  </g>
+</svg>

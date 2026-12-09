@@ -80,6 +80,27 @@ export function getChallengeControls(question: Question, round: RoundProgress): 
         hint: DEFAULT_HINT,
       };
     }
+    case 'rebus':
+    case 'object': {
+      // Space only ever reveals: the hint is an explicit, separate host choice.
+      if (!question.hintHu) {
+        return { buttons: [reveal], spaceAction: reveal.action, hint: DEFAULT_HINT };
+      }
+      return {
+        buttons: [
+          {
+            id: 'hint',
+            label: round.hintShown ? 'Segítség megadva' : 'Segítség',
+            action: { type: 'SHOW_HINT' },
+            variant: 'secondary',
+            disabled: round.hintShown,
+          },
+          reveal,
+        ],
+        spaceAction: reveal.action,
+        hint: DEFAULT_HINT,
+      };
+    }
     default:
       return { buttons: [reveal], spaceAction: reveal.action, hint: DEFAULT_HINT };
   }

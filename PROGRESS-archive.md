@@ -2,6 +2,45 @@
 
 Finished-milestone details moved out of [PROGRESS.md](PROGRESS.md). Newest first.
 
+## Completed in Milestone 3
+
+- Added Képbeszéd (`rebus`) and Mire való ez? (`object`) with dedicated renderers. Both run on
+  spoken guesses plus one host reveal; an optional `Segítség` button shows the hint (never on
+  `Space`, never automatically). Aliases appear only on reveal as `Ez is jó válasz`.
+- Rebus clues are now `{ symbol | assetId, labelHu }`. Emoji glyph support is checked once per
+  symbol via canvas; a missing glyph shows its Hungarian label instead. Object questions support
+  optional choice cards (`options` + validated `correctOptionId`), an era chip and a usage picture
+  shown on reveal.
+- Added free play (`playMode: 'free'`): a `pick` phase where the host chooses the next game, with
+  per-game counts of unplayed questions, seeded draws without repeats, an explicit
+  `Elfogyott · Újrajátszás` replay once a game runs dry, and `Játék befejezése` into the summary.
+  Award keys now include the round position, so replayed questions score correctly.
+- Added the optional `Generációk` theme filter (`theme: 'generations'`, tag `generations`) across
+  all selected games; questions are de-duplicated by ID so none counts twice.
+- Setup: two-column game tiles, `Mindegyik`/`Egyik sem`, the theme toggle, and `Szabad` as a length
+  option. Single-game sessions are `Egyik sem` + one tile.
+- Added `AssetImage` (neutral fallback notice with an in-place `Kör kihagyása`, never naming the
+  picture) and next-round image preloading. Manifest validation now checks nested asset IDs.
+- Content: 12 rebus questions (tales, proverbs, a song; emoji only) and 8 object questions with
+  10 original SVGs (8 objects, 2 usage scenes) in `public/assets/object/`, each with credit and
+  licence in the pack manifest. 5 object questions carry the `generations` tag.
+- Saves gained defaults for `theme`, `playMode` and `hintShown`; older saves still resume.
+
+## Milestone 3 verification results
+
+- `node scripts/check.mjs --e2e` — format, lint, unit and build passed; 15 Vitest files with
+  107 tests passed; 36 Playwright tests passed (12 specs × 1280×720, 1366×768, 1920×1080).
+- E2E coverage: a ten-round mixed session containing all seven games played purely verbally with
+  no answer, alias, hint or source leaks during challenges; free play with hint, `Space` reveal,
+  game switching and finish; an aborted object image showing the neutral fallback and skipping
+  back to the picker; picker and setup without overflow.
+- Unit coverage: hint visibility and manual-only reveal, `Space` mapping, alias secrecy, image
+  error and missing-manifest fallbacks, skip path, optional object choices, free-play engine
+  (pick/next/skip/finish, replay only on request, replay scoring), picker UI, theme filter and
+  de-duplication, nested asset validation, setup free play / theme / single game, storage of a
+  picker-phase save.
+- New screens and all object SVGs were reviewed from 1280×720 screenshots of the production build.
+
 ## Completed in Milestone 2
 
 - Added four games with dedicated round renderers: Figyeltél? (`memory`), Rakd sorrendbe!

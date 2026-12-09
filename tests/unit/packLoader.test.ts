@@ -44,4 +44,56 @@ describe('parseQuestionPack', () => {
 
     expect(() => parseQuestionPack(invalidPack)).toThrow(/ismeretlen eszközazonosító/);
   });
+
+  it('checks nested asset references such as image clues', () => {
+    const pack = {
+      schemaVersion: 1,
+      id: 'nested-reference',
+      titleHu: 'Beágyazott hivatkozás',
+      questions: [
+        {
+          id: 'rebus-kep',
+          gameId: 'rebus',
+          promptHu: 'Mit jelentenek a képek?',
+          difficulty: 'easy',
+          clues: [{ assetId: 'nincs-ilyen', labelHu: 'kép' }],
+          answerHu: 'Valami',
+        },
+      ],
+      assets: [],
+    };
+    expect(() => parseQuestionPack(pack)).toThrow(/rebus-kep: ismeretlen eszközazonosító/);
+  });
+
+  it('requires a clue to be either an emoji or an image, and options to name the answer', () => {
+    const base = {
+      schemaVersion: 1,
+      id: 'bad-shapes',
+      titleHu: 'Hibás formák',
+      assets: [{ id: 'targy', path: 'assets/object/floppy.svg', altHu: 'Tárgy' }],
+    };
+    const rebus = {
+      id: 'rebus-ures',
+      gameId: 'rebus',
+      promptHu: 'Mi ez?',
+      difficulty: 'easy',
+      clues: [{ labelHu: 'semmi' }],
+      answerHu: 'Semmi',
+    };
+    const object = {
+      id: 'object-rossz',
+      gameId: 'object',
+      promptHu: 'Mire való?',
+      difficulty: 'easy',
+      objectAssetId: 'targy',
+      answerHu: 'Adattárolás',
+      options: [
+        { id: 'a', labelHu: 'Egy' },
+        { id: 'b', labelHu: 'Kettő' },
+      ],
+      correctOptionId: 'c',
+    };
+    expect(() => parseQuestionPack({ ...base, questions: [rebus] })).toThrow(PackValidationError);
+    expect(() => parseQuestionPack({ ...base, questions: [object] })).toThrow(/correctOptionId/);
+  });
 });

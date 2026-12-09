@@ -41,9 +41,11 @@ const sessionStateSchema = z
       participants: z.array(participantSchema),
       gameIds: z.array(gameIdSchema).min(1).default(['pixel']),
       difficulty: z.enum(['kids', 'family', 'adult']).default('family'),
+      theme: z.enum(['all', 'generations']).default('all'),
+      playMode: z.enum(['mixed', 'free']).default('mixed'),
       roundCount: z.number().int().positive().optional(),
     }),
-    schedule: z.array(z.string().min(1)).min(1).max(100),
+    schedule: z.array(z.string().min(1)).max(500),
     rounds: z.array(
       z.object({
         questionId: z.string().min(1),
@@ -54,13 +56,14 @@ const sessionStateSchema = z
         choices: z.array(z.string().min(1)).default([]),
         selection: z.array(z.string().min(1)).default([]),
         observationDone: z.boolean().default(false),
+        hintShown: z.boolean().default(false),
         timer: timerSchema.nullable().default(null),
         skipped: z.boolean(),
         completed: z.boolean(),
       }),
     ),
     currentRoundIndex: z.number().int().min(0),
-    phase: z.enum(['intro', 'challenge', 'reveal', 'scoring', 'summary']),
+    phase: z.enum(['intro', 'challenge', 'reveal', 'scoring', 'pick', 'summary']),
     paused: z.boolean(),
     awards: z.array(
       z.object({
@@ -75,7 +78,12 @@ const sessionStateSchema = z
   .refine(
     (state) =>
       state.rounds.length === state.schedule.length &&
-      state.currentRoundIndex < state.schedule.length &&
+      // Only free play may sit between rounds (or finish) with an empty schedule.
+      (state.schedule.length > 0 ||
+        (state.settings.playMode === 'free' &&
+          (state.phase === 'pick' || state.phase === 'summary'))) &&
+      state.currentRoundIndex < Math.max(1, state.schedule.length) &&
+      (state.phase !== 'pick' || state.settings.playMode === 'free') &&
       state.rounds.every((round, index) => round.questionId === state.schedule[index]),
     'A mentett játék körei nem egyeznek az ütemtervvel.',
   );
@@ -109,7 +117,7 @@ export function loadSession(storage: Storage = localStorage): SessionState | nul
           ? { ...round, timer: { ...round.timer, runningSince: null } }
           : round,
       ),
-      paused: data.phase !== 'summary',
+      paused: data.phase !== 'summary' && data.phase !== 'pick',
     };
   } catch {
     try {

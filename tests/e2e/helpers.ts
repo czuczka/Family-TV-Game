@@ -5,6 +5,8 @@ const GAME_LABELS = [
   'Rakd sorrendbe!',
   'Több vagy kevesebb?',
   'Igaz vagy kamu?',
+  'Képbeszéd',
+  'Mire való ez?',
   'Pixeltipp',
 ] as const;
 
@@ -24,7 +26,7 @@ export function collectErrors(page: Page): string[] {
 /** Fresh app, open setup, keep only the listed games and pick a session length. */
 export async function openSetup(
   page: Page,
-  options: { games?: readonly GameLabel[]; rounds?: 5 | 10 | 15 | 20 } = {},
+  options: { games?: readonly GameLabel[]; rounds?: 5 | 10 | 15 | 20 | 'free' } = {},
 ) {
   await page.goto('/');
   await page.evaluate(() => localStorage.clear());
@@ -38,6 +40,9 @@ export async function openSetup(
     if (pressed !== keep.has(label)) await tile.click();
     await expect(tile).toHaveAttribute('aria-pressed', String(keep.has(label)));
   }
-  if (options.rounds)
+  if (options.rounds === 'free') {
+    await page.getByRole('button', { name: 'Szabad játék', exact: true }).click();
+  } else if (options.rounds) {
     await page.getByRole('button', { name: `${options.rounds} kör`, exact: true }).click();
+  }
 }

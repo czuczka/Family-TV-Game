@@ -1,20 +1,25 @@
 # A Nagy Családi Vetélkedő
 
 Magyar nyelvű, egyetlen eszközön játszható, tévés családi vetélkedő. A projekt jelenleg a
-**2. mérföldkőnél** tart: öt minijáték (Figyeltél?, Rakd sorrendbe!, Több vagy kevesebb?, Igaz vagy
-kamu?, Pixeltipp) játszható vegyes, 5–20 körös játékban. A többi hat minijáték szándékosan még nincs
-bekapcsolva.
+**3. mérföldkőnél** tart: hét minijáték (Figyeltél?, Rakd sorrendbe!, Több vagy kevesebb?, Igaz vagy
+kamu?, Képbeszéd, Mire való ez?, Pixeltipp) játszható vegyes, 5–20 körös játékban vagy szabad
+játékban. A többi négy minijáték szándékosan még nincs bekapcsolva.
 
 ## Jelenlegi játékmenet
 
-- Választható játékok, nehézség (Gyerek / Családi / Felnőtt) és hossz (5, 10, 15 vagy 20 kör).
+- Választható játékok, nehézség (Gyerek / Családi / Felnőtt) és hossz (5, 10, 15 vagy 20 kör),
+  vagy szabad játék, ahol minden kör előtt a műsorvezető választ játékot.
+- Opcionális `Generációk` téma: csak a régi és új korszakokhoz kötődő kérdések.
 - Vegyes, ismétlés nélküli körök; ugyanaz a játék lehetőleg nem jön kétszer egymás után. Ha kevés a
   kérdés, a beállítás rövidebb játékot ajánl fel.
 - Figyeltél?: időzített megfigyelés, a kép teljesen eltűnik a kérdés előtt; szünetben takarva marad.
 - Rakd sorrendbe!: kattintásos sorba rendezés visszavonással és újrakezdéssel.
 - Több vagy kevesebb?: két elem összehasonlítása, „Ugyanannyi” lehetőséggel.
 - Igaz vagy kamu?: állítás, magyarázat és forrás a megfejtésnél.
+- Képbeszéd: emojikból álló képes rejtvény mesékkel, szólásokkal, dalokkal; kérhető segítség.
+- Mire való ez?: ismeretlen tárgy rajza, kérhető segítség, a megfejtésnél használat közben.
 - Pixeltipp: fokozatos pixelesítés és opcionális tippmező.
+- Ha egy kép nem töltődik be, semleges üzenet jelenik meg, és a kör egy gombbal kihagyható.
 - Minden kör játszható tisztán szóban; a képernyős jelölés opcionális.
 - Közös játék pontok nélkül, vagy két csapat opcionális kézi pontozással.
 - Szünet, körkihagyás, kilépési megerősítés, 50/100 pontos díjazás és visszavonás.
@@ -87,13 +92,14 @@ src/app/                 alkalmazásváz és képernyők
 src/components/          közös kör-komponensek (válaszkártyák, visszaszámlálás, sorrend, panel)
 src/content/             tartalmi sémák, betöltés, katalógus és fejlesztői csomagok
 src/engine/              seeded vegyes ütemezés, időzítő, session reducer és pontozás
-src/games/               a 11 minijáték nyilvántartása és az öt játszható kör megjelenítése
+src/games/               a 11 minijáték nyilvántartása és a hét játszható kör megjelenítése
 src/services/            böngésző- és eszközszolgáltatások
 src/styles/              design tokenek és TV-first elrendezés
 tests/unit/              unit- és React komponens-tesztek
 public/assets/pixel/     eredeti, helyi Pixeltipp SVG-k
 public/assets/memory/    eredeti, helyi Figyeltél? jelenetek (SVG)
-tests/e2e/               Playwright smoke és teljes ötkörös tesztek
+public/assets/object/    eredeti, helyi Mire való ez? tárgyrajzok (SVG)
+tests/e2e/               Playwright smoke, vegyes és szabad játék tesztek
 ```
 
 A Vite `base: './'` beállítása és a `resolveAssetPath` segédfüggvény alkönyvtárba telepített

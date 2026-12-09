@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title">
+  <title id="title">Eredeti tárgyillusztráció</title>
+  <rect width="1200" height="675" fill="#f4ecdc"/><ellipse cx="600" cy="600" rx="430" ry="38" fill="#e2d6bf"/>
+  <g stroke="#2f3a4a" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-28 600 340)">
+    <path d="M560 70h80c10 0 18 8 18 18v330c50 30 70 80 60 150-30 40-210 40-240 0-10-70 10-120 60-150V88c0-10 8-18 22-18z" fill="#c98b3a"/>
+    <path d="M520 560c30 20 130 20 160 0" fill="none" stroke="#a46d27" stroke-width="8"/>
+    <circle cx="600" cy="120" r="20" fill="#f4ecdc"/>
+  </g>
+</svg>

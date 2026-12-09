@@ -155,10 +155,25 @@ const surveyQuestionSchema = z.object({
   maxStrikes: z.number().int().min(1).max(10).default(3),
 });
 
+/**
+ * One picture-word: an emoji `symbol` or a local image. `labelHu` names the picture (never the
+ * answer); it is the accessible name and the visible fallback when the emoji font lacks a glyph.
+ */
+const rebusClueSchema = z
+  .object({
+    symbol: z.string().trim().min(1).max(16).optional(),
+    assetId: assetId.optional(),
+    labelHu: hungarianText,
+  })
+  .refine(
+    (clue) => Boolean(clue.symbol) !== Boolean(clue.assetId),
+    'Egy képelem vagy emoji, vagy helyi kép legyen (pontosan az egyik).',
+  );
+
 const rebusQuestionSchema = z.object({
   ...questionBaseShape,
   gameId: z.literal('rebus'),
-  clues: z.array(hungarianText).min(1).max(8),
+  clues: z.array(rebusClueSchema).min(1).max(8),
   answerHu: hungarianText,
   aliasesHu: z.array(hungarianText).default([]),
   hintHu: hungarianText.optional(),
@@ -174,17 +189,47 @@ const truthQuestionSchema = z.object({
   assetId: assetId.optional(),
 });
 
-const objectQuestionSchema = z.object({
-  ...questionBaseShape,
-  gameId: z.literal('object'),
-  objectAssetId: assetId,
-  answerHu: hungarianText,
-  aliasesHu: z.array(hungarianText).default([]),
-  hintHu: hungarianText.optional(),
-  options: z.array(optionSchema).min(2).max(4).optional(),
-  usageAssetId: assetId.optional(),
-  era: z.enum(['retro', 'modern', 'shared']).optional(),
-});
+const objectQuestionSchema = z
+  .object({
+    ...questionBaseShape,
+    gameId: z.literal('object'),
+    objectAssetId: assetId,
+    answerHu: hungarianText,
+    aliasesHu: z.array(hungarianText).default([]),
+    hintHu: hungarianText.optional(),
+    /** Optional multiple choice; the round stays fully playable by verbal guesses without it. */
+    options: z.array(optionSchema).min(2).max(4).optional(),
+    correctOptionId: stableId.optional(),
+    usageAssetId: assetId.optional(),
+    era: z.enum(['retro', 'modern', 'shared']).optional(),
+  })
+  .superRefine((question, context) => {
+    if (!question.options) {
+      if (question.correctOptionId) {
+        context.addIssue({
+          code: 'custom',
+          path: ['correctOptionId'],
+          message: 'Helyes válasz csak válaszlehetőségek mellett adható meg.',
+        });
+      }
+      return;
+    }
+    const ids = question.options.map((option) => option.id);
+    if (new Set(ids).size !== ids.length) {
+      context.addIssue({
+        code: 'custom',
+        path: ['options'],
+        message: 'A lehetőségek azonosítóinak különbözniük kell.',
+      });
+    }
+    if (!question.correctOptionId || !ids.includes(question.correctOptionId)) {
+      context.addIssue({
+        code: 'custom',
+        path: ['correctOptionId'],
+        message: 'Válaszlehetőségek mellett a helyes válasz azonosítója is kell.',
+      });
+    }
+  });
 
 const auctionQuestionSchema = z
   .object({

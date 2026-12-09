@@ -13,6 +13,8 @@ describe('SetupScreen', () => {
       'Rakd sorrendbe!',
       'Több vagy kevesebb?',
       'Igaz vagy kamu?',
+      'Képbeszéd',
+      'Mire való ez?',
       'Pixeltipp',
     ]) {
       expect(
@@ -21,7 +23,13 @@ describe('SetupScreen', () => {
     }
     fireEvent.click(screen.getByRole('button', { name: /^Játék indítása/ }));
     expect(onStart).toHaveBeenCalledWith(
-      expect.objectContaining({ gameIds: PLAYABLE_GAME_IDS, difficulty: 'family', roundCount: 15 }),
+      expect.objectContaining({
+        gameIds: PLAYABLE_GAME_IDS,
+        difficulty: 'family',
+        theme: 'all',
+        playMode: 'mixed',
+        roundCount: 15,
+      }),
     );
   });
 
@@ -53,5 +61,40 @@ describe('SetupScreen', () => {
     expect(screen.getByRole('button', { name: /Igaz vagy kamu\?/ })).toHaveTextContent(
       `${easy} kérdés`,
     );
+  });
+
+  it('starts free play with no fixed length', () => {
+    const onStart = vi.fn();
+    render(<SetupScreen onBack={() => {}} onStart={onStart} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Szabad játék' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Szabad játék');
+    fireEvent.click(screen.getByRole('button', { name: /^Játék indítása/ }));
+    expect(onStart).toHaveBeenCalledWith(expect.objectContaining({ playMode: 'free' }));
+  });
+
+  it('can narrow every game to Generációk-tagged questions', () => {
+    const onStart = vi.fn();
+    render(<SetupScreen onBack={() => {}} onStart={onStart} />);
+    fireEvent.click(screen.getByRole('button', { name: /Csak Generációk-kérdések/ }));
+    const tagged = questions.filter(
+      (question) => question.gameId === 'object' && question.tags.includes('generations'),
+    ).length;
+    expect(screen.getByRole('button', { name: /Mire való ez\?/ })).toHaveTextContent(
+      `${tagged} kérdés`,
+    );
+    expect(screen.getByRole('button', { name: /^Pixeltipp/ })).toHaveTextContent(
+      'Most nincs kérdés',
+    );
+    fireEvent.click(screen.getByRole('button', { name: /^Játék indítása/ }));
+    expect(onStart).toHaveBeenCalledWith(expect.objectContaining({ theme: 'generations' }));
+  });
+
+  it('selects one game quickly via none-then-one', () => {
+    const onStart = vi.fn();
+    render(<SetupScreen onBack={() => {}} onStart={onStart} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Egyik sem' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Képbeszéd/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Játék indítása/ }));
+    expect(onStart).toHaveBeenCalledWith(expect.objectContaining({ gameIds: ['rebus'] }));
   });
 });

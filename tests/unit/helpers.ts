@@ -12,6 +12,8 @@ export function makeSettings(overrides: Partial<SessionSettings> = {}): SessionS
     participants: [],
     gameIds: ['pixel'],
     difficulty: 'family',
+    theme: 'all',
+    playMode: 'mixed',
     roundCount: 5,
     ...overrides,
   };

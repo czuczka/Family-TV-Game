@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "id": "rebus-development",
+  "titleHu": "Képbeszéd fejlesztői csomag",
+  "questions": [
+    {
+      "id": "rebus-piroska",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "mese"],
+      "clues": [
+        {
+          "symbol": "👧",
+          "labelHu": "kislány"
+        },
+        {
+          "symbol": "🧺",
+          "labelHu": "kosár"
+        },
+        {
+          "symbol": "🐺",
+          "labelHu": "farkas"
+        },
+        {
+          "symbol": "👵",
+          "labelHu": "nagymama"
+        }
+      ],
+      "answerHu": "Piroska és a farkas",
+      "aliasesHu": ["Piroska", "Piroska és a farkas mese"],
+      "hintHu": "Egy kislány az erdőn át viszi a kosarat a nagymamájához.",
+      "categoryHu": "Mese",
+      "explanationHu": "Régi európai mese, a Grimm testvérek is lejegyezték: a farkas megelőzi Piroskát a nagymama házánál."
+    },
+    {
+      "id": "rebus-kismalac",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "mese"],
+      "clues": [
+        {
+          "symbol": "🐷",
+          "labelHu": "malac"
+        },
+        {
+          "symbol": "🐷",
+          "labelHu": "malac"
+        },
+        {
+          "symbol": "🐷",
+          "labelHu": "malac"
+        },
+        {
+          "symbol": "🐺",
+          "labelHu": "farkas"
+        },
+        {
+          "symbol": "🏠",
+          "labelHu": "ház"
+        }
+      ],
+      "answerHu": "A három kismalac",
+      "aliasesHu": ["Három kismalac", "A három kis malac"],
+      "hintHu": "Szalmából, fából és téglából is épül itt ház.",
+      "categoryHu": "Mese"
+    },
+    {
+      "id": "rebus-hofeherke",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "mese"],
+      "clues": [
+        {
+          "symbol": "🍎",
+          "labelHu": "alma"
+        },
+        {
+          "symbol": "👸",
+          "labelHu": "királylány"
+        },
+        {
+          "symbol": "⛏️",
+          "labelHu": "csákány"
+        },
+        {
+          "symbol": "7️⃣",
+          "labelHu": "hét"
+        }
+      ],
+      "answerHu": "Hófehérke és a hét törpe",
+      "aliasesHu": ["Hófehérke", "Hófehérke és a 7 törpe"],
+      "hintHu": "A gonosz mostoha mérgezett almát ad neki.",
+      "categoryHu": "Mese"
+    },
+    {
+      "id": "rebus-hamupipoke",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "mese"],
+      "clues": [
+        {
+          "symbol": "👠",
+          "labelHu": "cipő"
+        },
+        {
+          "symbol": "🎃",
+          "labelHu": "tök"
+        },
+        {
+          "symbol": "🕛",
+          "labelHu": "éjfél"
+        },
+        {
+          "symbol": "👸",
+          "labelHu": "királylány"
+        }
+      ],
+      "answerHu": "Hamupipőke",
+      "aliasesHu": ["Hamupipőke története"],
+      "hintHu": "Éjfélkor minden visszaváltozik, csak egy cipő marad a lépcsőn.",
+      "categoryHu": "Mese"
+    },
+    {
+      "id": "rebus-repa",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "mese"],
+      "clues": [
+        {
+          "symbol": "👴",
+          "labelHu": "nagyapó"
+        },
+        {
+          "symbol": "👵",
+          "labelHu": "nagyanyó"
+        },
+        {
+          "symbol": "👧",
+          "labelHu": "unoka"
+        },
+        {
+          "symbol": "🐕",
+          "labelHu": "kutya"
+        },
+        {
+          "symbol": "🐈",
+          "labelHu": "macska"
+        },
+        {
+          "symbol": "🐭",
+          "labelHu": "egér"
+        },
+        {
+          "symbol": "🥕",
+          "labelHu": "répa"
+        }
+      ],
+      "answerHu": "Az óriás répa",
+      "aliasesHu": ["A répa", "Óriásrépa", "Az óriási répa"],
+      "hintHu": "Húzzák, húzzák, de egyedül senki sem bírja kihúzni.",
+      "categoryHu": "Mese",
+      "explanationHu": "Népmese: végül a legkisebb, az egérke segítségével jön ki a répa a földből."
+    },
+    {
+      "id": "rebus-csipkerozsika",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "mese"],
+      "clues": [
+        {
+          "symbol": "🌹",
+          "labelHu": "rózsa"
+        },
+        {
+          "symbol": "👸",
+          "labelHu": "királylány"
+        },
+        {
+          "symbol": "😴",
+          "labelHu": "alvás"
+        },
+        {
+          "symbol": "🏰",
+          "labelHu": "kastély"
+        }
+      ],
+      "answerHu": "Csipkerózsika",
+      "aliasesHu": ["Csipke Rózsika"],
+      "hintHu": "Egy orsó megszúrja az ujját, és száz évig alszik.",
+      "categoryHu": "Mese"
+    },
+    {
+      "id": "rebus-alma",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "szolas"],
+      "clues": [
+        {
+          "symbol": "🍎",
+          "labelHu": "alma"
+        },
+        {
+          "symbol": "⬇️",
+          "labelHu": "lefelé"
+        },
+        {
+          "symbol": "🌳",
+          "labelHu": "fa"
+        }
+      ],
+      "answerHu": "Nem esik messze az alma a fájától",
+      "aliasesHu": ["Nem esik messze az alma a fájától."],
+      "hintHu": "Akkor mondják, ha a gyerek nagyon hasonlít a szüleire.",
+      "categoryHu": "Szólás",
+      "explanationHu": "A gyerek gyakran örökli a szülei tulajdonságait vagy szokásait."
+    },
+    {
+      "id": "rebus-ajandek-lo",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "szolas"],
+      "clues": [
+        {
+          "symbol": "🎁",
+          "labelHu": "ajándék"
+        },
+        {
+          "symbol": "🐴",
+          "labelHu": "ló"
+        },
+        {
+          "symbol": "🦷",
+          "labelHu": "fog"
+        },
+        {
+          "symbol": "🚫",
+          "labelHu": "tilos"
+        }
+      ],
+      "answerHu": "Ajándék lónak ne nézd a fogát",
+      "aliasesHu": ["Ajándék lónak ne nézd a fogát!"],
+      "hintHu": "Ha valamit ingyen kapsz, ne keresd rajta a hibát.",
+      "categoryHu": "Szólás",
+      "explanationHu": "A ló fogairól régen a korát és az értékét ítélték meg vásárláskor."
+    },
+    {
+      "id": "rebus-lassan",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "szolas"],
+      "clues": [
+        {
+          "symbol": "🐢",
+          "labelHu": "teknős"
+        },
+        {
+          "symbol": "🚶",
+          "labelHu": "gyalogos"
+        },
+        {
+          "symbol": "➡️",
+          "labelHu": "előre"
+        },
+        {
+          "symbol": "🏁",
+          "labelHu": "cél"
+        }
+      ],
+      "answerHu": "Lassan járj, tovább érsz",
+      "aliasesHu": ["Lassan járj, tovább érsz!"],
+      "hintHu": "A kapkodás nem mindig vezet célba.",
+      "categoryHu": "Szólás"
+    },
+    {
+      "id": "rebus-hull-a-pelyhes",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "dal"],
+      "clues": [
+        {
+          "symbol": "❄️",
+          "labelHu": "hópehely"
+        },
+        {
+          "symbol": "❄️",
+          "labelHu": "hópehely"
+        },
+        {
+          "symbol": "⬇️",
+          "labelHu": "lefelé"
+        },
+        {
+          "symbol": "⛄",
+          "labelHu": "hóember"
+        }
+      ],
+      "answerHu": "Hull a pelyhes fehér hó",
+      "aliasesHu": ["Hull a pelyhes", "Hull a pelyhes fehér hó, jöjj el kedves Télapó"],
+      "hintHu": "Téli gyerekdal, amely a Télapót is hívja.",
+      "categoryHu": "Dal"
+    },
+    {
+      "id": "rebus-vasat",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "hard",
+      "tags": ["development", "szolas"],
+      "clues": [
+        {
+          "symbol": "🔨",
+          "labelHu": "kalapács"
+        },
+        {
+          "symbol": "🔩",
+          "labelHu": "vas"
+        },
+        {
+          "symbol": "🔥",
+          "labelHu": "tűz"
+        },
+        {
+          "symbol": "⏰",
+          "labelHu": "idő"
+        }
+      ],
+      "answerHu": "Addig üsd a vasat, amíg meleg",
+      "aliasesHu": ["Addig üsd a vasat, amíg meleg!", "Addig üsd a vasat, míg meleg"],
+      "hintHu": "A kovács tudja: a jó alkalmat ki kell használni, amíg tart.",
+      "categoryHu": "Szólás",
+      "explanationHu": "A felhevített vas csak forrón formálható; ha kihűl, már nem lehet alakítani."
+    },
+    {
+      "id": "rebus-koleves",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "hard",
+      "tags": ["development", "mese"],
+      "clues": [
+        {
+          "symbol": "🪖",
+          "labelHu": "katona"
+        },
+        {
+          "symbol": "🪨",
+          "labelHu": "kő"
+        },
+        {
+          "symbol": "🍲",
+          "labelHu": "leves"
+        }
+      ],
+      "answerHu": "A kőleves",
+      "aliasesHu": ["Kőleves"],
+      "hintHu": "Egy furfangos katona főz valamit, amihez a háziak adják az összes hozzávalót.",
+      "categoryHu": "Mese",
+      "explanationHu": "Népmese: a katona csak egy követ tesz a vízbe, a többit apránként kikönyörgi."
+    }
+  ],
+  "assets": []
+}

@@ -1,3 +1,4 @@
+import { collectAssetIds } from './assetRefs';
 import { questionPackSchema, type QuestionPack } from './schemas';
 
 export class PackValidationError extends Error {
@@ -32,11 +33,9 @@ function validateReferences(pack: QuestionPack): string[] {
     }
     questionIds.add(question.id);
 
-    for (const [key, value] of Object.entries(question)) {
-      if ((key === 'assetId' || key.endsWith('AssetId')) && typeof value === 'string') {
-        if (!assetIds.has(value)) {
-          issues.push(`questions.${question.id}.${key}: ismeretlen eszközazonosító: „${value}”.`);
-        }
+    for (const value of collectAssetIds(question)) {
+      if (!assetIds.has(value)) {
+        issues.push(`questions.${question.id}: ismeretlen eszközazonosító: „${value}”.`);
       }
     }
   }
