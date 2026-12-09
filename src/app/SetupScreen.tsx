@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { catalog } from '../content/catalog';
 import type { GameId, Question } from '../content/schemas';
 import {
@@ -6,8 +6,14 @@ import {
   type ContentTheme,
   type DifficultyFilter,
 } from '../engine/scheduler';
-import { DEFAULT_ROUND_COUNT, ROUND_COUNT_OPTIONS, type SessionSettings } from '../engine/session';
+import {
+  DEFAULT_ROUND_COUNT,
+  ROUND_COUNT_OPTIONS,
+  type SessionMode,
+  type SessionSettings,
+} from '../engine/session';
 import { PLAYABLE_GAME_IDS, getGameDefinition } from '../games/registry';
+import { PARTICIPANT_COLORS, ROSTER, buildParticipants, defaultNames } from './participants';
 
 type SetupScreenProps = Readonly<{
   onBack: () => void;
@@ -21,11 +27,19 @@ const DIFFICULTIES: ReadonlyArray<{ id: DifficultyFilter; label: string; detail:
   { id: 'adult', label: 'Felnőtt', detail: 'Nehezebb kérdések' },
 ];
 
+const MODES: ReadonlyArray<{ id: SessionMode; icon: string; label: string; detail: string }> = [
+  { id: 'cooperative', icon: '🤝', label: 'Közös játék', detail: 'Együtt, pontok nélkül.' },
+  { id: 'teams', icon: '🏆', label: 'Csapatok', detail: '2–4 csapat.' },
+  { id: 'individual', icon: '🙋', label: 'Egyéni', detail: '2–8 játékos.' },
+];
+
 export function SetupScreen({ onBack, onStart, questions = catalog.questions }: SetupScreenProps) {
-  const [mode, setMode] = useState<'cooperative' | 'teams'>('cooperative');
+  const [mode, setMode] = useState<SessionMode>('cooperative');
   const [scoringEnabled, setScoringEnabled] = useState(false);
-  const [teamOne, setTeamOne] = useState('1. csapat');
-  const [teamTwo, setTeamTwo] = useState('2. csapat');
+  const [names, setNames] = useState<Record<'teams' | 'individual', string[]>>({
+    teams: defaultNames('teams', 2),
+    individual: defaultNames('individual', 3),
+  });
   const [gameIds, setGameIds] = useState<readonly GameId[]>(PLAYABLE_GAME_IDS);
   const [difficulty, setDifficulty] = useState<DifficultyFilter>('family');
   const [roundCount, setRoundCount] = useState<number>(DEFAULT_ROUND_COUNT);
@@ -39,9 +53,14 @@ export function SetupScreen({ onBack, onStart, questions = catalog.questions }: 
   const shortened = !freePlay && available < roundCount;
   const allSelected = gameIds.length === PLAYABLE_GAME_IDS.length;
 
-  const chooseMode = (nextMode: 'cooperative' | 'teams') => {
+  const chooseMode = (nextMode: SessionMode) => {
     setMode(nextMode);
     if (nextMode === 'cooperative') setScoringEnabled(false);
+  };
+
+  const updateNames = (update: (current: string[]) => string[]) => {
+    if (mode === 'cooperative') return;
+    setNames((current) => ({ ...current, [mode]: update(current[mode]) }));
   };
 
   const toggleGame = (gameId: GameId) =>
@@ -53,17 +72,11 @@ export function SetupScreen({ onBack, onStart, questions = catalog.questions }: 
 
   const start = () => {
     if (!canStart) return;
-    const participants =
-      mode === 'teams'
-        ? [
-            { id: 'team-one', name: teamOne.trim() || '1. csapat', color: '#ffd447' },
-            { id: 'team-two', name: teamTwo.trim() || '2. csapat', color: '#65e0c2' },
-          ]
-        : [];
+    const participants = mode === 'cooperative' ? [] : buildParticipants(mode, names[mode]);
 
     onStart({
       mode,
-      scoringEnabled: mode === 'teams' && scoringEnabled,
+      scoringEnabled: mode !== 'cooperative' && scoringEnabled,
       participants,
       gameIds,
       difficulty,
@@ -212,66 +225,88 @@ export function SetupScreen({ onBack, onStart, questions = catalog.questions }: 
             <fieldset className="setup-section">
               <legend>Játékmód</legend>
               <div className="mode-grid">
-                <button
-                  className={`mode-card ${mode === 'cooperative' ? 'is-selected' : ''}`}
-                  type="button"
-                  aria-pressed={mode === 'cooperative'}
-                  onClick={() => chooseMode('cooperative')}
-                >
-                  <span className="mode-icon" aria-hidden="true">
-                    🤝
-                  </span>
-                  <strong>Közös játék</strong>
-                  <span>Együtt, pontok nélkül.</span>
-                </button>
-                <button
-                  className={`mode-card ${mode === 'teams' ? 'is-selected' : ''}`}
-                  type="button"
-                  aria-pressed={mode === 'teams'}
-                  onClick={() => chooseMode('teams')}
-                >
-                  <span className="mode-icon" aria-hidden="true">
-                    🏆
-                  </span>
-                  <strong>Két csapat</strong>
-                  <span>Kézi pontozással.</span>
-                </button>
+                {MODES.map((option) => (
+                  <button
+                    key={option.id}
+                    className={`mode-card ${mode === option.id ? 'is-selected' : ''}`}
+                    type="button"
+                    aria-pressed={mode === option.id}
+                    onClick={() => chooseMode(option.id)}
+                  >
+                    <span className="mode-icon" aria-hidden="true">
+                      {option.icon}
+                    </span>
+                    <strong>{option.label}</strong>
+                    <span>{option.detail}</span>
+                  </button>
+                ))}
               </div>
             </fieldset>
+            {mode !== 'cooperative' ? (
+              <div className="team-settings">
+                <ul className="participant-list" aria-label="Résztvevők">
+                  {names[mode].map((name, index) => {
+                    const label = `${index + 1}. ${ROSTER[mode].noun} neve`;
+                    return (
+                      <li
+                        key={index}
+                        style={{ '--team-color': PARTICIPANT_COLORS[index] } as CSSProperties}
+                      >
+                        <input
+                          aria-label={label}
+                          value={name}
+                          maxLength={24}
+                          onChange={(event) =>
+                            updateNames((current) =>
+                              current.map((value, i) => (i === index ? event.target.value : value)),
+                            )
+                          }
+                        />
+                        {names[mode].length > ROSTER[mode].min ? (
+                          <button
+                            type="button"
+                            aria-label={`${name.trim() || label} törlése`}
+                            onClick={() =>
+                              updateNames((current) => current.filter((_, i) => i !== index))
+                            }
+                          >
+                            ×
+                          </button>
+                        ) : null}
+                      </li>
+                    );
+                  })}
+                  {names[mode].length < ROSTER[mode].max ? (
+                    <li className="participant-add">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateNames((current) => [
+                            ...current,
+                            `${current.length + 1}. ${ROSTER[mode].noun}`,
+                          ])
+                        }
+                      >
+                        + Új {ROSTER[mode].noun}
+                      </button>
+                    </li>
+                  ) : null}
+                </ul>
+                <label className="score-toggle">
+                  <input
+                    type="checkbox"
+                    checked={scoringEnabled}
+                    onChange={(event) => setScoringEnabled(event.target.checked)}
+                  />
+                  <span>
+                    <strong>Pontozás bekapcsolása</strong>
+                    <small>A pontokat mindig a műsorvezető adja.</small>
+                  </span>
+                </label>
+              </div>
+            ) : null}
           </div>
         </div>
-
-        {mode === 'teams' ? (
-          <div className="team-settings">
-            <label>
-              Sárga csapat neve
-              <input
-                value={teamOne}
-                maxLength={24}
-                onChange={(event) => setTeamOne(event.target.value)}
-              />
-            </label>
-            <label>
-              Türkiz csapat neve
-              <input
-                value={teamTwo}
-                maxLength={24}
-                onChange={(event) => setTeamTwo(event.target.value)}
-              />
-            </label>
-            <label className="score-toggle">
-              <input
-                type="checkbox"
-                checked={scoringEnabled}
-                onChange={(event) => setScoringEnabled(event.target.checked)}
-              />
-              <span>
-                <strong>Pontozás bekapcsolása</strong>
-                <small>A pontokat mindig a műsorvezető adja.</small>
-              </span>
-            </label>
-          </div>
-        ) : null}
 
         <div className="setup-footer">
           <p className={`setup-note ${canStart && !shortened ? '' : 'is-warning'}`} role="status">

@@ -11,7 +11,7 @@ test('a family can complete a five-round scored Pixeltipp session', async ({ pag
   page.on('pageerror', (error) => errors.push(error.message));
 
   await openSetup(page, { games: ['Pixeltipp'], rounds: 5 });
-  await page.getByRole('button', { name: /Két csapat/ }).click();
+  await page.getByRole('button', { name: /^Csapatok/ }).click();
   await page.getByRole('checkbox', { name: /Pontozás bekapcsolása/ }).check();
   await page.getByRole('button', { name: 'Játék indítása' }).click();
 

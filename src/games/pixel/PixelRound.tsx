@@ -16,7 +16,7 @@ export function PixelRound({
   getAsset,
   revealExtras,
   scoringEnabled,
-}: RoundViewProps<'pixel'> & Readonly<{ scoringEnabled: boolean }>) {
+}: RoundViewProps<'pixel'>) {
   const asset = getAsset(question.imageAssetId);
   const stages = getPixelStages(question);
   const suggestedPoints = SUGGESTED_POINTS[round.stageIndex] ?? 10;

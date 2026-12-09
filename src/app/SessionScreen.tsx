@@ -4,14 +4,19 @@ import { catalog as defaultCatalog, type ContentCatalog } from '../content/catal
 import { collectAssetIds } from '../content/assetRefs';
 import type { Question } from '../content/schemas';
 import {
+  canScoreRound,
   getCurrentRound,
   getRoundId,
   getScore,
+  getSurveyBoard,
   type RoundProgress,
   type SessionAction,
   type SessionState,
 } from '../engine/session';
+import { AuctionRound } from '../games/auction/AuctionRound';
 import { CompareRound } from '../games/compare/CompareRound';
+import { FamilyVoteRound } from '../games/family_vote/FamilyVoteRound';
+import { GenerationsRound } from '../games/generations/GenerationsRound';
 import { getChallengeControls } from '../games/controls';
 import { articleFor } from '../games/format';
 import { MemoryRound } from '../games/memory/MemoryRound';
@@ -20,6 +25,7 @@ import { PixelRound } from '../games/pixel/PixelRound';
 import { RebusRound } from '../games/rebus/RebusRound';
 import { getGameDefinition, gameRegistry } from '../games/registry';
 import { SortRound } from '../games/sort/SortRound';
+import { SurveyRound } from '../games/survey/SurveyRound';
 import { TruthRound } from '../games/truth/TruthRound';
 import { preloadImages } from '../services/preload';
 import { FreePlayPicker } from './FreePlayPicker';
@@ -90,7 +96,7 @@ export function SessionScreen({
         const { spaceAction } = getChallengeControls(question, round);
         if (spaceAction) dispatch(spaceAction);
       } else if (state.phase === 'reveal') {
-        dispatch(state.settings.scoringEnabled ? { type: 'OPEN_SCORING' } : { type: 'NEXT_ROUND' });
+        dispatch(canScoreRound(state) ? { type: 'OPEN_SCORING' } : { type: 'NEXT_ROUND' });
       } else if (state.phase === 'scoring') {
         dispatch({ type: 'NEXT_ROUND' });
       }
@@ -193,9 +199,12 @@ export function SessionScreen({
           paused={state.paused}
           dispatch={dispatch}
           content={content}
+          participants={state.settings.participants}
           scoringEnabled={state.settings.scoringEnabled}
           revealExtras={
-            state.phase === 'scoring' ? <ScoringPanel state={state} dispatch={dispatch} /> : null
+            state.phase === 'scoring' ? (
+              <ScoringPanel state={state} question={question} dispatch={dispatch} />
+            ) : null
           }
         />
       ) : (
@@ -260,7 +269,6 @@ export function SessionScreen({
 function GameRound({
   question,
   content,
-  scoringEnabled,
   ...common
 }: Readonly<{
   question: Question;
@@ -269,6 +277,7 @@ function GameRound({
   paused: boolean;
   dispatch: (action: SessionAction) => void;
   content: ContentCatalog;
+  participants: SessionState['settings']['participants'];
   scoringEnabled: boolean;
   revealExtras: ReactNode;
 }>) {
@@ -287,9 +296,15 @@ function GameRound({
     case 'object':
       return <ObjectRound question={question} {...shared} />;
     case 'pixel':
-      return <PixelRound question={question} scoringEnabled={scoringEnabled} {...shared} />;
-    default:
-      return <MissingQuestion />;
+      return <PixelRound question={question} {...shared} />;
+    case 'survey':
+      return <SurveyRound question={question} {...shared} />;
+    case 'auction':
+      return <AuctionRound question={question} {...shared} />;
+    case 'family_vote':
+      return <FamilyVoteRound question={question} {...shared} />;
+    case 'generations':
+      return <GenerationsRound question={question} {...shared} />;
   }
 }
 
@@ -301,45 +316,90 @@ function MissingQuestion() {
   );
 }
 
+const PARTIAL_POINTS = [25, 50, 100] as const;
+
+type Suggestion = Readonly<{ recipientId: string | null; points: number; label: string }>;
+
+/** Game-specific award hints; the host still decides and applies every award by hand. */
+function getSuggestion(state: SessionState, question: Question | undefined): Suggestion | null {
+  const round = getCurrentRound(state);
+  if (question?.gameId === 'survey' && round.survey) {
+    const found = new Set(round.survey.revealed);
+    const points = getSurveyBoard(question)
+      .filter((answer) => found.has(answer.id))
+      .reduce((total, answer) => total + answer.points, 0);
+    if (points === 0) return null;
+    return { recipientId: round.survey.activeParticipantId, points, label: 'táblapont' };
+  }
+  if (question?.gameId === 'auction' && round.auction?.outcome === 'success') {
+    return { recipientId: round.auction.winnerId, points: 100, label: 'sikeres vállalás' };
+  }
+  return null;
+}
+
 function ScoringPanel({
   state,
+  question,
   dispatch,
-}: Readonly<{ state: SessionState; dispatch: (action: SessionAction) => void }>) {
+}: Readonly<{
+  state: SessionState;
+  question: Question | undefined;
+  dispatch: (action: SessionAction) => void;
+}>) {
   const roundId = getRoundId(state);
+  const suggestion = getSuggestion(state, question);
+  const lastAward = state.awards.at(-1);
+  const failedAuction = getCurrentRound(state).auction?.outcome === 'fail';
+
   return (
     <div className="scoring-panel" aria-label="Pontok kiosztása">
+      {failedAuction ? (
+        <p className="scoring-note">A vállalás nem teljesült, ezért alapból nem jár pont.</p>
+      ) : null}
       {state.settings.participants.map((participant) => {
-        const awarded = state.awards.some(
-          (award) => award.roundId === roundId && award.recipientId === participant.id,
+        const award = state.awards.find(
+          (entry) => entry.roundId === roundId && entry.recipientId === participant.id,
         );
+        const give = (points: number) =>
+          dispatch({ type: 'AWARD_POINTS', recipientId: participant.id, points });
+        const suggested =
+          suggestion &&
+          (suggestion.recipientId === null || suggestion.recipientId === participant.id);
         return (
-          <div className="award-row" key={participant.id}>
+          <div
+            className={`award-row ${suggested ? 'is-suggested' : ''}`}
+            key={participant.id}
+            role="group"
+            aria-label={participant.name}
+          >
             <strong>{participant.name}</strong>
-            <button
-              type="button"
-              disabled={awarded}
-              onClick={() =>
-                dispatch({ type: 'AWARD_POINTS', recipientId: participant.id, points: 50 })
-              }
-            >
-              +50
-            </button>
-            <button
-              type="button"
-              disabled={awarded}
-              onClick={() =>
-                dispatch({ type: 'AWARD_POINTS', recipientId: participant.id, points: 100 })
-              }
-            >
-              +100
-            </button>
+            {award ? (
+              <span className="award-done">✓ +{award.points} pont</span>
+            ) : (
+              <>
+                {suggested ? (
+                  <button
+                    type="button"
+                    className="award-suggested"
+                    onClick={() => give(suggestion.points)}
+                  >
+                    +{suggestion.points} <small>{suggestion.label}</small>
+                  </button>
+                ) : null}
+                {PARTIAL_POINTS.map((points) => (
+                  <button key={points} type="button" onClick={() => give(points)}>
+                    +{points}
+                  </button>
+                ))}
+              </>
+            )}
           </div>
         );
       })}
       <button
         className="undo-button"
         type="button"
-        disabled={state.awards.length === 0}
+        disabled={!lastAward || lastAward.roundId !== roundId}
         onClick={() => dispatch({ type: 'UNDO_LAST_AWARD' })}
       >
         Utolsó pont visszavonása
@@ -408,9 +468,11 @@ function HostControls({
       <p>
         {state.phase === 'scoring'
           ? 'A pontozás kézi és opcionális.'
-          : 'A megfejtés mindenki számára látható.'}
+          : round.gameId === 'family_vote'
+            ? 'Ez a kör nem változtat a pontokon.'
+            : 'A megfejtés mindenki számára látható.'}
       </p>
-      {state.settings.scoringEnabled && state.phase === 'reveal' ? (
+      {canScoreRound(state) && state.phase === 'reveal' ? (
         <>
           <button
             className="secondary-button"

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "family-vote-development",
+  "titleHu": "Kire illik leginkább? fejlesztői csomag",
+  "questions": [
+    {
+      "id": "vote-foldonkivuli",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki barátkozna össze először egy földönkívülivel?",
+      "followUpHu": "Kérdezzétek meg a győztest: mit mutatna meg először a vendégnek?"
+    },
+    {
+      "id": "vote-palacsinta",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki sütne a legtöbb palacsintát egy óra alatt?",
+      "followUpHu": "Milyen töltelék kerülne a legelsőbe?"
+    },
+    {
+      "id": "vote-kaloz",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki lenne a legjobb kapitány egy kalózhajón?",
+      "followUpHu": "Mi lenne a hajó neve?"
+    },
+    {
+      "id": "vote-esti-mese",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki tudná kitalálni a legjobb esti mesét egy perc alatt?",
+      "followUpHu": "Mondjon is el egy mesekezdést, egyetlen mondatban!"
+    },
+    {
+      "id": "vote-kincsesterkep",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki találná meg elsőként a kincset egy kincsestérképpel?",
+      "followUpHu": "Mit tenne a kincsesládába, ha ő rejthetné el?"
+    },
+    {
+      "id": "vote-kutyatrukk",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki tanítana meg egy kutyust a legtöbb trükkre?",
+      "followUpHu": "Melyik trükk lenne a legviccesebb?"
+    },
+    {
+      "id": "vote-tancparkett",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki menne ki elsőként táncolni egy családi lagziban?",
+      "followUpHu": "Melyik dalra perdülne táncra?"
+    }
+  ],
+  "assets": []
+}

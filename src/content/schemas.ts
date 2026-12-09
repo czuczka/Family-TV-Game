@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { normalizeGuess } from '../games/pixel/guessMatcher';
 
 const stableId = z
   .string()
@@ -144,16 +145,54 @@ const surveyAnswerSchema = z.object({
   points: z.number().int().nonnegative(),
 });
 
-const surveyQuestionSchema = z.object({
-  ...questionBaseShape,
-  gameId: z.literal('survey'),
-  answers: z.array(surveyAnswerSchema).min(3).max(6),
-  dataKind: z.enum(['curated', 'sourcedSurvey']),
-  surveyProvenanceHu: hungarianText.optional(),
-  surveyDenominator: z.number().int().positive().optional(),
-  surveyDate: z.string().date().optional(),
-  maxStrikes: z.number().int().min(1).max(10).default(3),
-});
+const surveyQuestionSchema = z
+  .object({
+    ...questionBaseShape,
+    gameId: z.literal('survey'),
+    answers: z.array(surveyAnswerSchema).min(3).max(6),
+    /** `curated`: answers written for the game, with game points (never claimed percentages). */
+    dataKind: z.enum(['curated', 'sourcedSurvey']),
+    surveyProvenanceHu: hungarianText.optional(),
+    surveyDenominator: z.number().int().positive().optional(),
+    surveyDate: z.string().date().optional(),
+    maxStrikes: z.number().int().min(1).max(10).default(3),
+  })
+  .superRefine((question, context) => {
+    const ids = question.answers.map((answer) => answer.id);
+    if (new Set(ids).size !== ids.length) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['answers'],
+        message: 'A válaszok azonosítóinak különbözniük kell.',
+      });
+    }
+    // Every spelling must point at exactly one answer, or a guess could open the wrong slot.
+    const owners = new Map<string, string>();
+    for (const answer of question.answers) {
+      for (const text of [answer.labelHu, ...answer.aliasesHu]) {
+        const key = normalizeGuess(text);
+        const owner = owners.get(key);
+        if (!key || (owner !== undefined && owner !== answer.id)) {
+          context.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['answers'],
+            message: `Ez a válaszváltozat nem egyértelmű: „${text}”.`,
+          });
+        }
+        owners.set(key, answer.id);
+      }
+    }
+    if (
+      question.dataKind === 'sourcedSurvey' &&
+      (!question.surveyProvenanceHu || !question.sources?.length)
+    ) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['surveyProvenanceHu'],
+        message: 'Valódi felmérésnél a forrás és a felmérés leírása is kötelező.',
+      });
+    }
+  });
 
 /**
  * One picture-word: an emoji `symbol` or a local image. `labelHu` names the picture (never the

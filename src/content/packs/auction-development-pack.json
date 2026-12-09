@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "auction-development",
+  "titleHu": "Ki tud többet? fejlesztői csomag",
+  "questions": [
+    {
+      "id": "auction-vizi-allatok",
+      "gameId": "auction",
+      "promptHu": "Hány választ vállaltok?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "categoryHu": "Mondjatok olyan állatokat, amelyek vízben élnek!",
+      "seconds": 30,
+      "minBid": 1,
+      "maxBid": 20,
+      "examplesHu": ["hal", "béka", "delfin", "bálna", "rák", "polip", "teknős", "cápa"]
+    },
+    {
+      "id": "auction-piros",
+      "gameId": "auction",
+      "promptHu": "Hány választ vállaltok?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "categoryHu": "Mondjatok piros színű dolgokat!",
+      "seconds": 30,
+      "minBid": 1,
+      "maxBid": 20,
+      "examplesHu": ["eper", "paradicsom", "tűzoltóautó", "katicabogár", "cseresznye", "pipacs"]
+    },
+    {
+      "id": "auction-gyumolcsok",
+      "gameId": "auction",
+      "promptHu": "Hány választ vállaltok?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "categoryHu": "Mondjatok gyümölcsöket!",
+      "seconds": 30,
+      "minBid": 1,
+      "maxBid": 25,
+      "examplesHu": ["alma", "körte", "szilva", "banán", "narancs", "barack", "szőlő", "dinnye"]
+    },
+    {
+      "id": "auction-konyha",
+      "gameId": "auction",
+      "promptHu": "Hány választ vállaltok?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "categoryHu": "Mondjatok dolgokat, amelyek a konyhában vannak!",
+      "seconds": 40,
+      "minBid": 1,
+      "maxBid": 25,
+      "examplesHu": ["hűtő", "tűzhely", "kanál", "lábas", "bögre", "mosogató", "tányér"]
+    },
+    {
+      "id": "auction-mesehosok",
+      "gameId": "auction",
+      "promptHu": "Hány választ vállaltok?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "categoryHu": "Mondjatok mesehősöket!",
+      "seconds": 40,
+      "minBid": 1,
+      "maxBid": 20,
+      "examplesHu": ["Piroska", "Hófehérke", "Hamupipőke", "Vuk", "Mazsola", "Pinokkió"]
+    },
+    {
+      "id": "auction-varosok",
+      "gameId": "auction",
+      "promptHu": "Hány választ vállaltok?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "categoryHu": "Mondjatok magyar városokat!",
+      "seconds": 40,
+      "minBid": 1,
+      "maxBid": 30,
+      "examplesHu": ["Budapest", "Debrecen", "Szeged", "Pécs", "Győr", "Miskolc", "Eger"]
+    },
+    {
+      "id": "auction-sportagak",
+      "gameId": "auction",
+      "promptHu": "Hány választ vállaltok?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "categoryHu": "Mondjatok sportágakat!",
+      "seconds": 30,
+      "minBid": 1,
+      "maxBid": 25,
+      "examplesHu": ["foci", "úszás", "kosárlabda", "tenisz", "vízilabda", "kézilabda", "futás"]
+    }
+  ],
+  "assets": []
+}

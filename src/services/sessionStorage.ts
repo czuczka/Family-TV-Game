@@ -29,6 +29,47 @@ const timerSchema = z.object({
   runningSince: z.number().nullable(),
 });
 
+const surveySchema = z.object({
+  revealed: z.array(z.string().min(1)),
+  strikes: z.number().int().nonnegative(),
+  maxStrikes: z.number().int().positive(),
+  lastGuess: z
+    .object({
+      text: z.string(),
+      outcome: z.enum(['matched', 'duplicate', 'unmatched']),
+      answerId: z.string().nullable(),
+    })
+    .nullable(),
+  activeParticipantId: z.string().nullable(),
+});
+
+const auctionSchema = z.object({
+  stage: z.enum(['bidding', 'ready', 'counting', 'done']),
+  order: z.array(z.string().min(1)),
+  turn: z.number().int().nonnegative(),
+  bids: z.array(
+    z.object({ participantId: z.string().min(1), amount: z.number().int().positive() }),
+  ),
+  passed: z.array(z.string().min(1)),
+  target: z.number().int().positive(),
+  winnerId: z.string().nullable(),
+  count: z.number().int().nonnegative(),
+  notes: z.array(z.string()),
+  outcome: z.enum(['success', 'fail']).nullable(),
+  minBid: z.number().int().positive(),
+  maxBid: z.number().int().positive(),
+});
+
+const voteSchema = z.object({
+  countdownAt: z.number().nullable(),
+  result: z
+    .discriminatedUnion('kind', [
+      z.object({ kind: z.literal('tie') }),
+      z.object({ kind: z.literal('named'), name: z.string().min(1) }),
+    ])
+    .nullable(),
+});
+
 /** Fields added after Milestone 1 have defaults, so older Pixeltipp-only saves still resume. */
 const sessionStateSchema = z
   .object({
@@ -36,9 +77,9 @@ const sessionStateSchema = z
     sessionId: z.string().min(1),
     seed: z.number().int(),
     settings: z.object({
-      mode: z.enum(['cooperative', 'teams']),
+      mode: z.enum(['cooperative', 'teams', 'individual']),
       scoringEnabled: z.boolean(),
-      participants: z.array(participantSchema),
+      participants: z.array(participantSchema).max(8),
       gameIds: z.array(gameIdSchema).min(1).default(['pixel']),
       difficulty: z.enum(['kids', 'family', 'adult']).default('family'),
       theme: z.enum(['all', 'generations']).default('all'),
@@ -58,6 +99,9 @@ const sessionStateSchema = z
         observationDone: z.boolean().default(false),
         hintShown: z.boolean().default(false),
         timer: timerSchema.nullable().default(null),
+        survey: surveySchema.nullable().default(null),
+        auction: auctionSchema.nullable().default(null),
+        vote: voteSchema.nullable().default(null),
         skipped: z.boolean(),
         completed: z.boolean(),
       }),

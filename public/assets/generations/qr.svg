@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title">
+  <title id="title">Eredeti mintaillusztráció (nem olvasható kód)</title>
+  <rect width="1200" height="675" fill="#e3f1ee"/>
+  <rect x="360" y="97" width="480" height="480" rx="24" fill="#fff" stroke="#2f3a4a" stroke-width="10"/>
+  <g fill="#1d2233">
+    <path d="M400 137h120v120H400zM680 137h120v120H680zM400 417h120v120H400z"/>
+  </g>
+  <g fill="#fff"><path d="M418 155h84v84h-84zM698 155h84v84h-84zM418 435h84v84h-84z"/></g>
+  <g fill="#1d2233">
+    <path d="M436 173h48v48h-48zM716 173h48v48h-48zM436 453h48v48h-48z"/>
+    <path d="M560 137h30v30h-30zM600 177h30v30h-30zM560 217h30v60h-30zM620 237h40v30h-40z"/>
+    <path d="M400 297h30v30h-30zM450 297h60v30h-60zM540 297h30v70h-30zM600 307h80v30h-80z"/>
+    <path d="M700 297h30v30h-30zM750 287h50v30h-50zM420 357h30v30h-30zM470 357h30v40h-30z"/>
+    <path d="M640 357h30v30h-30zM700 357h60v30h-60zM770 347h30v60h-30zM560 407h30v30h-30z"/>
+    <path d="M610 417h40v30h-40zM680 417h30v60h-30zM740 437h60v30h-60zM560 467h60v30h-60z"/>
+    <path d="M640 497h30v40h-30zM700 507h40v30h-40zM760 487h40v50h-40zM560 517h30v20h-30z"/>
+  </g>
+</svg>

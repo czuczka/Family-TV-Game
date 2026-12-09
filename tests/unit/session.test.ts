@@ -113,7 +113,12 @@ describe('sessionReducer', () => {
 
   it('refuses to create a session without any eligible question', () => {
     expect(() =>
-      createSession(makeSettings({ gameIds: ['survey'] }), questions, 1, 'empty'),
+      createSession(
+        makeSettings({ gameIds: ['survey'] }),
+        questions.filter((question) => question.gameId !== 'survey'),
+        1,
+        'empty',
+      ),
     ).toThrow(InsufficientContentError);
   });
 });

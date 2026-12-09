@@ -1,15 +1,16 @@
 import { expect, test } from '@playwright/test';
-import { collectErrors, openSetup } from './helpers';
+import { collectErrors, finishChallengeVerbally, openSetup } from './helpers';
 
-test('all seven games can be completed in one mixed, purely verbal session', async ({ page }) => {
+test('all eleven games can be completed in one mixed, purely verbal session', async ({ page }) => {
+  test.setTimeout(90_000);
   const errors = collectErrors(page);
-  await openSetup(page, { rounds: 10 });
+  await openSetup(page, { rounds: 15 });
   await page.getByRole('button', { name: 'Játék indítása' }).click();
 
   const screen = page.locator('.game-screen');
   const seen = new Set<string>();
-  for (let round = 1; round <= 10; round += 1) {
-    await expect(page.getByLabel(`${round}. kör a 10-ből`)).toBeVisible();
+  for (let round = 1; round <= 15; round += 1) {
+    await expect(page.getByLabel(`${round}. kör a 15-ből`)).toBeVisible();
     await page.getByRole('button', { name: 'Kezdődhet' }).click();
     await expect(screen).toHaveAttribute('data-phase', 'challenge');
     const gameId = (await screen.getAttribute('data-game-id'))!;
@@ -34,21 +35,25 @@ test('all seven games can be completed in one mixed, purely verbal session', asy
       await noLeak();
     }
 
-    // Kids answer out loud: the host reveals without any on-screen selection.
-    await page.getByRole('button', { name: 'Megoldás' }).click();
+    // Kids answer out loud: the host ends each challenge without any on-screen selection.
+    await finishChallengeVerbally(page, gameId);
     await expect(page.locator('.round-panel.is-revealed')).toBeVisible();
-    await page.getByRole('button', { name: round === 10 ? 'Eredmények' : 'Következő kör' }).click();
+    await page.getByRole('button', { name: round === 15 ? 'Eredmények' : 'Következő kör' }).click();
   }
 
   await expect(page.getByRole('heading', { name: 'Szép játék volt!' })).toBeVisible();
-  await expect(page.getByText('10 kört játszottatok végig együtt.')).toBeVisible();
+  await expect(page.getByText('15 kört játszottatok végig együtt.')).toBeVisible();
   expect([...seen].sort()).toEqual([
+    'auction',
     'compare',
+    'family_vote',
+    'generations',
     'memory',
     'object',
     'pixel',
     'rebus',
     'sort',
+    'survey',
     'truth',
   ]);
   expect(errors).toEqual([]);
@@ -111,7 +116,7 @@ test('setup fits the TV and offers a shorter session when content runs out', asy
   await expect(page.getByRole('button', { name: /^Játék indítása/ })).toBeDisabled();
 
   await page.getByRole('button', { name: /^Pixeltipp/ }).click();
-  await page.getByRole('button', { name: /^Két csapat/ }).click();
+  await page.getByRole('button', { name: /^Csapatok/ }).click();
   const overflow = await page.evaluate(() => ({
     horizontal: document.documentElement.scrollWidth > document.documentElement.clientWidth,
     vertical: document.documentElement.scrollHeight > document.documentElement.clientHeight,

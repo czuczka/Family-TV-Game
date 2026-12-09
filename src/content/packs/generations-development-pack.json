@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "generations-development",
+  "titleHu": "Generációk csatája fejlesztői csomag",
+  "questions": [
+    {
+      "id": "gen-kazetta",
+      "gameId": "generations",
+      "promptHu": "Mi ez, és hogyan használták?",
+      "difficulty": "easy",
+      "tags": ["development", "generations"],
+      "era": "retro",
+      "format": "identify",
+      "clueAssetId": "gen-kazetta-kep",
+      "answerHu": "Magnókazetta",
+      "aliasesHu": ["kazetta", "magnószalag", "audiokazetta", "zenekazetta"],
+      "explanationHu": "A műanyag tokban vékony mágnesszalag volt, erre vették fel a zenét. Ha összegabalyodott, egy ceruzával tekerték vissza.",
+      "sources": ["https://en.wikipedia.org/wiki/Cassette_tape"]
+    },
+    {
+      "id": "gen-diavetito",
+      "gameId": "generations",
+      "promptHu": "Mire használták?",
+      "difficulty": "medium",
+      "tags": ["development", "generations"],
+      "era": "retro",
+      "format": "explain",
+      "clueHu": "Diavetítő és egy tekercs diafilm",
+      "answerHu": "Mesét vetítettek vele a falra",
+      "aliasesHu": ["vetítés", "diafilmet vetítettek", "képeket vetítettek a falra"],
+      "explanationHu": "A diafilm kockáit egymás után a falra vetítették, és valaki felolvasta a képek alatti szöveget. Sok családban ez volt az esti mese.",
+      "sources": ["https://en.wikipedia.org/wiki/Filmstrip"]
+    },
+    {
+      "id": "gen-telefonkartya",
+      "gameId": "generations",
+      "promptHu": "Mire kellett?",
+      "difficulty": "medium",
+      "tags": ["development", "generations"],
+      "era": "retro",
+      "format": "explain",
+      "clueHu": "Telefonkártya",
+      "answerHu": "Utcai telefonfülkéből lehetett vele telefonálni",
+      "aliasesHu": ["telefonfülke", "nyilvános telefon", "telefonáláshoz"],
+      "explanationHu": "A kártyára előre befizetett beszélgetési egységek kerültek. A nyilvános telefonba dugva annyi ideig lehetett beszélni, amennyi egység maradt rajta.",
+      "sources": ["https://en.wikipedia.org/wiki/Telephone_card"]
+    },
+    {
+      "id": "gen-qr",
+      "gameId": "generations",
+      "promptHu": "Mi ez, és mire jó?",
+      "difficulty": "easy",
+      "tags": ["development", "generations"],
+      "era": "modern",
+      "format": "identify",
+      "clueAssetId": "gen-qr-kep",
+      "answerHu": "QR-kód",
+      "aliasesHu": ["qr kód", "kód", "vonalkód"],
+      "explanationHu": "A telefon kamerájával beolvasva megnyit egy weboldalt, például egy étlapot vagy egy jegyet. (A képen csak egy minta látható, nem valódi kód.)",
+      "sources": ["https://en.wikipedia.org/wiki/QR_code"]
+    },
+    {
+      "id": "gen-okosora",
+      "gameId": "generations",
+      "promptHu": "Mi ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development", "generations"],
+      "era": "modern",
+      "format": "identify",
+      "clueAssetId": "gen-okosora-kep",
+      "answerHu": "Okosóra",
+      "aliasesHu": ["okos óra", "digitális óra", "sportóra"],
+      "explanationHu": "A karon hordott kis számítógép mutatja az időt, de számolja a lépéseket, és az üzeneteket is jelzi a telefonról.",
+      "sources": ["https://en.wikipedia.org/wiki/Smartwatch"]
+    },
+    {
+      "id": "gen-lenemitas",
+      "gameId": "generations",
+      "promptHu": "Mit jelent?",
+      "difficulty": "medium",
+      "tags": ["development", "generations"],
+      "era": "modern",
+      "format": "explain",
+      "clueHu": "„Elnézést, le voltam némítva!” – mondja valaki egy videóhívásban.",
+      "answerHu": "Ki volt kapcsolva a mikrofonja, ezért nem hallották",
+      "aliasesHu": ["némítás", "ki volt kapcsolva a mikrofon", "nem hallották"],
+      "explanationHu": "Videóhívásban egy gombbal ki lehet kapcsolni a saját mikrofonunkat. Ha valaki elfelejti visszakapcsolni, hiába beszél, a többiek nem hallják."
+    },
+    {
+      "id": "gen-rubik",
+      "gameId": "generations",
+      "promptHu": "Mi ez a játék?",
+      "difficulty": "easy",
+      "tags": ["development", "generations"],
+      "era": "shared",
+      "format": "identify",
+      "clueAssetId": "gen-rubik-kep",
+      "answerHu": "Rubik-kocka",
+      "aliasesHu": ["bűvös kocka", "rubik kocka", "rubikkocka"],
+      "explanationHu": "Rubik Ernő találta fel 1974-ben. A nagyszülők is forgatták, és ma is versenyeznek vele, ki rakja ki a leggyorsabban.",
+      "sources": ["https://en.wikipedia.org/wiki/Rubik%27s_Cube"]
+    },
+    {
+      "id": "gen-papirsarkany",
+      "gameId": "generations",
+      "promptHu": "Mi ez?",
+      "difficulty": "easy",
+      "tags": ["development", "generations"],
+      "era": "shared",
+      "format": "identify",
+      "clueHu": "Hosszú zsinóron, a szélben repül, és sokszor szalagos farka is van.",
+      "answerHu": "Papírsárkány",
+      "aliasesHu": ["sárkány", "sárkányeregetés"],
+      "explanationHu": "Évszázadok óta eregetik, a nagyszülők gyerekkorában is ősszel került elő, és ma is kedvelt szabadtéri játék.",
+      "sources": ["https://en.wikipedia.org/wiki/Kite"]
+    }
+  ],
+  "assets": [
+    {
+      "id": "gen-kazetta-kep",
+      "path": "assets/generations/kazetta.svg",
+      "altHu": "Egy régi tárgy rajza",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    },
+    {
+      "id": "gen-qr-kep",
+      "path": "assets/generations/qr.svg",
+      "altHu": "Fekete-fehér négyzetes minta",
+      "credit": "Saját, eredeti SVG illusztráció (nem olvasható minta)",
+      "license": "Projekt saját tartalma"
+    },
+    {
+      "id": "gen-okosora-kep",
+      "path": "assets/generations/okosora.svg",
+      "altHu": "Egy mai tárgy rajza",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    },
+    {
+      "id": "gen-rubik-kep",
+      "path": "assets/generations/rubik.svg",
+      "altHu": "Egy színes játék rajza",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    }
+  ]
+}

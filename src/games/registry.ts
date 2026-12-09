@@ -98,7 +98,7 @@ export function getGameDefinition(gameId: GameId): GameDefinition {
   return gameRegistry[gameId];
 }
 
-/** Games with a finished round renderer, in setup-tile order. Others arrive in later milestones. */
+/** Games with a finished round renderer, in setup-tile order: the full V1 roster. */
 export const PLAYABLE_GAME_IDS: readonly GameId[] = [
   'memory',
   'sort',
@@ -107,6 +107,10 @@ export const PLAYABLE_GAME_IDS: readonly GameId[] = [
   'rebus',
   'object',
   'pixel',
+  'survey',
+  'auction',
+  'family_vote',
+  'generations',
 ];
 
 export function isPlayableGame(gameId: GameId): boolean {

@@ -6,7 +6,7 @@ import {
   pickFreePlayQuestion,
 } from '../../src/engine/scheduler';
 import { PLAYABLE_GAME_IDS } from '../../src/games/registry';
-import { questions } from './helpers';
+import { questions, withoutGame } from './helpers';
 
 const gameOf = (id: string) => questions.find((question) => question.id === id)!.gameId;
 
@@ -115,7 +115,7 @@ describe('createSchedule', () => {
       createSchedule(questions, { gameIds: [], difficulty: 'family', roundCount: 5, seed: 1 }),
     ).toEqual([]);
     expect(
-      createSchedule(questions, {
+      createSchedule(withoutGame('survey'), {
         gameIds: ['survey'],
         difficulty: 'family',
         roundCount: 5,
@@ -167,6 +167,6 @@ describe('pickFreePlayQuestion', () => {
   });
 
   it('returns nothing for a game without eligible content', () => {
-    expect(pickFreePlayQuestion(questions, request, 'auction', [])).toBeNull();
+    expect(pickFreePlayQuestion(withoutGame('auction'), request, 'auction', [])).toBeNull();
   });
 });

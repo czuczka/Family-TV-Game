@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { AssetRef, GameId, QuestionOf } from '../content/schemas';
-import type { RoundProgress, SessionAction } from '../engine/session';
+import type { Participant, RoundProgress, SessionAction } from '../engine/session';
 
 export type RoundViewProps<G extends GameId> = Readonly<{
   question: QuestionOf<G>;
@@ -10,6 +10,9 @@ export type RoundViewProps<G extends GameId> = Readonly<{
   paused: boolean;
   dispatch: (action: SessionAction) => void;
   getAsset: (assetId: string) => AssetRef | undefined;
+  /** Teams or players of the session; empty in cooperative play. */
+  participants: readonly Participant[];
+  scoringEnabled: boolean;
   /** Rendered at the end of the reveal panel (scoring controls, hints). */
   revealExtras?: ReactNode;
 }>;

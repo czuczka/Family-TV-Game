@@ -21,7 +21,7 @@ product specification; this file is the concise execution and status view.
 | 1         | Pixeltipp vertical slice          | Complete    | Complete five-round single-device Pixeltipp session        |
 | 2         | Core visual and knowledge rounds  | Complete    | Five minigames work in mixed sessions                      |
 | 3         | Creative and discovery rounds     | Complete    | Seven minigames plus free play work verbally               |
-| 4         | Social and interactive rounds     | Not started | All 11 minigames and scoring modes work                    |
+| 4         | Social and interactive rounds     | Complete    | All 11 minigames and scoring modes work                    |
 | 5         | Game-show polish and reliability  | Not started | Cohesive, resumable and accessible TV experience           |
 | 6         | Custom family content             | Not started | Safe local pack import/export and family content workflow  |
 | 7         | Content completion and deployment | Not started | 120 reviewed prompts and deployable production release     |
@@ -161,7 +161,7 @@ product specification; this file is the concise execution and status view.
 
 ## Milestone 4 — Social and interactive rounds
 
-**Status:** Not started  
+**Status:** Complete  
 **Depends on:** Milestone 3  
 **Purpose:** Complete the fixed 11-game V1 roster and the competitive/social session modes.
 

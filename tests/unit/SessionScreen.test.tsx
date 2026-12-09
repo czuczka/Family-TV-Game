@@ -171,7 +171,12 @@ describe('SessionScreen — no answer leaks in knowledge rounds', () => {
       );
       const { unmount } = renderSession(challenge);
       unmount();
-      const revealed = renderSession(step(challenge, { type: 'REVEAL' }));
+      // An auction ends through its own result rather than a plain reveal.
+      const reveal: SessionAction[] =
+        question.gameId === 'auction'
+          ? [{ type: 'AUCTION_START' }, { type: 'AUCTION_FINISH' }]
+          : [{ type: 'REVEAL' }];
+      const revealed = renderSession(step(challenge, ...reveal));
       expect(document.querySelector('.round-panel.is-revealed'), question.id).not.toBeNull();
       revealed.unmount();
     }

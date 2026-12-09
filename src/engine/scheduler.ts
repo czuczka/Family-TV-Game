@@ -64,13 +64,14 @@ export function createSchedule(questions: readonly Question[], request: Schedule
   const eligible = getEligibleQuestions(questions, request);
   const gameOrder = [...new Set(request.gameIds)];
   const pools = new Map<GameId, string[]>(
-    gameOrder.map((gameId) => [
-      gameId,
-      seededShuffle(
-        eligible.filter((question) => question.gameId === gameId).map((question) => question.id),
+    gameOrder.map((gameId) => {
+      const shuffled = seededShuffle(
+        eligible.filter((question) => question.gameId === gameId),
         (request.seed ^ hashString(gameId)) >>> 0,
-      ),
-    ]),
+      );
+      const ordered = gameId === 'generations' ? alternateEras(shuffled) : shuffled;
+      return [gameId, ordered.map((question) => question.id)];
+    }),
   );
   const random = createSeededRandom(request.seed);
   const hasContent = (gameId: GameId) => (pools.get(gameId)?.length ?? 0) > 0;
@@ -135,6 +136,61 @@ function findUrgentGame(
   return null;
 }
 
+type Era = 'retro' | 'modern' | 'shared';
+const eraOf = (question: Question): Era | null =>
+  question.gameId === 'generations' ? question.era : null;
+
+/**
+ * Generációk csatája order: retro and modern alternate while both have content, and a shared-era
+ * clue follows each retro–modern pair. Input order (already shuffled) is kept within each era.
+ */
+export function alternateEras<Q extends Question>(questions: readonly Q[]): Q[] {
+  const pools: Record<Era, Q[]> = { retro: [], modern: [], shared: [] };
+  for (const question of questions) pools[eraOf(question) ?? 'shared'].push(question);
+
+  const ordered: Q[] = [];
+  let last: 'retro' | 'modern' | null = null;
+  let sinceShared = 0;
+  while (ordered.length < questions.length) {
+    let era: Era;
+    if (sinceShared >= 2 && pools.shared.length > 0) {
+      era = 'shared';
+    } else {
+      const want: 'retro' | 'modern' =
+        last === 'retro'
+          ? 'modern'
+          : last === 'modern'
+            ? 'retro'
+            : pools.retro.length >= pools.modern.length
+              ? 'retro'
+              : 'modern';
+      const other: Era = want === 'retro' ? 'modern' : 'retro';
+      era = pools[want].length > 0 ? want : pools.shared.length > 0 ? 'shared' : other;
+    }
+    ordered.push(pools[era].shift()!);
+    if (era === 'shared') {
+      sinceShared = 0;
+    } else {
+      last = era;
+      sinceShared += 1;
+    }
+  }
+  return ordered;
+}
+
+/** The era that should follow the last Generációk round played: the opposite one. */
+function preferredEra(questions: readonly Question[], used: readonly string[]): Era | null {
+  const byId = new Map(questions.map((question) => [question.id, question]));
+  for (let index = used.length - 1; index >= 0; index -= 1) {
+    const question = byId.get(used[index]);
+    const era = question ? eraOf(question) : null;
+    if (!era) continue;
+    if (era === 'shared') return null;
+    return era === 'retro' ? 'modern' : 'retro';
+  }
+  return null;
+}
+
 export type FreePlayAvailability = Readonly<{ total: number; remaining: number }>;
 
 /** Per-game question counts for the free-play picker; `used` is the session's schedule so far. */
@@ -169,6 +225,11 @@ export function pickFreePlayQuestion(
     candidates = eligible.length > 1 ? eligible.filter((q) => q.id !== last) : eligible;
   }
   if (candidates.length === 0) return null;
+  if (gameId === 'generations') {
+    const era = preferredEra(eligible, used);
+    const matching = candidates.filter((question) => eraOf(question) === era);
+    if (matching.length > 0) candidates = matching;
+  }
   const seed = (request.seed ^ hashString(gameId) ^ Math.imul(used.length + 1, 0x9e3779b1)) >>> 0;
   return seededShuffle(candidates, seed)[0];
 }

@@ -1,5 +1,6 @@
 import type { Question } from '../content/schemas';
-import { DEFAULT_REVEAL_STAGES, type RoundProgress } from '../engine/session';
+import { canStartCounting } from '../engine/auction';
+import { DEFAULT_REVEAL_STAGES, isSurveyGuessingOver, type RoundProgress } from '../engine/session';
 import type { ChallengeControls, HostButton } from './types';
 
 const reveal: HostButton = {
@@ -99,6 +100,77 @@ export function getChallengeControls(question: Question, round: RoundProgress): 
         ],
         spaceAction: reveal.action,
         hint: DEFAULT_HINT,
+      };
+    }
+    case 'survey': {
+      // Space never uncovers the whole board by accident while guesses are still coming.
+      const over = isSurveyGuessingOver(round);
+      return {
+        buttons: [{ ...reveal, id: 'reveal-all', label: 'Mutasd az összeset!' }],
+        spaceAction: over ? reveal.action : null,
+        hint: over ? DEFAULT_HINT : 'Írd be az elhangzott tippet · Esc: szünet',
+      };
+    }
+    case 'auction': {
+      const auction = round.auction;
+      if (!auction) return { buttons: [], spaceAction: null, hint: 'Esc: szünet' };
+      if (canStartCounting(auction)) {
+        const start = { type: 'AUCTION_START' } as const;
+        return {
+          buttons: [
+            { id: 'auction-start', label: 'Indulhat az idő!', action: start, variant: 'primary' },
+          ],
+          spaceAction: start,
+          hint: 'Szóköz: indul az idő · Esc: szünet',
+        };
+      }
+      if (auction.stage === 'counting') {
+        const count = { type: 'AUCTION_COUNT' } as const;
+        const reached = auction.count >= auction.target;
+        return {
+          buttons: [
+            {
+              id: 'auction-uncount',
+              label: 'Visszavonás',
+              action: { type: 'AUCTION_UNCOUNT' },
+              variant: 'secondary',
+              disabled: auction.count === 0,
+            },
+            {
+              id: 'auction-finish',
+              label: reached ? 'Teljesítve!' : 'Befejezés',
+              action: { type: 'AUCTION_FINISH' },
+              variant: reached ? 'primary' : 'secondary',
+            },
+            { id: 'auction-count', label: '+1 jó válasz', action: count, variant: 'primary' },
+          ],
+          spaceAction: count,
+          hint: 'Szóköz: +1 jó válasz · Esc: szünet',
+        };
+      }
+      return { buttons: [], spaceAction: null, hint: 'Licitáljatok sorban! · Esc: szünet' };
+    }
+    case 'family_vote': {
+      const started = round.vote?.countdownAt != null;
+      const countdown = { type: 'VOTE_COUNTDOWN' } as const;
+      const done = {
+        ...reveal,
+        label: 'Mindenki mutatott',
+        variant: started ? 'primary' : 'secondary',
+      } as const;
+      return {
+        buttons: [
+          {
+            id: 'vote-countdown',
+            label: '3, 2, 1!',
+            action: countdown,
+            variant: started ? 'secondary' : 'primary',
+            disabled: started,
+          },
+          done,
+        ],
+        spaceAction: started ? reveal.action : countdown,
+        hint: started ? 'Szóköz: tovább · Esc: szünet' : 'Szóköz: visszaszámlálás · Esc: szünet',
       };
     }
     default:

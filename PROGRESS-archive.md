@@ -2,6 +2,53 @@
 
 Finished-milestone details moved out of [PROGRESS.md](PROGRESS.md). Newest first.
 
+## Completed in Milestone 4
+
+- Added the final four games, completing the 11-game roster (`PLAYABLE_GAME_IDS`):
+  - Mit mondana a többség? (`survey`): covered board sorted by points, host-typed guesses with
+    exact normalized label/alias matching (`games/survey/surveyMatcher.ts`, no fuzzy acceptance),
+    duplicate notice, unmatched guess → `✗ Hiba` strike or `Másképp írom`, strike limit, `Mutasd az
+összeset!` (never on `Space` while guessing is open). Input has `autocomplete="off"` and no
+    picker. Curated boards always show `Játékhoz összeállított válaszok` and game points.
+  - Ki tud többet? (`auction`): pure bidding logic in `engine/auction.ts` — rotating first bidder,
+    strictly increasing bids within min/max, passes, last-bidder-cannot-pass rule, automatic winner
+    at max bid or when all others passed, confirmed target, then a pausable timer with host
+    `+1 jó válasz` (`Space`), optional notes, undo, early finish or timeout → success/fail. Fewer
+    than two participants means the group sets its own target. No auto-award.
+  - Kire illik leginkább? (`family_vote`): scenario, `3, 2, 1!` countdown, optional tie / name /
+    participant-chip record on reveal, skip; scoring can never open (`canScoreRound`).
+  - Generációk csatája (`generations`): era badge, image or text clue, identify/explain prompt,
+    reveal with aliases, explanation and sources. Schedules alternate retro/modern with a shared
+    clue after each pair (`alternateEras`); free play prefers the opposite era.
+- Setup: `Közös játék`, `Csapatok` (2–4) and `Egyéni` (2–8) with editable names, colours, add/
+  remove and the global scoring toggle; three-column game tiles and the roster in the right column
+  so the screen fits 1280×720 even with 8 players.
+- Scoring: `+25/+50/+100` partial points, game suggestions (survey board subtotal for the active
+  team, `+100` for a successful bid), one award per recipient per round, integer 1–1000 only, undo
+  limited to the current round, no scoring for games without `manualScoring`.
+- Survey schema now rejects duplicate answer IDs, ambiguous normalized aliases and sourced surveys
+  without provenance and sources. Saves store `survey`/`auction`/`vote` round state and the
+  `individual` mode; older saves still resume.
+- Content: 7 survey, 7 auction, 7 family-vote and 8 generations development prompts (83 total),
+  4 original SVGs in `public/assets/generations/` with credit and licence.
+
+## Milestone 4 verification results
+
+- `node scripts/check.mjs --e2e` — format, lint, unit and build passed; 17 Vitest files with
+  140 tests passed; 42 Playwright tests passed (14 specs × 1280×720, 1366×768, 1920×1080).
+- E2E coverage: a 15-round mixed session in which all 11 games appear and are finished purely
+  verbally without leaks; a scored three-team session of survey (strike, show all, partial award),
+  auction (bid, passes, timer, `Space` count, success, suggested award + undo) and family vote
+  (`Space` countdown, no scoring, name record); a generations-only individual session checking
+  era alternation; setup without overflow for 3 teams and 4 players.
+- Unit coverage: survey aliases, normalization, no fuzzy match, duplicates, unmatched guesses,
+  strikes and limit, foreign answer IDs, ambiguous-alias and sourced-survey schema rejection; bid
+  rotation, legality, passes, max bid, forced last bidder, single-participant mode, target success,
+  timeout failure, pause/resume of the answer clock; family-vote tie/name/skip and guaranteed
+  no-score; era alternation in schedules and free play; partial/invalid/duplicate awards, undo
+  scope across transitions, global scoring off, individual recipients; setup roster limits.
+- New setup and round screens were reviewed from 1280×720 screenshots of the production build.
+
 ## Completed in Milestone 3
 
 - Added Képbeszéd (`rebus`) and Mire való ez? (`object`) with dedicated renderers. Both run on

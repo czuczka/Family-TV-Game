@@ -8,11 +8,15 @@ const GAME_LABELS = [
   'Képbeszéd',
   'Mire való ez?',
   'Pixeltipp',
+  'Mit mondana a többség?',
+  'Ki tud többet?',
+  'Kire illik leginkább?',
+  'Generációk csatája',
 ] as const;
 
 export type GameLabel = (typeof GAME_LABELS)[number];
 
-const escape = (text: string) => text.replace(/[?!]/g, (match) => `\\${match}`);
+export const escape = (text: string) => text.replace(/[?!]/g, (match) => `\\${match}`);
 
 export function collectErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -44,5 +48,20 @@ export async function openSetup(
     await page.getByRole('button', { name: 'Szabad játék', exact: true }).click();
   } else if (options.rounds) {
     await page.getByRole('button', { name: `${options.rounds} kör`, exact: true }).click();
+  }
+}
+
+/** Ends the current challenge the way a purely verbal group would, for any game. */
+export async function finishChallengeVerbally(page: Page, gameId: string) {
+  if (gameId === 'survey') {
+    await page.getByRole('button', { name: 'Mutasd az összeset!' }).click();
+  } else if (gameId === 'auction') {
+    await page.getByRole('button', { name: 'Indulhat az idő!' }).click();
+    await page.getByRole('button', { name: 'Befejezés' }).click();
+  } else if (gameId === 'family_vote') {
+    await page.getByRole('button', { name: '3, 2, 1!' }).click();
+    await page.getByRole('button', { name: 'Mindenki mutatott' }).click();
+  } else {
+    await page.getByRole('button', { name: 'Megoldás' }).click();
   }
 }

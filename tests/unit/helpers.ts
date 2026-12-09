@@ -43,3 +43,8 @@ export function findQuestion<G extends GameId>(gameId: G, id: string) {
   if (!question) throw new Error(`Missing test question ${id}`);
   return question;
 }
+
+/** The bundled catalog minus one game, for empty-pool scenarios. */
+export function withoutGame(gameId: GameId) {
+  return questions.filter((question) => question.gameId !== gameId);
+}

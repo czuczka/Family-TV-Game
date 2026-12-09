@@ -1,4 +1,17 @@
 import type { GameId, Question } from '../content/schemas';
+import { getGameDefinition } from '../games/registry';
+import {
+  adjustTarget,
+  countAnswer,
+  createAuction,
+  finishAuction,
+  getAuctionLimits,
+  passBid,
+  placeBid,
+  startCounting,
+  uncountAnswer,
+  type AuctionState,
+} from './auction';
 import { hashString, seededShuffle } from './rng';
 import {
   countAvailableRounds,
@@ -12,7 +25,9 @@ export const DEFAULT_REVEAL_STAGES = [8, 16, 32, 64, 128, 256] as const;
 export const ROUND_COUNT_OPTIONS = [5, 10, 15, 20] as const;
 export const DEFAULT_ROUND_COUNT = 15;
 
-export type SessionMode = 'cooperative' | 'teams';
+export type SessionMode = 'cooperative' | 'teams' | 'individual';
+export const MAX_AWARD_POINTS = 1000;
+const VOTE_NAME_MAX_LENGTH = 40;
 /** `mixed`: a fixed, pre-scheduled session. `free`: the host picks the game before every round. */
 export type PlayMode = 'mixed' | 'free';
 export type RoundPhase = 'intro' | 'challenge' | 'reveal' | 'scoring';
@@ -52,8 +67,38 @@ export type RoundProgress = Readonly<{
   /** Képbeszéd / Mire való ez?: the host has shown the optional hint. */
   hintShown: boolean;
   timer: TimerState | null;
+  /** Mit mondana a többség? board progress. */
+  survey: SurveyProgress | null;
+  /** Ki tud többet? bidding and counting. */
+  auction: AuctionState | null;
+  /** Kire illik leginkább? countdown and optional result. */
+  vote: VoteProgress | null;
   skipped: boolean;
   completed: boolean;
+}>;
+
+export type SurveyGuessOutcome = 'matched' | 'duplicate' | 'unmatched';
+
+export type SurveyProgress = Readonly<{
+  /** Answers uncovered by matched guesses, in the order they were found. */
+  revealed: readonly string[];
+  strikes: number;
+  maxStrikes: number;
+  lastGuess: Readonly<{
+    text: string;
+    outcome: SurveyGuessOutcome;
+    answerId: string | null;
+  }> | null;
+  /** Team or player whose turn it is, when scores are kept. */
+  activeParticipantId: string | null;
+}>;
+
+export type VoteResult = Readonly<{ kind: 'tie' }> | Readonly<{ kind: 'named'; name: string }>;
+
+export type VoteProgress = Readonly<{
+  /** Wall-clock start of the 3–2–1 countdown; `null` until the host starts it. */
+  countdownAt: number | null;
+  result: VoteResult | null;
 }>;
 
 export type ScoreAward = Readonly<{
@@ -88,11 +133,24 @@ export type SessionAction =
   | { type: 'SORT_UNDO' }
   | { type: 'SORT_RESET' }
   | { type: 'SHOW_HINT' }
+  | { type: 'SURVEY_GUESS'; guess: string; answerId: string | null }
+  | { type: 'SURVEY_STRIKE' }
+  | { type: 'SURVEY_DISMISS' }
+  | { type: 'SET_ACTIVE_PARTICIPANT'; participantId: string }
+  | { type: 'AUCTION_ADJUST'; delta: number }
+  | { type: 'AUCTION_BID' }
+  | { type: 'AUCTION_PASS' }
+  | { type: 'AUCTION_START'; now?: number }
+  | { type: 'AUCTION_COUNT'; note?: string }
+  | { type: 'AUCTION_UNCOUNT' }
+  | { type: 'AUCTION_FINISH'; now?: number }
+  | { type: 'VOTE_COUNTDOWN'; now?: number }
+  | { type: 'VOTE_RECORD'; result: VoteResult | null }
   | { type: 'PLAY_GAME'; question: Question; replay?: boolean }
   | { type: 'FINISH_SESSION'; completedAt?: string }
   | { type: 'REVEAL' }
   | { type: 'OPEN_SCORING' }
-  | { type: 'AWARD_POINTS'; recipientId: string; points: 50 | 100 }
+  | { type: 'AWARD_POINTS'; recipientId: string; points: number }
   | { type: 'UNDO_LAST_AWARD' }
   | { type: 'SKIP_ROUND' }
   | { type: 'NEXT_ROUND'; completedAt?: string }
@@ -143,12 +201,31 @@ function getChoices(question: Question, seed: number): string[] {
       return ['true', 'false'];
     case 'object':
       return question.options?.map((option) => option.id) ?? [];
+    case 'survey':
+      // Board order: most popular answer first, as on the covered slots.
+      return getSurveyBoard(question).map((answer) => answer.id);
     default:
       return [];
   }
 }
 
-function createRound(question: Question, seed: number): RoundProgress {
+export function getSurveyBoard(question: Extract<Question, { gameId: 'survey' }>) {
+  return [...question.answers].sort((a, b) => b.points - a.points);
+}
+
+function createTimerFor(question: Question): TimerState | null {
+  if (question.gameId === 'memory') return createTimer(question.observeSeconds * 1000);
+  if (question.gameId === 'auction') return createTimer(question.seconds * 1000);
+  return null;
+}
+
+function createRound(
+  question: Question,
+  seed: number,
+  settings: SessionSettings,
+  roundIndex: number,
+): RoundProgress {
+  const participantIds = settings.participants.map((participant) => participant.id);
   return {
     questionId: question.id,
     gameId: question.gameId,
@@ -159,7 +236,22 @@ function createRound(question: Question, seed: number): RoundProgress {
     selection: [],
     observationDone: false,
     hintShown: false,
-    timer: question.gameId === 'memory' ? createTimer(question.observeSeconds * 1000) : null,
+    timer: createTimerFor(question),
+    survey:
+      question.gameId === 'survey'
+        ? {
+            revealed: [],
+            strikes: 0,
+            maxStrikes: question.maxStrikes,
+            lastGuess: null,
+            activeParticipantId: settings.scoringEnabled ? (participantIds[0] ?? null) : null,
+          }
+        : null,
+    auction:
+      question.gameId === 'auction'
+        ? createAuction(participantIds, roundIndex, getAuctionLimits(question))
+        : null,
+    vote: question.gameId === 'family_vote' ? { countdownAt: null, result: null } : null,
     skipped: false,
     completed: false,
   };
@@ -195,7 +287,9 @@ export function createSession(
     ...base,
     settings: { ...settings, roundCount: schedule.length },
     schedule,
-    rounds: schedule.map((questionId) => createRound(byId.get(questionId)!, seed)),
+    rounds: schedule.map((questionId, index) =>
+      createRound(byId.get(questionId)!, seed, settings, index),
+    ),
     phase: 'intro',
   };
 }
@@ -225,6 +319,39 @@ function isObserving(round: RoundProgress): boolean {
   return round.gameId === 'memory' && !round.observationDone;
 }
 
+/** Rounds whose challenge clock runs: memory observation and the auction answer countdown. */
+function hasLiveTimer(round: RoundProgress): boolean {
+  return isObserving(round) || round.auction?.stage === 'counting';
+}
+
+/** Family-vote rounds (and any game without manual scoring) never touch competitive scores. */
+export function canScoreRound(state: SessionState): boolean {
+  if (!state.settings.scoringEnabled || state.settings.participants.length === 0) return false;
+  if (state.phase === 'pick' || state.phase === 'summary') return false;
+  return getGameDefinition(getCurrentRound(state).gameId).capabilities.manualScoring;
+}
+
+function updateSurvey(
+  state: SessionState,
+  update: (survey: SurveyProgress) => SurveyProgress,
+): SessionState {
+  return updateCurrentRound(state, (current) =>
+    current.survey ? { ...current, survey: update(current.survey) } : current,
+  );
+}
+
+function updateAuction(
+  state: SessionState,
+  update: (auction: AuctionState) => AuctionState,
+): SessionState {
+  const auction = getCurrentRound(state).auction;
+  if (!auction) return state;
+  const next = update(auction);
+  return next === auction
+    ? state
+    : updateCurrentRound(state, (current) => ({ ...current, auction: next }));
+}
+
 const CHOICE_GAMES: ReadonlySet<GameId> = new Set(['memory', 'compare', 'truth', 'object']);
 const HINT_GAMES: ReadonlySet<GameId> = new Set(['rebus', 'object']);
 
@@ -238,7 +365,15 @@ function pickReducer(state: SessionState, action: SessionAction): SessionState {
       return {
         ...state,
         schedule: [...state.schedule, question.id],
-        rounds: [...state.rounds, createRound(question, state.seed + state.schedule.length)],
+        rounds: [
+          ...state.rounds,
+          createRound(
+            question,
+            state.seed + state.schedule.length,
+            state.settings,
+            state.schedule.length,
+          ),
+        ],
         currentRoundIndex: state.schedule.length,
         phase: 'intro',
         paused: false,
@@ -268,7 +403,8 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
       const now = action.now ?? Date.now();
       const started = updateCurrentRound(state, (current) => ({
         ...current,
-        timer: current.timer && isObserving(current) ? startTimer(current.timer, now) : null,
+        timer:
+          current.timer && isObserving(current) ? startTimer(current.timer, now) : current.timer,
       }));
       return { ...started, phase: 'challenge' };
     }
@@ -335,20 +471,127 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
       if (!inPlay || !HINT_GAMES.has(round.gameId) || round.hintShown) return state;
       return updateCurrentRound(state, (current) => ({ ...current, hintShown: true }));
 
+    case 'SURVEY_GUESS': {
+      const survey = round.survey;
+      if (!inPlay || !survey || !canSurveyGuess(survey, round.choices.length)) return state;
+      const text = action.guess.trim().slice(0, 80);
+      if (!text) return state;
+      const answerId =
+        action.answerId && round.choices.includes(action.answerId) ? action.answerId : null;
+      let outcome: SurveyGuessOutcome = 'unmatched';
+      if (answerId) outcome = survey.revealed.includes(answerId) ? 'duplicate' : 'matched';
+      return updateSurvey(state, (current) => ({
+        ...current,
+        revealed: outcome === 'matched' ? [...current.revealed, answerId!] : current.revealed,
+        lastGuess: { text, outcome, answerId },
+      }));
+    }
+
+    case 'SURVEY_STRIKE': {
+      const survey = round.survey;
+      if (!inPlay || !survey || survey.lastGuess?.outcome !== 'unmatched') return state;
+      if (survey.strikes >= survey.maxStrikes) return state;
+      return updateSurvey(state, (current) => ({
+        ...current,
+        strikes: current.strikes + 1,
+        lastGuess: null,
+      }));
+    }
+
+    case 'SURVEY_DISMISS':
+      if (!inPlay || !round.survey?.lastGuess) return state;
+      return updateSurvey(state, (current) => ({ ...current, lastGuess: null }));
+
+    case 'SET_ACTIVE_PARTICIPANT':
+      if (!inPlay || !round.survey || !state.settings.scoringEnabled) return state;
+      if (!state.settings.participants.some(({ id }) => id === action.participantId)) return state;
+      return updateSurvey(state, (current) => ({
+        ...current,
+        activeParticipantId: action.participantId,
+      }));
+
+    case 'AUCTION_ADJUST':
+      if (!inPlay || !Number.isInteger(action.delta)) return state;
+      return updateAuction(state, (auction) => adjustTarget(auction, action.delta));
+
+    case 'AUCTION_BID':
+      if (!inPlay) return state;
+      return updateAuction(state, placeBid);
+
+    case 'AUCTION_PASS':
+      if (!inPlay) return state;
+      return updateAuction(state, passBid);
+
+    case 'AUCTION_START': {
+      if (!inPlay || !round.auction) return state;
+      const started = updateAuction(state, startCounting);
+      if (started === state) return state;
+      const now = action.now ?? Date.now();
+      return updateCurrentRound(started, (current) => ({
+        ...current,
+        timer: current.timer ? startTimer(current.timer, now) : null,
+      }));
+    }
+
+    case 'AUCTION_COUNT':
+      if (!inPlay) return state;
+      return updateAuction(state, (auction) => countAnswer(auction, action.note));
+
+    case 'AUCTION_UNCOUNT':
+      if (!inPlay) return state;
+      return updateAuction(state, uncountAnswer);
+
+    case 'AUCTION_FINISH': {
+      // A timeout may arrive while the pause dialog opens; the result is still the same.
+      if (state.phase !== 'challenge' || round.auction?.stage !== 'counting') return state;
+      const now = action.now ?? Date.now();
+      const finished = updateCurrentRound(state, (current) => ({
+        ...current,
+        auction: current.auction ? finishAuction(current.auction) : null,
+        timer: current.timer ? pauseTimer(current.timer, now) : null,
+      }));
+      return { ...finished, phase: 'reveal' };
+    }
+
+    case 'VOTE_COUNTDOWN':
+      if (!inPlay || !round.vote || round.vote.countdownAt !== null) return state;
+      return updateCurrentRound(state, (current) => ({
+        ...current,
+        vote: { ...current.vote!, countdownAt: action.now ?? Date.now() },
+      }));
+
+    case 'VOTE_RECORD': {
+      if (state.phase !== 'reveal' || state.paused || !round.vote) return state;
+      let result: VoteResult | null = action.result;
+      if (result?.kind === 'named') {
+        const name = result.name.trim().slice(0, VOTE_NAME_MAX_LENGTH);
+        result = name ? { kind: 'named', name } : null;
+        if (!result) return state;
+      }
+      return updateCurrentRound(state, (current) => ({
+        ...current,
+        vote: { ...current.vote!, result },
+      }));
+    }
+
     case 'PLAY_GAME':
     case 'FINISH_SESSION':
       return state;
 
     case 'REVEAL':
       // The memory question must be on screen first, so the scene can never be revealed early.
-      return inPlay && !isObserving(round) ? { ...state, phase: 'reveal' } : state;
+      // An auction ends only through its own result (finish or timeout).
+      if (!inPlay || isObserving(round) || round.gameId === 'auction') return state;
+      return { ...state, phase: 'reveal' };
 
     case 'OPEN_SCORING':
-      if (state.phase !== 'reveal' || !state.settings.scoringEnabled) return state;
+      if (state.phase !== 'reveal' || !canScoreRound(state)) return state;
       return { ...state, phase: 'scoring' };
 
     case 'AWARD_POINTS': {
-      if (state.phase !== 'scoring' || state.paused || !state.settings.scoringEnabled) return state;
+      if (state.phase !== 'scoring' || state.paused || !canScoreRound(state)) return state;
+      if (!Number.isInteger(action.points) || action.points < 1) return state;
+      if (action.points > MAX_AWARD_POINTS) return state;
       const roundId = getRoundId(state);
       const validRecipient = state.settings.participants.some(
         (participant) => participant.id === action.recipientId,
@@ -372,10 +615,13 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
       };
     }
 
-    case 'UNDO_LAST_AWARD':
-      return state.phase === 'scoring' && state.awards.length > 0
-        ? { ...state, awards: state.awards.slice(0, -1) }
-        : state;
+    case 'UNDO_LAST_AWARD': {
+      // Undo only reaches this round's awards; earlier rounds' history stays untouched.
+      if (state.phase !== 'scoring' || state.paused) return state;
+      const last = state.awards.at(-1);
+      if (!last || last.roundId !== getRoundId(state)) return state;
+      return { ...state, awards: state.awards.slice(0, -1) };
+    }
 
     case 'SKIP_ROUND': {
       if ((state.phase !== 'intro' && state.phase !== 'challenge') || state.paused) return state;
@@ -411,13 +657,22 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
       const resumed = updateCurrentRound(state, (current) => ({
         ...current,
         timer:
-          current.timer && state.phase === 'challenge' && isObserving(current)
+          current.timer && state.phase === 'challenge' && hasLiveTimer(current)
             ? startTimer(current.timer, now)
             : current.timer,
       }));
       return { ...resumed, paused: false };
     }
   }
+}
+
+function canSurveyGuess(survey: SurveyProgress, answerCount: number): boolean {
+  return survey.strikes < survey.maxStrikes && survey.revealed.length < answerCount;
+}
+
+/** Guessing ends at the strike limit or once the whole board has been found. */
+export function isSurveyGuessingOver(round: RoundProgress): boolean {
+  return round.survey !== null && !canSurveyGuess(round.survey, round.choices.length);
 }
 
 function advanceToNextRound(state: SessionState, completedAt?: string): SessionState {
