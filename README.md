@@ -60,7 +60,8 @@ npm run test:e2e
 
 Az E2E teszt a már elkészített `dist/` mappát szolgálja ki, ezért előtte futtasd az
 `npm run build` parancsot. A `npm run check` a formázást, lintet, unit teszteket és buildet
-egyben futtatja; a Playwright teszt külön parancs marad.
+egyben futtatja; a Playwright teszt külön parancs marad. Tömör kimenethez: `node scripts/check.mjs`
+(`--e2e` kapcsolóval a Playwright tesztekkel együtt).
 
 ## Hasznos parancsok
 
