@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openSetup } from './helpers';
 
 const answers = ['Ananász', 'Hőlégballon', 'Bagoly', 'Világítótorony', 'Kerékpár', 'Napraforgó'];
 
@@ -9,10 +10,7 @@ test('a family can complete a five-round scored Pixeltipp session', async ({ pag
   });
   page.on('pageerror', (error) => errors.push(error.message));
 
-  await page.goto('/');
-  await page.evaluate(() => localStorage.clear());
-  await page.reload();
-  await page.getByRole('button', { name: 'Játék indítása' }).click();
+  await openSetup(page, { games: ['Pixeltipp'], rounds: 5 });
   await page.getByRole('button', { name: /Két csapat/ }).click();
   await page.getByRole('checkbox', { name: /Pontozás bekapcsolása/ }).check();
   await page.getByRole('button', { name: 'Játék indítása' }).click();
@@ -59,10 +57,7 @@ test('a family can complete a five-round scored Pixeltipp session', async ({ pag
 });
 
 test('a refreshed active session can be resumed in a paused state', async ({ page }) => {
-  await page.goto('/');
-  await page.evaluate(() => localStorage.clear());
-  await page.reload();
-  await page.getByRole('button', { name: 'Játék indítása' }).click();
+  await openSetup(page, { games: ['Pixeltipp'], rounds: 5 });
   await page.getByRole('button', { name: 'Játék indítása' }).click();
   await page.getByRole('button', { name: 'Kezdődhet' }).click();
   await page.reload();
@@ -84,10 +79,7 @@ test('a similar typed answer is accepted and reveals the solution', async ({ pag
     'pixel-napraforgo': 'napraforgo',
   };
 
-  await page.goto('/');
-  await page.evaluate(() => localStorage.clear());
-  await page.reload();
-  await page.getByRole('button', { name: 'Játék indítása' }).click();
+  await openSetup(page, { games: ['Pixeltipp'], rounds: 5 });
   await page.getByRole('button', { name: 'Játék indítása' }).click();
   await page.getByRole('button', { name: 'Kezdődhet' }).click();
 

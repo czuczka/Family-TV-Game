@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <title>Eredeti színes jelenet</title>
+  <rect width="1200" height="675" fill="#efe1ff"/>
+  <path d="M0 40q100 60 200 0t200 0 200 0 200 0 200 0 200 0" fill="none" stroke="#ff7ab6" stroke-width="8"/>
+  <g fill="#ffd447"><path d="M70 50h60l-30 50z"/><path d="M470 50h60l-30 50z"/><path d="M870 50h60l-30 50z"/></g>
+  <g fill="#65c3e0"><path d="M270 50h60l-30 50z"/><path d="M670 50h60l-30 50z"/><path d="M1070 50h60l-30 50z"/></g>
+  <rect x="80" y="470" width="1040" height="40" rx="8" fill="#8a5a33"/>
+  <rect x="130" y="510" width="30" height="165" fill="#6b4a2e"/><rect x="1040" y="510" width="30" height="165" fill="#6b4a2e"/>
+  <g>
+    <rect x="420" y="360" width="340" height="110" rx="14" fill="#ff9ec7"/>
+    <path d="M420 380q28 30 56 0t56 0 56 0 56 0 56 0 56 0" fill="#ffffff"/>
+    <rect x="420" y="360" width="340" height="22" rx="10" fill="#ffffff"/>
+  </g>
+  <g fill="#6ea8fe">
+    <rect x="452" y="300" width="14" height="60" rx="3"/><rect x="502" y="300" width="14" height="60" rx="3"/>
+    <rect x="552" y="300" width="14" height="60" rx="3"/><rect x="602" y="300" width="14" height="60" rx="3"/>
+    <rect x="652" y="300" width="14" height="60" rx="3"/><rect x="702" y="300" width="14" height="60" rx="3"/>
+  </g>
+  <g fill="#ffb703">
+    <path d="M459 296q-12-18 0-36q12 18 0 36z"/><path d="M509 296q-12-18 0-36q12 18 0 36z"/>
+    <path d="M559 296q-12-18 0-36q12 18 0 36z"/><path d="M609 296q-12-18 0-36q12 18 0 36z"/>
+    <path d="M659 296q-12-18 0-36q12 18 0 36z"/><path d="M709 296q-12-18 0-36q12 18 0 36z"/>
+  </g>
+  <g>
+    <rect x="860" y="370" width="130" height="100" fill="#3c9a39"/>
+    <rect x="915" y="370" width="20" height="100" fill="#ffd447"/>
+    <rect x="860" y="405" width="130" height="18" fill="#ffd447"/>
+    <path d="M925 370q-40-40-50-10t50 10q40-40 50-10t-50 10z" fill="#ffd447"/>
+  </g>
+  <g>
+    <path d="M200 420q-10-120 20-200M290 420q0-130 -10-230" fill="none" stroke="#6b6b80" stroke-width="3"/>
+    <ellipse cx="220" cy="190" rx="48" ry="60" fill="#ffd447"/>
+    <ellipse cx="280" cy="160" rx="48" ry="60" fill="#8e5bd8"/>
+    <path d="M1000 300q20-80 0-150" fill="none" stroke="#6b6b80" stroke-width="3"/>
+    <ellipse cx="1000" cy="120" rx="48" ry="60" fill="#3c9a39"/>
+  </g>
+</svg>

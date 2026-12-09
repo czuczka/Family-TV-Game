@@ -3,47 +3,82 @@ import type { SessionState } from '../engine/session';
 
 const STORAGE_KEY = 'csaladi-vetelkedo.session.v1';
 
+const gameIdSchema = z.enum([
+  'memory',
+  'sort',
+  'compare',
+  'survey',
+  'rebus',
+  'truth',
+  'object',
+  'auction',
+  'family_vote',
+  'generations',
+  'pixel',
+]);
+
 const participantSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
   color: z.string().min(1),
 });
 
-const sessionStateSchema = z.object({
-  schemaVersion: z.literal(1),
-  sessionId: z.string().min(1),
-  seed: z.number().int(),
-  settings: z.object({
-    mode: z.enum(['cooperative', 'teams']),
-    scoringEnabled: z.boolean(),
-    participants: z.array(participantSchema),
-  }),
-  schedule: z.array(z.string().min(1)).length(5),
-  rounds: z
-    .array(
+const timerSchema = z.object({
+  durationMs: z.number().nonnegative(),
+  elapsedMs: z.number().nonnegative(),
+  runningSince: z.number().nullable(),
+});
+
+/** Fields added after Milestone 1 have defaults, so older Pixeltipp-only saves still resume. */
+const sessionStateSchema = z
+  .object({
+    schemaVersion: z.literal(1),
+    sessionId: z.string().min(1),
+    seed: z.number().int(),
+    settings: z.object({
+      mode: z.enum(['cooperative', 'teams']),
+      scoringEnabled: z.boolean(),
+      participants: z.array(participantSchema),
+      gameIds: z.array(gameIdSchema).min(1).default(['pixel']),
+      difficulty: z.enum(['kids', 'family', 'adult']).default('family'),
+      roundCount: z.number().int().positive().optional(),
+    }),
+    schedule: z.array(z.string().min(1)).min(1).max(100),
+    rounds: z.array(
       z.object({
         questionId: z.string().min(1),
+        gameId: gameIdSchema.default('pixel'),
         stageIndex: z.number().int().nonnegative(),
         guess: z.string().nullable().default(null),
         guessAccepted: z.boolean().default(false),
+        choices: z.array(z.string().min(1)).default([]),
+        selection: z.array(z.string().min(1)).default([]),
+        observationDone: z.boolean().default(false),
+        timer: timerSchema.nullable().default(null),
         skipped: z.boolean(),
         completed: z.boolean(),
       }),
-    )
-    .length(5),
-  currentRoundIndex: z.number().int().min(0).max(4),
-  phase: z.enum(['intro', 'challenge', 'reveal', 'scoring', 'summary']),
-  paused: z.boolean(),
-  awards: z.array(
-    z.object({
-      id: z.string().min(1),
-      roundId: z.string().min(1),
-      recipientId: z.string().min(1),
-      points: z.number().int().min(0),
-    }),
-  ),
-  completedAt: z.string().nullable(),
-});
+    ),
+    currentRoundIndex: z.number().int().min(0),
+    phase: z.enum(['intro', 'challenge', 'reveal', 'scoring', 'summary']),
+    paused: z.boolean(),
+    awards: z.array(
+      z.object({
+        id: z.string().min(1),
+        roundId: z.string().min(1),
+        recipientId: z.string().min(1),
+        points: z.number().int().min(0),
+      }),
+    ),
+    completedAt: z.string().nullable(),
+  })
+  .refine(
+    (state) =>
+      state.rounds.length === state.schedule.length &&
+      state.currentRoundIndex < state.schedule.length &&
+      state.rounds.every((round, index) => round.questionId === state.schedule[index]),
+    'A mentett játék körei nem egyeznek az ütemtervvel.',
+  );
 
 export function saveSession(state: SessionState, storage: Storage = localStorage): boolean {
   try {
@@ -63,9 +98,18 @@ export function loadSession(storage: Storage = localStorage): SessionState | nul
       storage.removeItem(STORAGE_KEY);
       return null;
     }
+    const data = parsed.data;
     return {
-      ...(parsed.data as SessionState),
-      paused: parsed.data.phase === 'summary' ? false : true,
+      ...data,
+      settings: { ...data.settings, roundCount: data.settings.roundCount ?? data.schedule.length },
+      // A running timer that was not frozen on unload keeps only its saved elapsed time; it never
+      // keeps counting while the page is closed, and the session always resumes paused.
+      rounds: data.rounds.map((round) =>
+        round.timer && round.timer.runningSince !== null
+          ? { ...round, timer: { ...round.timer, runningSince: null } }
+          : round,
+      ),
+      paused: data.phase !== 'summary',
     };
   } catch {
     try {

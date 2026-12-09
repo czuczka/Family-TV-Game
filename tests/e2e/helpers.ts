@@ -1,0 +1,43 @@
+import { expect, type Page } from '@playwright/test';
+
+const GAME_LABELS = [
+  'Figyeltél?',
+  'Rakd sorrendbe!',
+  'Több vagy kevesebb?',
+  'Igaz vagy kamu?',
+  'Pixeltipp',
+] as const;
+
+export type GameLabel = (typeof GAME_LABELS)[number];
+
+const escape = (text: string) => text.replace(/[?!]/g, (match) => `\\${match}`);
+
+export function collectErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  page.on('pageerror', (error) => errors.push(error.message));
+  return errors;
+}
+
+/** Fresh app, open setup, keep only the listed games and pick a session length. */
+export async function openSetup(
+  page: Page,
+  options: { games?: readonly GameLabel[]; rounds?: 5 | 10 | 15 | 20 } = {},
+) {
+  await page.goto('/');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await page.getByRole('button', { name: 'Játék indítása' }).click();
+
+  const keep = new Set(options.games ?? GAME_LABELS);
+  for (const label of GAME_LABELS) {
+    const tile = page.getByRole('button', { name: new RegExp(`^${escape(label)}`) });
+    const pressed = (await tile.getAttribute('aria-pressed')) === 'true';
+    if (pressed !== keep.has(label)) await tile.click();
+    await expect(tile).toHaveAttribute('aria-pressed', String(keep.has(label)));
+  }
+  if (options.rounds)
+    await page.getByRole('button', { name: `${options.rounds} kör`, exact: true }).click();
+}

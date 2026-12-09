@@ -1,23 +1,29 @@
 # A Nagy Családi Vetélkedő
 
-Magyar nyelvű, egyetlen eszközön játszható, tévés családi vetélkedő. A projekt jelenleg az
-**1. mérföldkőnél** tart: a teljes, ötkörös Pixeltipp játékmenet közös vagy kétcsapatos módban
-játszható. A többi minijáték szándékosan még nincs bekapcsolva.
+Magyar nyelvű, egyetlen eszközön játszható, tévés családi vetélkedő. A projekt jelenleg a
+**2. mérföldkőnél** tart: öt minijáték (Figyeltél?, Rakd sorrendbe!, Több vagy kevesebb?, Igaz vagy
+kamu?, Pixeltipp) játszható vegyes, 5–20 körös játékban. A többi hat minijáték szándékosan még nincs
+bekapcsolva.
 
 ## Jelenlegi játékmenet
 
-- Öt, ismétlés nélküli Pixeltipp-forduló hat eredeti, helyi képből.
+- Választható játékok, nehézség (Gyerek / Családi / Felnőtt) és hossz (5, 10, 15 vagy 20 kör).
+- Vegyes, ismétlés nélküli körök; ugyanaz a játék lehetőleg nem jön kétszer egymás után. Ha kevés a
+  kérdés, a beállítás rövidebb játékot ajánl fel.
+- Figyeltél?: időzített megfigyelés, a kép teljesen eltűnik a kérdés előtt; szünetben takarva marad.
+- Rakd sorrendbe!: kattintásos sorba rendezés visszavonással és újrakezdéssel.
+- Több vagy kevesebb?: két elem összehasonlítása, „Ugyanannyi” lehetőséggel.
+- Igaz vagy kamu?: állítás, magyarázat és forrás a megfejtésnél.
+- Pixeltipp: fokozatos pixelesítés és opcionális tippmező.
+- Minden kör játszható tisztán szóban; a képernyős jelölés opcionális.
 - Közös játék pontok nélkül, vagy két csapat opcionális kézi pontozással.
-- Fokozatos, valódi canvas-pixelesítés és bármikor kérhető megfejtés.
-- Opcionális közös tippmező, amely elfogadja az ékezet nélküli alakokat, megadott rokon
-  válaszokat és kisebb elgépeléseket is.
 - Szünet, körkihagyás, kilépési megerősítés, 50/100 pontos díjazás és visszavonás.
 - Automatikus helyi mentés; frissítés után a játék biztonságosan szüneteltetve folytatható.
 - A játékhoz csak egy TV-re kötött böngésző kell; a család szóban tippel.
 
 Billentyűzet játék közben:
 
-- `Szóköz` – az adott képernyő fő művelete (kezdés, élesítés, tovább)
+- `Szóköz` – az adott képernyő fő művelete (kezdés, élesítés, kérdés, megoldás, tovább)
 - `Esc` – szünet vagy folytatás; nyitott kilépési ablak bezárása
 
 ## Követelmények
@@ -78,13 +84,15 @@ egyben futtatja; a Playwright teszt külön parancs marad. Tömör kimenethez: `
 
 ```text
 src/app/                 alkalmazásváz és képernyők
-src/content/             tartalmi sémák, betöltés és fixture csomag
-src/engine/              seeded ütemezés, session reducer és pontozás
-src/games/               a 11 minijáték nyilvántartási váza
+src/components/          közös kör-komponensek (válaszkártyák, visszaszámlálás, sorrend, panel)
+src/content/             tartalmi sémák, betöltés, katalógus és fejlesztői csomagok
+src/engine/              seeded vegyes ütemezés, időzítő, session reducer és pontozás
+src/games/               a 11 minijáték nyilvántartása és az öt játszható kör megjelenítése
 src/services/            böngésző- és eszközszolgáltatások
 src/styles/              design tokenek és TV-first elrendezés
 tests/unit/              unit- és React komponens-tesztek
-public/assets/pixel/      eredeti, helyi Pixeltipp SVG-k
+public/assets/pixel/     eredeti, helyi Pixeltipp SVG-k
+public/assets/memory/    eredeti, helyi Figyeltél? jelenetek (SVG)
 tests/e2e/               Playwright smoke és teljes ötkörös tesztek
 ```
 

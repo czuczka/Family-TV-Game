@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <title>Eredeti színes jelenet</title>
+  <rect width="1200" height="675" fill="#ffe7c2"/>
+  <circle cx="980" cy="120" r="70" fill="#ffb347"/>
+  <rect y="250" width="1200" height="190" fill="#3f8fd6"/>
+  <path d="M0 290q40-12 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0" fill="none" stroke="#9fd3ff" stroke-width="5"/>
+  <path d="M0 420q60 30 150 10t200 10 250-10 250 10 200-10 150 10V675H0z" fill="#f4d58d"/>
+  <g>
+    <path d="M250 360h140l-20 28h-100z" fill="#8a5a33"/>
+    <path d="M318 360V250l-60 100z" fill="#ffffff"/>
+    <path d="M324 360V262l52 92z" fill="#ffffff"/>
+    <path d="M321 360V240" stroke="#5c3c24" stroke-width="5"/>
+  </g>
+  <g>
+    <path d="M640 330h110l-16 24h-78z" fill="#8a5a33"/>
+    <path d="M692 330V240l-50 84z" fill="#e5484d"/>
+    <path d="M698 330V252l42 76z" fill="#ffffff"/>
+    <path d="M695 330V228" stroke="#5c3c24" stroke-width="5"/>
+  </g>
+  <path d="M820 640L860 470" stroke="#6b4a2e" stroke-width="10"/>
+  <path d="M740 480q120-110 240 0z" fill="#f5b700"/>
+  <path d="M800 480q60-110 60-110t60 110z" fill="#e5484d"/>
+  <g fill="#e2a85a" stroke="#b07b35" stroke-width="5">
+    <rect x="160" y="540" width="200" height="80"/>
+    <rect x="190" y="480" width="50" height="60"/><rect x="280" y="480" width="50" height="60"/>
+    <rect x="235" y="500" width="50" height="40"/>
+    <path d="M240 590h40v30h-40z" fill="#8a5a33"/>
+  </g>
+  <g fill="#e5484d">
+    <ellipse cx="600" cy="560" rx="46" ry="30"/>
+    <circle cx="582" cy="518" r="8"/><circle cx="618" cy="518" r="8"/>
+    <path d="M582 526v8M618 526v8" stroke="#e5484d" stroke-width="5"/>
+    <path d="M552 545q-40-30-20-55l18 18zM648 545q40-30 20-55l-18 18z"/>
+    <path d="M565 580l-25 22M580 586l-15 24M620 586l15 24M635 580l25 22" stroke="#e5484d" stroke-width="7"/>
+  </g>
+  <g fill="#111111"><circle cx="582" cy="516" r="4"/><circle cx="618" cy="516" r="4"/></g>
+</svg>

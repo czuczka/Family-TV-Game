@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "id": "sort-development",
+  "titleHu": "Rakd sorrendbe! fejlesztői csomag",
+  "assets": [],
+  "questions": [
+    {
+      "id": "sort-honapok",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a hónapokat az év elejétől!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "januar",
+          "labelHu": "Január",
+          "value": 1,
+          "displayValueHu": "1. hónap"
+        },
+        {
+          "id": "aprilis",
+          "labelHu": "Április",
+          "value": 4,
+          "displayValueHu": "4. hónap"
+        },
+        {
+          "id": "augusztus",
+          "labelHu": "Augusztus",
+          "value": 8,
+          "displayValueHu": "8. hónap"
+        },
+        {
+          "id": "december",
+          "labelHu": "December",
+          "value": 12,
+          "displayValueHu": "12. hónap"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "hónap",
+      "explanationHu": "A január az év első, a december az utolsó, tizenkettedik hónapja."
+    },
+    {
+      "id": "sort-labak",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a lábak száma szerint, a legkevesebbtől!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "kigyo",
+          "labelHu": "Kígyó",
+          "value": 0,
+          "displayValueHu": "0 láb"
+        },
+        {
+          "id": "ember",
+          "labelHu": "Ember",
+          "value": 2,
+          "displayValueHu": "2 láb"
+        },
+        {
+          "id": "kutya",
+          "labelHu": "Kutya",
+          "value": 4,
+          "displayValueHu": "4 láb"
+        },
+        {
+          "id": "hangya",
+          "labelHu": "Hangya",
+          "value": 6,
+          "displayValueHu": "6 láb"
+        },
+        {
+          "id": "pok",
+          "labelHu": "Pók",
+          "value": 8,
+          "displayValueHu": "8 láb"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "láb",
+      "explanationHu": "A kígyónak nincs lába, a rovaroknak – például a hangyának – hat, a pókoknak nyolc lábuk van."
+    },
+    {
+      "id": "sort-idotartamok",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a legrövidebbtől a leghosszabbig!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "perc",
+          "labelHu": "Egy perc",
+          "value": 1,
+          "displayValueHu": "1 perc"
+        },
+        {
+          "id": "ora",
+          "labelHu": "Egy óra",
+          "value": 60,
+          "displayValueHu": "60 perc"
+        },
+        {
+          "id": "nap",
+          "labelHu": "Egy nap",
+          "value": 1440,
+          "displayValueHu": "1440 perc"
+        },
+        {
+          "id": "het",
+          "labelHu": "Egy hét",
+          "value": 10080,
+          "displayValueHu": "10 080 perc"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "perc",
+      "explanationHu": "Egy óra 60 perc, egy nap 24 óra, egy hét pedig 7 nap."
+    },
+    {
+      "id": "sort-allatok-tomege",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba az állatokat a legkönnyebbtől a legnehezebbig!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "eger",
+          "labelHu": "Házi egér",
+          "value": 0.03,
+          "displayValueHu": "néhány tíz gramm"
+        },
+        {
+          "id": "macska",
+          "labelHu": "Házimacska",
+          "value": 4,
+          "displayValueHu": "kb. 4 kg"
+        },
+        {
+          "id": "lo",
+          "labelHu": "Ló",
+          "value": 500,
+          "displayValueHu": "kb. 500 kg"
+        },
+        {
+          "id": "elefant",
+          "labelHu": "Afrikai elefánt",
+          "value": 5000,
+          "displayValueHu": "több tonna"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "kg",
+      "explanationHu": "Kifejlett állatok jellemző, kerekített testtömege; az egyes példányok jelentősen eltérhetnek.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/House_mouse",
+        "https://en.wikipedia.org/wiki/Cat",
+        "https://en.wikipedia.org/wiki/Horse",
+        "https://en.wikipedia.org/wiki/African_bush_elephant"
+      ]
+    },
+    {
+      "id": "sort-bolygok",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a bolygókat a Naptól mért távolság szerint, a legközelebbitől!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "merkur",
+          "labelHu": "Merkúr",
+          "value": 58,
+          "displayValueHu": "kb. 58 millió km"
+        },
+        {
+          "id": "venusz",
+          "labelHu": "Vénusz",
+          "value": 108,
+          "displayValueHu": "kb. 108 millió km"
+        },
+        {
+          "id": "fold",
+          "labelHu": "Föld",
+          "value": 150,
+          "displayValueHu": "kb. 150 millió km"
+        },
+        {
+          "id": "mars",
+          "labelHu": "Mars",
+          "value": 228,
+          "displayValueHu": "kb. 228 millió km"
+        },
+        {
+          "id": "jupiter",
+          "labelHu": "Jupiter",
+          "value": 778,
+          "displayValueHu": "kb. 778 millió km"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "millió km",
+      "explanationHu": "Átlagos, kerekített távolságok a Naptól. A Merkúr a legbelső bolygó.",
+      "sources": ["https://en.wikipedia.org/wiki/Solar_System"]
+    },
+    {
+      "id": "sort-tortenelem",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek időrendbe az eseményeket, a legkorábbitól!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "honfoglalas",
+          "labelHu": "A honfoglalás",
+          "value": 895,
+          "displayValueHu": "895 körül"
+        },
+        {
+          "id": "mohacs",
+          "labelHu": "A mohácsi csata",
+          "value": 1526,
+          "displayValueHu": "1526"
+        },
+        {
+          "id": "forradalom",
+          "labelHu": "Az 1848-as forradalom kitörése",
+          "value": 1848,
+          "displayValueHu": "1848"
+        },
+        {
+          "id": "hold",
+          "labelHu": "Az első ember a Holdon",
+          "value": 1969,
+          "displayValueHu": "1969"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "év",
+      "explanationHu": "A honfoglalás hagyományos dátuma 895 körül van; a mohácsi csata 1526-ban, a forradalom 1848-ban, a holdra szállás 1969-ben történt.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hungarian_conquest_of_the_Carpathian_Basin",
+        "https://en.wikipedia.org/wiki/Battle_of_Moh%C3%A1cs",
+        "https://en.wikipedia.org/wiki/Hungarian_Revolution_of_1848",
+        "https://en.wikipedia.org/wiki/Apollo_11"
+      ]
+    },
+    {
+      "id": "sort-magassag",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a legmagasabbtól a legalacsonyabbig!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "everest",
+          "labelHu": "Mount Everest",
+          "value": 8849,
+          "displayValueHu": "8849 m"
+        },
+        {
+          "id": "mont-blanc",
+          "labelHu": "Mont Blanc",
+          "value": 4806,
+          "displayValueHu": "kb. 4800 m"
+        },
+        {
+          "id": "kekes",
+          "labelHu": "Kékes",
+          "value": 1014,
+          "displayValueHu": "1014 m"
+        },
+        {
+          "id": "eiffel",
+          "labelHu": "Eiffel-torony",
+          "value": 330,
+          "displayValueHu": "kb. 330 m"
+        }
+      ],
+      "direction": "descending",
+      "unitHu": "m",
+      "explanationHu": "A Mount Everest a Föld legmagasabb hegye, a Kékes Magyarország legmagasabb pontja.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mount_Everest",
+        "https://en.wikipedia.org/wiki/Mont_Blanc",
+        "https://en.wikipedia.org/wiki/K%C3%A9kes",
+        "https://en.wikipedia.org/wiki/Eiffel_Tower"
+      ]
+    }
+  ]
+}

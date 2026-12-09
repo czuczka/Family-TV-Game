@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "id": "memory-development",
+  "titleHu": "Figyeltél? fejlesztői csomag",
+  "questions": [
+    {
+      "id": "memory-piknik",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "sceneAssetId": "memory-piknik-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű volt a bögre?",
+      "options": [
+        {
+          "id": "kek",
+          "labelHu": "Kék"
+        },
+        {
+          "id": "piros",
+          "labelHu": "Piros"
+        },
+        {
+          "id": "sarga",
+          "labelHu": "Sárga"
+        },
+        {
+          "id": "zold",
+          "labelHu": "Zöld"
+        }
+      ],
+      "correctOptionId": "kek",
+      "explanationHu": "A kockás pokrócon egy kék bögre állt."
+    },
+    {
+      "id": "memory-konyvespolc",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-konyvespolc-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Hány könyv állt a polcon?",
+      "options": [
+        {
+          "id": "db-3",
+          "labelHu": "3"
+        },
+        {
+          "id": "db-4",
+          "labelHu": "4"
+        },
+        {
+          "id": "db-5",
+          "labelHu": "5"
+        },
+        {
+          "id": "db-6",
+          "labelHu": "6"
+        }
+      ],
+      "correctOptionId": "db-5",
+      "explanationHu": "Öt színes könyv állt a polcon, mellettük egy cserepes növény."
+    },
+    {
+      "id": "memory-kert",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "sceneAssetId": "memory-kert-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen állat ült a kerítésen?",
+      "options": [
+        {
+          "id": "madar",
+          "labelHu": "Madár"
+        },
+        {
+          "id": "macska",
+          "labelHu": "Macska"
+        },
+        {
+          "id": "mokus",
+          "labelHu": "Mókus"
+        },
+        {
+          "id": "csiga",
+          "labelHu": "Csiga"
+        }
+      ],
+      "correctOptionId": "madar",
+      "explanationHu": "Egy narancssárga mellű kismadár ült a kerítés tetején."
+    },
+    {
+      "id": "memory-utca",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "sceneAssetId": "memory-utca-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű volt az autó?",
+      "options": [
+        {
+          "id": "piros",
+          "labelHu": "Piros"
+        },
+        {
+          "id": "kek",
+          "labelHu": "Kék"
+        },
+        {
+          "id": "feher",
+          "labelHu": "Fehér"
+        },
+        {
+          "id": "zold",
+          "labelHu": "Zöld"
+        }
+      ],
+      "correctOptionId": "piros",
+      "explanationHu": "Az úton egy piros autó állt, mellette a járdán egy kutya sétált."
+    },
+    {
+      "id": "memory-tengerpart",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "sceneAssetId": "memory-tengerpart-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Hány vitorlás hajó volt a vízen?",
+      "options": [
+        {
+          "id": "db-1",
+          "labelHu": "1"
+        },
+        {
+          "id": "db-2",
+          "labelHu": "2"
+        },
+        {
+          "id": "db-3",
+          "labelHu": "3"
+        },
+        {
+          "id": "db-4",
+          "labelHu": "4"
+        }
+      ],
+      "correctOptionId": "db-2",
+      "explanationHu": "Két vitorlás ringatózott a vízen: egy fehér és egy piros-fehér."
+    },
+    {
+      "id": "memory-szuletesnap",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-szuletesnap-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Hány gyertya égett a tortán?",
+      "options": [
+        {
+          "id": "db-4",
+          "labelHu": "4"
+        },
+        {
+          "id": "db-5",
+          "labelHu": "5"
+        },
+        {
+          "id": "db-6",
+          "labelHu": "6"
+        },
+        {
+          "id": "db-7",
+          "labelHu": "7"
+        }
+      ],
+      "correctOptionId": "db-6",
+      "explanationHu": "Hat gyertya égett a születésnapi tortán."
+    }
+  ],
+  "assets": [
+    {
+      "id": "memory-piknik-jelenet",
+      "path": "assets/memory/piknik.svg",
+      "altHu": "Eredeti színes jelenet a Figyeltél? játékhoz",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    },
+    {
+      "id": "memory-konyvespolc-jelenet",
+      "path": "assets/memory/konyvespolc.svg",
+      "altHu": "Eredeti színes jelenet a Figyeltél? játékhoz",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    },
+    {
+      "id": "memory-kert-jelenet",
+      "path": "assets/memory/kert.svg",
+      "altHu": "Eredeti színes jelenet a Figyeltél? játékhoz",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    },
+    {
+      "id": "memory-utca-jelenet",
+      "path": "assets/memory/utca.svg",
+      "altHu": "Eredeti színes jelenet a Figyeltél? játékhoz",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    },
+    {
+      "id": "memory-tengerpart-jelenet",
+      "path": "assets/memory/tengerpart.svg",
+      "altHu": "Eredeti színes jelenet a Figyeltél? játékhoz",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    },
+    {
+      "id": "memory-szuletesnap-jelenet",
+      "path": "assets/memory/szuletesnap.svg",
+      "altHu": "Eredeti színes jelenet a Figyeltél? játékhoz",
+      "credit": "Saját, eredeti SVG illusztráció",
+      "license": "Projekt saját tartalma"
+    }
+  ]
+}

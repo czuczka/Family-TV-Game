@@ -1,24 +1,40 @@
-import { useEffect, useState, type CSSProperties, type FormEvent } from 'react';
-import { getPixelAsset, pixelQuestions } from '../content/pixelContent';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { catalog as defaultCatalog, type ContentCatalog } from '../content/catalog';
+import type { Question } from '../content/schemas';
 import {
-  DEFAULT_REVEAL_STAGES,
-  getPixelQuestion,
+  getCurrentRound,
   getScore,
+  type RoundProgress,
   type SessionAction,
   type SessionState,
 } from '../engine/session';
-import { PixelCanvas } from '../games/pixel/PixelCanvas';
-import { isAcceptedPixelGuess } from '../games/pixel/guessMatcher';
+import { CompareRound } from '../games/compare/CompareRound';
+import { getChallengeControls } from '../games/controls';
+import { articleFor } from '../games/format';
+import { MemoryRound } from '../games/memory/MemoryRound';
+import { PixelRound } from '../games/pixel/PixelRound';
+import { getGameDefinition, gameRegistry } from '../games/registry';
+import { SortRound } from '../games/sort/SortRound';
+import { TruthRound } from '../games/truth/TruthRound';
 
 type SessionScreenProps = Readonly<{
   state: SessionState;
   dispatch: (action: SessionAction) => void;
   onExit: () => void;
   onPlayAgain: () => void;
+  content?: ContentCatalog;
 }>;
 
-export function SessionScreen({ state, dispatch, onExit, onPlayAgain }: SessionScreenProps) {
+export function SessionScreen({
+  state,
+  dispatch,
+  onExit,
+  onPlayAgain,
+  content = defaultCatalog,
+}: SessionScreenProps) {
   const [exitOpen, setExitOpen] = useState(false);
+  const round = state.phase === 'summary' ? null : getCurrentRound(state);
+  const question = round ? content.findQuestion(round.questionId) : undefined;
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -43,7 +59,7 @@ export function SessionScreen({ state, dispatch, onExit, onPlayAgain }: SessionS
         return;
       }
 
-      if (event.code !== 'Space' || state.phase === 'summary') return;
+      if (event.code !== 'Space' || state.phase === 'summary' || !round || !question) return;
       event.preventDefault();
 
       if (state.paused) {
@@ -51,14 +67,8 @@ export function SessionScreen({ state, dispatch, onExit, onPlayAgain }: SessionS
       } else if (state.phase === 'intro') {
         dispatch({ type: 'START_ROUND' });
       } else if (state.phase === 'challenge') {
-        const question = getPixelQuestion(pixelQuestions, state.schedule[state.currentRoundIndex]);
-        const stages = question.revealStages ?? DEFAULT_REVEAL_STAGES;
-        const stageIndex = state.rounds[state.currentRoundIndex].stageIndex;
-        dispatch(
-          stageIndex < stages.length - 1
-            ? { type: 'ADVANCE_STAGE', stageCount: stages.length }
-            : { type: 'REVEAL' },
-        );
+        const { spaceAction } = getChallengeControls(question, round);
+        if (spaceAction) dispatch(spaceAction);
       } else if (state.phase === 'reveal') {
         dispatch(state.settings.scoringEnabled ? { type: 'OPEN_SCORING' } : { type: 'NEXT_ROUND' });
       } else if (state.phase === 'scoring') {
@@ -68,28 +78,33 @@ export function SessionScreen({ state, dispatch, onExit, onPlayAgain }: SessionS
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [dispatch, exitOpen, state]);
+  }, [dispatch, exitOpen, question, round, state]);
 
-  if (state.phase === 'summary') {
+  if (state.phase === 'summary' || !round) {
     return <SummaryScreen state={state} onExit={onExit} onPlayAgain={onPlayAgain} />;
   }
 
-  const question = getPixelQuestion(pixelQuestions, state.schedule[state.currentRoundIndex]);
-  const asset = getPixelAsset(question.imageAssetId);
-  const stages = question.revealStages ?? DEFAULT_REVEAL_STAGES;
-  const round = state.rounds[state.currentRoundIndex];
+  const game = getGameDefinition(round.gameId);
+  const total = state.schedule.length;
   const revealed = state.phase === 'reveal' || state.phase === 'scoring';
-  const suggestedPoints = [100, 80, 60, 40, 20, 10][round.stageIndex] ?? 10;
 
   return (
-    <section className="tv-stage game-screen" aria-label="Pixeltipp játékképernyő">
+    <section
+      className="tv-stage game-screen"
+      aria-label={`${game.labelHu} játékképernyő`}
+      data-game-id={round.gameId}
+      data-phase={state.phase}
+    >
       <header className="game-header">
         <button className="icon-button" type="button" onClick={() => setExitOpen(true)}>
           Kilépés
         </button>
-        <div className="round-progress" aria-label={`${state.currentRoundIndex + 1}. kör az 5-ből`}>
+        <div
+          className="round-progress"
+          aria-label={`${state.currentRoundIndex + 1}. kör ${articleFor(total)} ${total}-ből`}
+        >
           <span>
-            {state.currentRoundIndex + 1} / {state.schedule.length}. kör
+            {state.currentRoundIndex + 1} / {total}. kör
           </span>
           <div aria-hidden="true">
             {state.schedule.map((questionId, index) => (
@@ -106,6 +121,9 @@ export function SessionScreen({ state, dispatch, onExit, onPlayAgain }: SessionS
             ))}
           </div>
         </div>
+        <span className="game-chip">
+          <span aria-hidden="true">{game.icon}</span> {game.labelHu}
+        </span>
         <ScoreStrip state={state} />
         <button
           className="icon-button"
@@ -119,11 +137,16 @@ export function SessionScreen({ state, dispatch, onExit, onPlayAgain }: SessionS
       {state.phase === 'intro' ? (
         <div className="round-intro">
           <span className="round-intro-icon" aria-hidden="true">
-            ▦
+            {game.icon}
           </span>
           <p className="eyebrow">Következik</p>
-          <h1 className="screen-title">Pixeltipp</h1>
-          <p>Találjátok ki együtt, mi rejtőzik a nagy pixelek mögött!</p>
+          <h1 className="screen-title">{game.labelHu}</h1>
+          <p>{game.instructionHu}</p>
+          {question?.gameId === 'memory' ? (
+            <p className="intro-note">
+              A kép csak {question.observeSeconds} másodpercig látható, utána jön a kérdés.
+            </p>
+          ) : null}
           <button
             className="primary-button"
             type="button"
@@ -133,71 +156,30 @@ export function SessionScreen({ state, dispatch, onExit, onPlayAgain }: SessionS
           </button>
           <small>Szóköz: kezdés</small>
         </div>
+      ) : question ? (
+        <GameRound
+          question={question}
+          round={round}
+          revealed={revealed}
+          paused={state.paused}
+          dispatch={dispatch}
+          content={content}
+          scoringEnabled={state.settings.scoringEnabled}
+          revealExtras={
+            state.phase === 'scoring' ? <ScoringPanel state={state} dispatch={dispatch} /> : null
+          }
+        />
       ) : (
-        <div className="game-board">
-          <PixelCanvas
-            assetPath={asset.path}
-            neutralAltHu={asset.altHu}
-            answerHu={question.answerHu}
-            stageWidth={stages[round.stageIndex]}
-            revealed={revealed}
-          />
-
-          <aside className={`round-panel ${revealed ? 'is-revealed' : ''}`}>
-            {revealed ? (
-              <>
-                <p className="panel-label">A megfejtés</p>
-                <h1>{question.answerHu}</h1>
-                <p className="category-chip">{question.categoryHu}</p>
-                <p className="reveal-note">
-                  {state.settings.scoringEnabled
-                    ? `Javasolt érték ezen a szinten: ${suggestedPoints} pont`
-                    : 'Szép találat! A következő kört ti indítjátok.'}
-                </p>
-                {round.guessAccepted && round.guess ? (
-                  <p className="accepted-guess">
-                    Elfogadott tipp: <strong>„{round.guess}”</strong>
-                  </p>
-                ) : null}
-                {state.phase === 'scoring' ? (
-                  <ScoringPanel state={state} dispatch={dispatch} />
-                ) : null}
-              </>
-            ) : (
-              <>
-                <p className="panel-label">Pixeltipp</p>
-                <h1>{question.promptHu}</h1>
-                <p>
-                  Beszéljétek meg hangosan, majd kérjetek élesebb képet vagy fedjétek fel a választ.
-                </p>
-                <GuessForm
-                  answerHu={question.answerHu}
-                  aliasesHu={question.aliasesHu}
-                  round={round}
-                  dispatch={dispatch}
-                />
-                <div className="stage-meter">
-                  <span>Részletesség</span>
-                  <strong>
-                    {round.stageIndex + 1} / {stages.length}
-                  </strong>
-                  <div aria-hidden="true">
-                    {stages.map((stage, index) => (
-                      <i className={index <= round.stageIndex ? 'is-active' : ''} key={stage} />
-                    ))}
-                  </div>
-                </div>
-              </>
-            )}
-          </aside>
-        </div>
+        <MissingQuestion />
       )}
 
-      {state.phase !== 'intro' ? (
-        <HostControls state={state} stageCount={stages.length} dispatch={dispatch} />
-      ) : (
-        <div />
-      )}
+      <HostControls
+        state={state}
+        question={question}
+        round={round}
+        dispatch={dispatch}
+        intro={state.phase === 'intro'}
+      />
 
       {state.paused ? (
         <div
@@ -209,7 +191,7 @@ export function SessionScreen({ state, dispatch, onExit, onPlayAgain }: SessionS
           <div className="modal-card pause-card">
             <span aria-hidden="true">⏸</span>
             <h2 id="pause-title">A játék szünetel</h2>
-            <p>A kép takarásban marad, amíg folytatjátok.</p>
+            <p>A kép és a visszaszámlálás is takarásban vár, amíg folytatjátok.</p>
             <button
               className="primary-button"
               type="button"
@@ -246,54 +228,43 @@ export function SessionScreen({ state, dispatch, onExit, onPlayAgain }: SessionS
   );
 }
 
-function GuessForm({
-  answerHu,
-  aliasesHu,
-  round,
-  dispatch,
+function GameRound({
+  question,
+  content,
+  scoringEnabled,
+  ...common
 }: Readonly<{
-  answerHu: string;
-  aliasesHu: readonly string[];
-  round: SessionState['rounds'][number];
+  question: Question;
+  round: RoundProgress;
+  revealed: boolean;
+  paused: boolean;
   dispatch: (action: SessionAction) => void;
+  content: ContentCatalog;
+  scoringEnabled: boolean;
+  revealExtras: ReactNode;
 }>) {
-  const submitGuess = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const input = form.elements.namedItem('pixel-guess');
-    if (!(input instanceof HTMLInputElement)) return;
-    const guess = input.value.trim();
-    if (!guess) return;
+  const shared = { ...common, getAsset: content.getAsset };
+  switch (question.gameId) {
+    case 'memory':
+      return <MemoryRound question={question} {...shared} />;
+    case 'sort':
+      return <SortRound question={question} {...shared} />;
+    case 'compare':
+      return <CompareRound question={question} {...shared} />;
+    case 'truth':
+      return <TruthRound question={question} {...shared} />;
+    case 'pixel':
+      return <PixelRound question={question} scoringEnabled={scoringEnabled} {...shared} />;
+    default:
+      return <MissingQuestion />;
+  }
+}
 
-    dispatch({
-      type: 'SUBMIT_GUESS',
-      guess,
-      accepted: isAcceptedPixelGuess(guess, [answerHu, ...aliasesHu]),
-    });
-    input.select();
-  };
-
+function MissingQuestion() {
   return (
-    <form className="guess-form" onSubmit={submitGuess}>
-      <label htmlFor="pixel-guess">Írjátok be a tippet, ha szeretnétek</label>
-      <div className="guess-row">
-        <input
-          id="pixel-guess"
-          name="pixel-guess"
-          type="text"
-          maxLength={80}
-          autoComplete="off"
-          placeholder="Például: bicikli"
-          aria-describedby={round.guess && !round.guessAccepted ? 'guess-feedback' : undefined}
-        />
-        <button type="submit">Tipp</button>
-      </div>
-      {round.guess && !round.guessAccepted ? (
-        <p className="guess-feedback" id="guess-feedback" role="status">
-          Ez még nem talált. Próbáljátok újra, vagy kérjetek élesebb képet!
-        </p>
-      ) : null}
-    </form>
+    <div className="round-intro">
+      <p>Ez a feladvány most nem érhető el. Ugorjátok át ezt a kört.</p>
+    </div>
   );
 }
 
@@ -359,44 +330,56 @@ function ScoringPanel({
 
 function HostControls({
   state,
-  stageCount,
+  question,
+  round,
   dispatch,
+  intro = false,
 }: Readonly<{
   state: SessionState;
-  stageCount: number;
+  question: Question | undefined;
+  round: RoundProgress;
   dispatch: (action: SessionAction) => void;
+  intro?: boolean;
 }>) {
-  const round = state.rounds[state.currentRoundIndex];
-  if (state.phase === 'challenge') {
+  const skip = (
+    <button className="text-button" type="button" onClick={() => dispatch({ type: 'SKIP_ROUND' })}>
+      Kör kihagyása
+    </button>
+  );
+
+  if (intro) {
     return (
       <footer className="host-bar">
-        <button
-          className="text-button"
-          type="button"
-          onClick={() => dispatch({ type: 'SKIP_ROUND' })}
-        >
-          Kör kihagyása
-        </button>
-        <p>Szóköz: fő művelet · Esc: szünet</p>
-        <button
-          className="secondary-button"
-          type="button"
-          onClick={() => dispatch({ type: 'REVEAL' })}
-        >
-          Megoldás
-        </button>
-        <button
-          className="primary-button"
-          type="button"
-          disabled={round.stageIndex >= stageCount - 1}
-          onClick={() => dispatch({ type: 'ADVANCE_STAGE', stageCount })}
-        >
-          Élesebben
-        </button>
+        {skip}
+        <p>Esc: szünet</p>
       </footer>
     );
   }
 
+  if (state.phase === 'challenge') {
+    const controls = question
+      ? getChallengeControls(question, round)
+      : { buttons: [], hint: 'Szóköz: fő művelet · Esc: szünet' };
+    return (
+      <footer className="host-bar">
+        {skip}
+        <p>{controls.hint}</p>
+        {controls.buttons.map((button) => (
+          <button
+            key={button.id}
+            className={button.variant === 'primary' ? 'primary-button' : 'secondary-button'}
+            type="button"
+            disabled={button.disabled || state.paused}
+            onClick={() => dispatch(button.action)}
+          >
+            {button.label}
+          </button>
+        ))}
+      </footer>
+    );
+  }
+
+  const isLast = state.currentRoundIndex === state.schedule.length - 1;
   return (
     <footer className="host-bar">
       <span />
@@ -428,7 +411,7 @@ function HostControls({
           type="button"
           onClick={() => dispatch({ type: 'NEXT_ROUND' })}
         >
-          {state.currentRoundIndex === state.schedule.length - 1 ? 'Eredmények' : 'Következő kör'}
+          {isLast ? 'Eredmények' : 'Következő kör'}
         </button>
       )}
     </footer>
@@ -440,7 +423,11 @@ function SummaryScreen({
   onExit,
   onPlayAgain,
 }: Readonly<{ state: SessionState; onExit: () => void; onPlayAgain: () => void }>) {
-  const completed = state.rounds.filter((round) => round.completed).length;
+  const played = state.rounds.filter((round) => round.completed && !round.skipped);
+  const perGame = Object.values(gameRegistry)
+    .map((game) => ({ game, count: played.filter((round) => round.gameId === game.id).length }))
+    .filter(({ count }) => count > 0);
+
   return (
     <section className="tv-stage summary-screen" aria-labelledby="summary-title">
       <div className="summary-content">
@@ -451,7 +438,16 @@ function SummaryScreen({
         <h1 id="summary-title" className="screen-title">
           Szép játék volt!
         </h1>
-        <p>{completed} különböző képet fejtettetek meg együtt.</p>
+        <p>{played.length} kört játszottatok végig együtt.</p>
+        {perGame.length > 0 ? (
+          <ul className="summary-games" aria-label="Lejátszott játékok">
+            {perGame.map(({ game, count }) => (
+              <li key={game.id}>
+                <span aria-hidden="true">{game.icon}</span> {game.labelHu} <strong>×{count}</strong>
+              </li>
+            ))}
+          </ul>
+        ) : null}
         {state.settings.scoringEnabled ? (
           <div className="final-scores">
             {state.settings.participants.map((participant) => (
@@ -463,7 +459,9 @@ function SummaryScreen({
             ))}
           </div>
         ) : (
-          <div className="cooperative-finish">Öt kör · Egy csapat · Sok közös tipp</div>
+          <div className="cooperative-finish">
+            {state.schedule.length} kör · Egy csapat · Sok közös tipp
+          </div>
         )}
         <div className="summary-actions">
           <button className="secondary-button" type="button" onClick={onExit}>

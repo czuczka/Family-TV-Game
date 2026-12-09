@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <title>Eredeti színes jelenet</title>
+  <rect width="1200" height="675" fill="#cdeeff"/>
+  <circle cx="140" cy="110" r="64" fill="#ffd447"/>
+  <g fill="#ffffff"><ellipse cx="820" cy="100" rx="90" ry="30"/><ellipse cx="890" cy="84" rx="56" ry="28"/></g>
+  <rect y="430" width="1200" height="245" fill="#6dbb5f"/>
+  <g fill="#f3e2c0" stroke="#b08a57" stroke-width="5">
+    <path d="M40 300l30-30 30 30v180h-60z"/><path d="M150 300l30-30 30 30v180h-60z"/>
+    <path d="M260 300l30-30 30 30v180h-60z"/><path d="M370 300l30-30 30 30v180h-60z"/>
+    <path d="M480 300l30-30 30 30v180h-60z"/><path d="M590 300l30-30 30 30v180h-60z"/>
+    <path d="M700 300l30-30 30 30v180h-60z"/><path d="M810 300l30-30 30 30v180h-60z"/>
+    <path d="M920 300l30-30 30 30v180h-60z"/><path d="M1030 300l30-30 30 30v180h-60z"/>
+    <rect x="0" y="330" width="1200" height="24"/><rect x="0" y="420" width="1200" height="24"/>
+  </g>
+  <g>
+    <ellipse cx="625" cy="232" rx="50" ry="40" fill="#7a5233"/>
+    <ellipse cx="640" cy="242" rx="28" ry="26" fill="#ef6b3a"/>
+    <circle cx="660" cy="205" r="26" fill="#7a5233"/>
+    <circle cx="668" cy="200" r="6" fill="#111111"/>
+    <path d="M684 206l22 6-22 6z" fill="#f5b700"/>
+    <path d="M580 228l-40-16 6 30z" fill="#5c3c24"/>
+    <path d="M615 270v20M640 270v20" stroke="#5c3c24" stroke-width="5"/>
+  </g>
+  <g stroke="#2f7d32" stroke-width="8">
+    <path d="M180 620v-110M380 630v-120M800 625v-115M1000 615v-110"/>
+  </g>
+  <g>
+    <path d="M150 515q30-50 60 0q-30 25-60 0z" fill="#e5484d"/>
+    <path d="M350 525q30-50 60 0q-30 25-60 0z" fill="#f5b700"/>
+    <path d="M770 520q30-50 60 0q-30 25-60 0z" fill="#ff7ab6"/>
+    <path d="M970 510q30-50 60 0q-30 25-60 0z" fill="#8e5bd8"/>
+  </g>
+  <g fill="#8b97a8" stroke="#5b6574" stroke-width="5">
+    <path d="M520 560h110l-10 90h-90z"/>
+    <path d="M630 580l70-40" fill="none" stroke-width="14"/>
+    <path d="M540 560q35-50 70 0" fill="none" stroke-width="10"/>
+  </g>
+</svg>

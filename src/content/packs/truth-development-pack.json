@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "truth-development",
+  "titleHu": "Igaz vagy kamu? fejlesztői csomag",
+  "assets": [],
+  "questions": [
+    {
+      "id": "truth-polip",
+      "gameId": "truth",
+      "promptHu": "Igaz ez az állítás, vagy kamu?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "claimHu": "A polipnak három szíve van.",
+      "isTrue": true,
+      "explanationHu": "Két szív a kopoltyúkon át pumpálja a vért, a harmadik a test többi részébe.",
+      "sources": ["https://en.wikipedia.org/wiki/Octopus"]
+    },
+    {
+      "id": "truth-pok-rovar",
+      "gameId": "truth",
+      "promptHu": "Igaz ez az állítás, vagy kamu?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "claimHu": "A pók is rovar.",
+      "isTrue": false,
+      "explanationHu": "A pók nem rovar, hanem pókszabású: nyolc lába van, a rovaroknak csak hat.",
+      "sources": ["https://en.wikipedia.org/wiki/Spider"]
+    },
+    {
+      "id": "truth-kolibri",
+      "gameId": "truth",
+      "promptHu": "Igaz ez az állítás, vagy kamu?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "claimHu": "A kolibri hátrafelé is tud repülni.",
+      "isTrue": true,
+      "explanationHu": "A kolibri egy helyben lebegni és hátrafelé repülni is képes.",
+      "sources": ["https://en.wikipedia.org/wiki/Hummingbird"]
+    },
+    {
+      "id": "truth-teve",
+      "gameId": "truth",
+      "promptHu": "Igaz ez az állítás, vagy kamu?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "claimHu": "A teve a púpjában vizet tárol.",
+      "isTrue": false,
+      "explanationHu": "A púp főleg zsírt raktároz, nem vizet. A teve ettől még nagyon sokáig bírja ivás nélkül.",
+      "sources": ["https://en.wikipedia.org/wiki/Camel"]
+    },
+    {
+      "id": "truth-villam",
+      "gameId": "truth",
+      "promptHu": "Igaz ez az állítás, vagy kamu?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "claimHu": "A villám soha nem csap be kétszer ugyanoda.",
+      "isTrue": false,
+      "explanationHu": "Dehogynem! A magas épületekbe – például a New York-i Empire State Buildingbe – évente sokszor belecsap.",
+      "sources": ["https://en.wikipedia.org/wiki/Empire_State_Building"]
+    },
+    {
+      "id": "truth-balaton",
+      "gameId": "truth",
+      "promptHu": "Igaz ez az állítás, vagy kamu?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "claimHu": "A Balaton Közép-Európa legnagyobb tava.",
+      "isTrue": true,
+      "explanationHu": "A Balaton nagyjából 600 négyzetkilométeres felszínével Közép-Európa legnagyobb tava.",
+      "sources": ["https://en.wikipedia.org/wiki/Lake_Balaton"]
+    },
+    {
+      "id": "truth-aranyhal",
+      "gameId": "truth",
+      "promptHu": "Igaz ez az állítás, vagy kamu?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "claimHu": "Az aranyhal három másodperc alatt mindent elfelejt.",
+      "isTrue": false,
+      "explanationHu": "Ez csak tévhit: kísérletek szerint az aranyhal hónapokig is emlékezhet dolgokra.",
+      "sources": ["https://en.wikipedia.org/wiki/Goldfish"]
+    },
+    {
+      "id": "truth-banan",
+      "gameId": "truth",
+      "promptHu": "Igaz ez az állítás, vagy kamu?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "claimHu": "A banán a növénytan szerint bogyótermés.",
+      "isTrue": true,
+      "explanationHu": "Meglepő, de igaz: a banán a botanika szerint bogyó, mert egyetlen magházból fejlődik ki.",
+      "sources": ["https://en.wikipedia.org/wiki/Banana"]
+    }
+  ]
+}

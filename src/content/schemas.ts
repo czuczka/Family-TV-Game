@@ -36,6 +36,14 @@ const memoryQuestionSchema = z
     correctOptionId: stableId,
   })
   .superRefine((question, context) => {
+    const ids = question.options.map((option) => option.id);
+    if (new Set(ids).size !== ids.length) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['options'],
+        message: 'A lehetőségek azonosítóinak különbözniük kell.',
+      });
+    }
     if (!question.options.some((option) => option.id === question.correctOptionId)) {
       context.addIssue({
         code: z.ZodIssueCode.custom,
@@ -62,6 +70,14 @@ const sortQuestionSchema = z
     unitHu: hungarianText,
   })
   .superRefine((question, context) => {
+    const ids = question.items.map((item) => item.id);
+    if (new Set(ids).size !== ids.length) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['items'],
+        message: 'A sorrendbe rendezendő elemek azonosítóinak különbözniük kell.',
+      });
+    }
     const values = question.items.map((item) => item.value);
     if (new Set(values).size !== values.length) {
       context.addIssue({
@@ -87,9 +103,25 @@ const compareQuestionSchema = z
     left: comparisonItemSchema,
     right: comparisonItemSchema,
     relation: z.enum(['left', 'right', 'equal']),
+    /** Equality is a valid answer only when the round offers a third, `Ugyanannyi` choice. */
+    allowEqual: z.boolean().default(false),
     unitHu: hungarianText,
   })
   .superRefine((question, context) => {
+    if (question.relation === 'equal' && !question.allowEqual) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['allowEqual'],
+        message: 'Egyenlő értékek esetén harmadik („Ugyanannyi”) választ is fel kell kínálni.',
+      });
+    }
+    if (question.left.id === question.right.id) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['right', 'id'],
+        message: 'A két összehasonlított elem azonosítója nem egyezhet.',
+      });
+    }
     const derived =
       question.left.value === question.right.value
         ? 'equal'
@@ -264,3 +296,4 @@ export type Question = z.infer<typeof questionSchema>;
 export type QuestionPack = z.infer<typeof questionPackSchema>;
 export type AssetRef = z.infer<typeof assetRefSchema>;
 export type Option = z.infer<typeof optionSchema>;
+export type QuestionOf<G extends GameId> = Extract<Question, { gameId: G }>;

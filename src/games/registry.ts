@@ -97,3 +97,10 @@ export const gameRegistry: Readonly<Record<GameId, GameDefinition>> = {
 export function getGameDefinition(gameId: GameId): GameDefinition {
   return gameRegistry[gameId];
 }
+
+/** Games with a finished round renderer, in setup-tile order. Others arrive in later milestones. */
+export const PLAYABLE_GAME_IDS: readonly GameId[] = ['memory', 'sort', 'compare', 'truth', 'pixel'];
+
+export function isPlayableGame(gameId: GameId): boolean {
+  return PLAYABLE_GAME_IDS.includes(gameId);
+}

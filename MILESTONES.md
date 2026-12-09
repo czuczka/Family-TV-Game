@@ -19,7 +19,7 @@ product specification; this file is the concise execution and status view.
 | --------- | --------------------------------- | ----------- | ---------------------------------------------------------- |
 | 0         | Project foundation                | Complete    | Hungarian TV home screen, validation, tests and build pass |
 | 1         | Pixeltipp vertical slice          | Complete    | Complete five-round single-device Pixeltipp session        |
-| 2         | Core visual and knowledge rounds  | Not started | Five minigames work in mixed sessions                      |
+| 2         | Core visual and knowledge rounds  | Complete    | Five minigames work in mixed sessions                      |
 | 3         | Creative and discovery rounds     | Not started | Seven minigames plus free play work verbally               |
 | 4         | Social and interactive rounds     | Not started | All 11 minigames and scoring modes work                    |
 | 5         | Game-show polish and reliability  | Not started | Cohesive, resumable and accessible TV experience           |
@@ -90,7 +90,7 @@ product specification; this file is the concise execution and status view.
 
 ## Milestone 2 — Core visual and knowledge rounds
 
-**Status:** Not started  
+**Status:** Complete  
 **Depends on:** Milestone 1  
 **Purpose:** Expand the proven session engine into the first genuinely mixed game night.
 

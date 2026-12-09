@@ -2,6 +2,45 @@
 
 Finished-milestone details moved out of [PROGRESS.md](PROGRESS.md). Newest first.
 
+## Completed in Milestone 2
+
+- Added four games with dedicated round renderers: Figyeltél? (`memory`), Rakd sorrendbe!
+  (`sort`), Több vagy kevesebb? (`compare`) and Igaz vagy kamu? (`truth`). `SessionScreen` is now a
+  generic shell; per-game host buttons and the `Space` action come from `games/controls.ts`.
+- Added shared components: `ChoiceCards` (icon + text correctness, never colour alone),
+  `Countdown`, `OrderingBoard`/`OrderReveal` and `RoundPanel`/`SourceList`.
+- Added a serializable elapsed-time timer (`engine/timer.ts`). Observation starts on round start,
+  pause freezes it and covers the scene, resume continues with the exact remaining time, expiry
+  ends observation once. The scene is unmounted before the question and options are rendered.
+- Added the mixed-game scheduler: seeded shuffled bag of enabled games, per-game seeded pools, no
+  repeated question, adjacent-duplicate avoidance with look-ahead when the pool will be exhausted,
+  and shorter schedules instead of failure when content runs out.
+- Added setup tiles for the five playable games, `Gyerek`/`Családi`/`Felnőtt` difficulty
+  (easy / all / medium+hard), 5/10/15/20 rounds (default 15), per-game question counts, and an
+  availability note that offers a shorter session or blocks start with a Hungarian explanation.
+- Sort rounds store a seeded display order that is never already solved; exact full order is the
+  only automatic “correct” result. Compare relations are validated against values, equality
+  requires the third choice, and values appear only after reveal.
+- Added a content catalog merging all bundled packs with cross-pack ID collision checks, and six
+  original memory scene SVGs plus 7 sort, 7 compare and 8 truth development questions.
+- Session saves stay on schema version 1 with defaults for new fields, so Milestone 1 saves still
+  resume; saves referencing missing questions are discarded. Timers are frozen on `pagehide`.
+- Summary now reports played rounds per game.
+
+## Milestone 2 verification results
+
+- `node scripts/check.mjs --e2e` — format, lint, unit and build passed; 13 Vitest files with
+  73 tests passed; 27 Playwright tests passed (9 specs × 1280×720, 1366×768, 1920×1080).
+- E2E coverage: a five-round mixed session containing all five games played purely verbally with
+  no answer leaks in any challenge step; on-screen marking with sort undo, equality and truth
+  votes; memory pause (covered scene, no time gained over a 2-minute fake-clock pause) and
+  automatic hide on expiry; refresh during observation resuming paused with remaining time;
+  setup shortage and no-game handling and no overflow at 720p; the existing Pixeltipp sessions.
+- Unit coverage: fake-clock timer and countdown, scheduler determinism/filters/no-repeat/adjacency/
+  exhaustion, reducer rules for each game, exact-order evaluation, compare schema rules, content
+  minimums and asset existence, storage migration, and secrecy before reveal for every game.
+- All game screens were also reviewed from 1280×720 screenshots.
+
 ## Completed in Milestone 1
 
 - Added a project-wide implementation roadmap for Milestones 0–7 in `MILESTONES.md`.

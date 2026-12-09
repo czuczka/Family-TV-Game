@@ -6,11 +6,13 @@ Stack: Vite + React + TypeScript, Vitest + Testing Library, Playwright, ESLint, 
 ## Map
 
 - `src/app/` — screens (`App`, `HomeScreen`, `SetupScreen`, `SessionScreen`)
-- `src/engine/` — seeded `rng`, `scheduler` (round order), `session` reducer + scoring
-- `src/games/registry.ts` — all 11 minigames; `src/games/<id>/` — per-game code (only `pixel/` so far)
-- `src/content/` — zod `schemas`, `packLoader`, `bundledPacks`, `packs/*.json`, `fixtures/`
+- `src/engine/` — seeded `rng`, `scheduler` (mixed bag, filters), `timer` (elapsed-time), `session` reducer
+- `src/games/registry.ts` — all 11 minigames + `PLAYABLE_GAME_IDS`; `src/games/<id>/<Name>Round.tsx` —
+  per-game renderers (memory, sort, compare, truth, pixel); `controls.ts` — host buttons + Space action
+- `src/components/` — shared `ChoiceCards`, `Countdown`, `OrderingBoard`, `RoundPanel`
+- `src/content/` — zod `schemas`, `packLoader`, `bundledPacks`, `catalog` (merged packs), `packs/*.json`
 - `src/services/` — `assets` (`resolveAssetPath`, base `./`), `sessionStorage` (resume)
-- `src/styles/` — `tokens.css`, `global.css` (TV-first layout)
+- `src/styles/` — `tokens.css`, `global.css` (TV-first layout), `games.css` (round components)
 - `public/assets/<game>/` — original local SVG assets
 - `tests/unit/*.test.ts(x)`, `tests/e2e/*.spec.ts` (viewports tv-720p, tv-1080p, tv-1366)
 - `scripts/check.mjs` — compact verification runner (see below)

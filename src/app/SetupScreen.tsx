@@ -1,23 +1,49 @@
 import { useState } from 'react';
-import type { SessionSettings } from '../engine/session';
+import { catalog } from '../content/catalog';
+import type { GameId, Question } from '../content/schemas';
+import { countAvailableRounds, type DifficultyFilter } from '../engine/scheduler';
+import { DEFAULT_ROUND_COUNT, ROUND_COUNT_OPTIONS, type SessionSettings } from '../engine/session';
+import { PLAYABLE_GAME_IDS, getGameDefinition } from '../games/registry';
 
 type SetupScreenProps = Readonly<{
   onBack: () => void;
   onStart: (settings: SessionSettings) => void;
+  questions?: readonly Question[];
 }>;
 
-export function SetupScreen({ onBack, onStart }: SetupScreenProps) {
+const DIFFICULTIES: ReadonlyArray<{ id: DifficultyFilter; label: string; detail: string }> = [
+  { id: 'kids', label: 'Gyerek', detail: 'Könnyű kérdések' },
+  { id: 'family', label: 'Családi', detail: 'Vegyesen, mindenkinek' },
+  { id: 'adult', label: 'Felnőtt', detail: 'Nehezebb kérdések' },
+];
+
+export function SetupScreen({ onBack, onStart, questions = catalog.questions }: SetupScreenProps) {
   const [mode, setMode] = useState<'cooperative' | 'teams'>('cooperative');
   const [scoringEnabled, setScoringEnabled] = useState(false);
   const [teamOne, setTeamOne] = useState('1. csapat');
   const [teamTwo, setTeamTwo] = useState('2. csapat');
+  const [gameIds, setGameIds] = useState<readonly GameId[]>(PLAYABLE_GAME_IDS);
+  const [difficulty, setDifficulty] = useState<DifficultyFilter>('family');
+  const [roundCount, setRoundCount] = useState<number>(DEFAULT_ROUND_COUNT);
+
+  const available = countAvailableRounds(questions, { gameIds, difficulty });
+  const plannedRounds = Math.min(roundCount, available);
+  const canStart = plannedRounds > 0;
 
   const chooseMode = (nextMode: 'cooperative' | 'teams') => {
     setMode(nextMode);
     if (nextMode === 'cooperative') setScoringEnabled(false);
   };
 
+  const toggleGame = (gameId: GameId) =>
+    setGameIds((current) =>
+      current.includes(gameId)
+        ? current.filter((id) => id !== gameId)
+        : PLAYABLE_GAME_IDS.filter((id) => id === gameId || current.includes(id)),
+    );
+
   const start = () => {
+    if (!canStart) return;
     const participants =
       mode === 'teams'
         ? [
@@ -26,8 +52,27 @@ export function SetupScreen({ onBack, onStart }: SetupScreenProps) {
           ]
         : [];
 
-    onStart({ mode, scoringEnabled: mode === 'teams' && scoringEnabled, participants });
+    onStart({
+      mode,
+      scoringEnabled: mode === 'teams' && scoringEnabled,
+      participants,
+      gameIds,
+      difficulty,
+      roundCount: plannedRounds,
+    });
   };
+
+  let availabilityNote: string;
+  if (gameIds.length === 0) {
+    availabilityNote = 'Válasszatok legalább egy játékot!';
+  } else if (available === 0) {
+    availabilityNote =
+      'Ezzel a nehézséggel nincs kérdés a választott játékokhoz. Próbáljátok a Családi szintet!';
+  } else if (available < roundCount) {
+    availabilityNote = `Most csak ${available} különböző kérdés jut, ezért ${available} körös lesz a játék. Több játékkal vagy a Családi szinttel hosszabb is lehet.`;
+  } else {
+    availabilityNote = `${available} különböző kérdés közül sorsolunk, egyik sem ismétlődik.`;
+  }
 
   return (
     <section className="tv-stage setup-screen" aria-labelledby="setup-title">
@@ -35,7 +80,9 @@ export function SetupScreen({ onBack, onStart }: SetupScreenProps) {
         <button className="icon-button" type="button" onClick={onBack}>
           <span aria-hidden="true">‹</span> Vissza
         </button>
-        <p>Pixeltipp · 5 kör</p>
+        <p>
+          {gameIds.length} játék · {plannedRounds} kör
+        </p>
         <span className="header-chip">Egy képernyő</span>
       </header>
 
@@ -43,36 +90,107 @@ export function SetupScreen({ onBack, onStart }: SetupScreenProps) {
         <div className="setup-heading">
           <p className="eyebrow">Játék előkészítése</p>
           <h1 id="setup-title" className="screen-title">
-            Hogyan játszotok?
+            Állítsátok össze a játékot!
           </h1>
-          <p>Válasszatok egy egyszerű, mindenki számára látható játékmódot.</p>
+          <p>A tippeket hangosan mondjátok; semmit sem kell begépelni.</p>
         </div>
 
-        <div className="mode-grid" aria-label="Játékmód">
-          <button
-            className={`mode-card ${mode === 'cooperative' ? 'is-selected' : ''}`}
-            type="button"
-            aria-pressed={mode === 'cooperative'}
-            onClick={() => chooseMode('cooperative')}
-          >
-            <span className="mode-icon" aria-hidden="true">
-              🤝
-            </span>
-            <strong>Közös játék</strong>
-            <span>Együtt fejtitek meg mind az öt képet, pontok nélkül.</span>
-          </button>
-          <button
-            className={`mode-card ${mode === 'teams' ? 'is-selected' : ''}`}
-            type="button"
-            aria-pressed={mode === 'teams'}
-            onClick={() => chooseMode('teams')}
-          >
-            <span className="mode-icon" aria-hidden="true">
-              🏆
-            </span>
-            <strong>Két csapat</strong>
-            <span>A műsorvezető kézzel oszthat 50 vagy 100 pontot.</span>
-          </button>
+        <div className="setup-grid">
+          <fieldset className="setup-section">
+            <legend>Játékok</legend>
+            <div className="game-tile-grid">
+              {PLAYABLE_GAME_IDS.map((gameId) => {
+                const game = getGameDefinition(gameId);
+                const selected = gameIds.includes(gameId);
+                const count = countAvailableRounds(questions, { gameIds: [gameId], difficulty });
+                return (
+                  <button
+                    key={gameId}
+                    type="button"
+                    className={`game-tile ${selected ? 'is-selected' : ''}`}
+                    aria-pressed={selected}
+                    onClick={() => toggleGame(gameId)}
+                  >
+                    <span className="game-tile-icon" aria-hidden="true">
+                      {game.icon}
+                    </span>
+                    <strong>{game.labelHu}</strong>
+                    <small>{count > 0 ? `${count} kérdés` : 'Ezen a szinten nincs kérdés'}</small>
+                    <span className="game-tile-check" aria-hidden="true">
+                      {selected ? '✓' : ''}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+
+          <div className="setup-column">
+            <fieldset className="setup-section">
+              <legend>Nehézség</legend>
+              <div className="segmented">
+                {DIFFICULTIES.map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    className={difficulty === option.id ? 'is-selected' : ''}
+                    aria-pressed={difficulty === option.id}
+                    onClick={() => setDifficulty(option.id)}
+                  >
+                    <strong>{option.label}</strong>
+                    <small>{option.detail}</small>
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset className="setup-section">
+              <legend>Körök száma</legend>
+              <div className="segmented">
+                {ROUND_COUNT_OPTIONS.map((count) => (
+                  <button
+                    key={count}
+                    type="button"
+                    className={roundCount === count ? 'is-selected' : ''}
+                    aria-pressed={roundCount === count}
+                    onClick={() => setRoundCount(count)}
+                  >
+                    <strong>{count} kör</strong>
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset className="setup-section">
+              <legend>Játékmód</legend>
+              <div className="mode-grid">
+                <button
+                  className={`mode-card ${mode === 'cooperative' ? 'is-selected' : ''}`}
+                  type="button"
+                  aria-pressed={mode === 'cooperative'}
+                  onClick={() => chooseMode('cooperative')}
+                >
+                  <span className="mode-icon" aria-hidden="true">
+                    🤝
+                  </span>
+                  <strong>Közös játék</strong>
+                  <span>Együtt, pontok nélkül.</span>
+                </button>
+                <button
+                  className={`mode-card ${mode === 'teams' ? 'is-selected' : ''}`}
+                  type="button"
+                  aria-pressed={mode === 'teams'}
+                  onClick={() => chooseMode('teams')}
+                >
+                  <span className="mode-icon" aria-hidden="true">
+                    🏆
+                  </span>
+                  <strong>Két csapat</strong>
+                  <span>Kézi pontozással.</span>
+                </button>
+              </div>
+            </fieldset>
+          </div>
         </div>
 
         {mode === 'teams' ? (
@@ -105,16 +223,25 @@ export function SetupScreen({ onBack, onStart }: SetupScreenProps) {
               </span>
             </label>
           </div>
-        ) : (
-          <div className="setup-note">
-            <span aria-hidden="true">💡</span>
-            <p>A tippeket hangosan mondjátok; semmit sem kell begépelni.</p>
-          </div>
-        )}
+        ) : null}
 
-        <button className="primary-button setup-start" type="button" onClick={start}>
-          Játék indítása
-        </button>
+        <div className="setup-footer">
+          <p
+            className={`setup-note ${canStart && available >= roundCount ? '' : 'is-warning'}`}
+            role="status"
+          >
+            <span aria-hidden="true">{canStart && available >= roundCount ? '💡' : '⚠️'}</span>
+            {availabilityNote}
+          </p>
+          <button
+            className="primary-button setup-start"
+            type="button"
+            disabled={!canStart}
+            onClick={start}
+          >
+            Játék indítása{canStart && plannedRounds < roundCount ? ` (${plannedRounds} kör)` : ''}
+          </button>
+        </div>
       </div>
     </section>
   );

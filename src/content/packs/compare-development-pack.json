@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "id": "compare-development",
+  "titleHu": "Több vagy kevesebb? fejlesztői csomag",
+  "assets": [],
+  "questions": [
+    {
+      "id": "compare-pokok-hangyak",
+      "gameId": "compare",
+      "promptHu": "Melyiknek van több lába összesen?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "harom-pok",
+        "labelHu": "Három pók",
+        "value": 24,
+        "displayValueHu": "3 × 8 = 24 láb"
+      },
+      "right": {
+        "id": "negy-hangya",
+        "labelHu": "Négy hangya",
+        "value": 24,
+        "displayValueHu": "4 × 6 = 24 láb"
+      },
+      "relation": "equal",
+      "allowEqual": true,
+      "unitHu": "láb",
+      "explanationHu": "Egy póknak nyolc, egy hangyának hat lába van, így mindkét csapatnak pontosan 24 lába van."
+    },
+    {
+      "id": "compare-bicikli-tricikli",
+      "gameId": "compare",
+      "promptHu": "Melyiknek van több kereke?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "kerekpar",
+        "labelHu": "Kerékpár",
+        "value": 2,
+        "displayValueHu": "2 kerék"
+      },
+      "right": {
+        "id": "tricikli",
+        "labelHu": "Tricikli",
+        "value": 3,
+        "displayValueHu": "3 kerék"
+      },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "kerék",
+      "explanationHu": "A tricikli neve is elárulja: három kereke van, a kerékpárnak kettő."
+    },
+    {
+      "id": "compare-kutya-tyuk",
+      "gameId": "compare",
+      "promptHu": "Melyiknek van több lába?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "kutya",
+        "labelHu": "Kutya",
+        "value": 4,
+        "displayValueHu": "4 láb"
+      },
+      "right": {
+        "id": "tyuk",
+        "labelHu": "Tyúk",
+        "value": 2,
+        "displayValueHu": "2 láb"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "láb",
+      "explanationHu": "A kutya négy lábon jár, a tyúk – mint minden madár – kettőn."
+    },
+    {
+      "id": "compare-honapok-szamlap",
+      "gameId": "compare",
+      "promptHu": "Melyikből van több?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "honapok",
+        "labelHu": "Hónap egy évben",
+        "value": 12,
+        "displayValueHu": "12 hónap"
+      },
+      "right": {
+        "id": "szamlap",
+        "labelHu": "Szám egy hagyományos óra számlapján",
+        "value": 12,
+        "displayValueHu": "12 szám"
+      },
+      "relation": "equal",
+      "allowEqual": true,
+      "unitHu": "darab",
+      "explanationHu": "Egy évben 12 hónap van, és a hagyományos óra számlapján is 1-től 12-ig szerepelnek a számok."
+    },
+    {
+      "id": "compare-duna-tisza",
+      "gameId": "compare",
+      "promptHu": "Melyik folyó hosszabb?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "left": {
+        "id": "duna",
+        "labelHu": "Duna",
+        "value": 2850,
+        "displayValueHu": "kb. 2850 km"
+      },
+      "right": {
+        "id": "tisza",
+        "labelHu": "Tisza",
+        "value": 966,
+        "displayValueHu": "kb. 966 km"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "km",
+      "explanationHu": "A Duna Európa második leghosszabb folyója; a Tisza a Duna egyik leghosszabb mellékfolyója.",
+      "sources": ["https://en.wikipedia.org/wiki/Danube", "https://en.wikipedia.org/wiki/Tisza"]
+    },
+    {
+      "id": "compare-foci-kosar",
+      "gameId": "compare",
+      "promptHu": "Melyik mérkőzés rendes játékideje hosszabb?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "left": {
+        "id": "foci",
+        "labelHu": "Labdarúgó-mérkőzés",
+        "value": 90,
+        "displayValueHu": "2 × 45 = 90 perc"
+      },
+      "right": {
+        "id": "kosar",
+        "labelHu": "Kosárlabda-mérkőzés (FIBA)",
+        "value": 40,
+        "displayValueHu": "4 × 10 = 40 perc"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "perc",
+      "explanationHu": "A szünetek és hosszabbítások nélkül számolt játékidő: a fociban 90, a FIBA-szabályú kosárlabdában 40 perc.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Association_football",
+        "https://en.wikipedia.org/wiki/Basketball"
+      ]
+    },
+    {
+      "id": "compare-parlament-bazilika",
+      "gameId": "compare",
+      "promptHu": "Melyik budapesti épület a magasabb?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "left": {
+        "id": "orszaghaz",
+        "labelHu": "Országház",
+        "value": 96,
+        "displayValueHu": "96 m"
+      },
+      "right": {
+        "id": "bazilika",
+        "labelHu": "Szent István-bazilika",
+        "value": 96,
+        "displayValueHu": "96 m"
+      },
+      "relation": "equal",
+      "allowEqual": true,
+      "unitHu": "m",
+      "explanationHu": "Mindkét épület 96 méter magas, ami a millenniumi ünnepségek évére, 1896-ra utal.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hungarian_Parliament_Building",
+        "https://en.wikipedia.org/wiki/St._Stephen%27s_Basilica"
+      ]
+    }
+  ]
+}
