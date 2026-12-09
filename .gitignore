@@ -5,3 +5,8 @@ playwright-report/
 test-results/
 *.local
 .DS_Store
+
+# local / caches
+.claude/settings.local.json
+*.tsbuildinfo
+.vite/
