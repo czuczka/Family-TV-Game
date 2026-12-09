@@ -102,13 +102,17 @@ src/content/             tartalmi sémák, betöltés, katalógus és fejlesztő
 src/engine/              seeded vegyes ütemezés, időzítő, session reducer és pontozás
 src/games/               a 11 minijáték nyilvántartása és köreik megjelenítése
 src/services/            mentés, beállítások, hang, teljes képernyő, felolvasás
-src/styles/              design tokenek és TV-first elrendezés
+src/styles/              design tokenek, TV-first elrendezés és party-show téma (theme.css)
 tests/unit/              unit- és React komponens-tesztek
 public/assets/pixel/     eredeti, helyi Pixeltipp SVG-k
 public/assets/memory/    eredeti, helyi Figyeltél? jelenetek (SVG)
 public/assets/object/    eredeti, helyi Mire való ez? tárgyrajzok (SVG)
 tests/e2e/               Playwright tesztek (teljes játékok, folytatás, beállítások, TV-méretek)
 ```
+
+Betűtípusok: Lilita One és Nunito (SIL Open Font License 1.1), helyben csomagolva a
+`@fontsource/lilita-one` és `@fontsource-variable/nunito` npm-csomagokból; a játék futás közben
+nem tölt le semmit az internetről.
 
 A Vite `base: './'` beállítása és a `resolveAssetPath` segédfüggvény alkönyvtárba telepített
 statikus builddel is kompatibilis eszközútvonalakat ad. A részletes termékterv a [PLAN.md](PLAN.md),

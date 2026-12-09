@@ -47,9 +47,14 @@ keep only status, open limitations and the next step here.
   change, so the group may get some observation time back. Hiding the tab auto-pauses the session.
 - Every bundled compare question offers `Ugyanannyi` on purpose, so the third choice never hints
   that an answer is equal. The schema still allows two-choice questions for unequal pairs.
-- Visual polish in Milestone 5 was kept modest (game accents, intro, reel, reveal pop, ranked
-  summary, focus ring) because a dedicated visual overhaul is planned near the end. Survey/auction
-  boards and setup tiles still use their earlier styling.
+- Visual overhaul, first pass (2026-12-09, on request, outside the milestone plan): a party-show
+  theme layer in `src/styles/theme.css` — vivid per-game stage colours with a slowly turning
+  sunburst, Lilita One + Nunito (bundled OFL fonts), ink-outlined "sticker" cards and pill buttons
+  with hard shadows, paper cards for claims/vote prompts/auction categories. The first render
+  waits up to 1.5 s for the local fonts so the first frame never uses fallback metrics. Checked by
+  screenshot at 720p (all games) and 1080p (home, Pixeltipp, summary); the high-contrast variant was
+  only checked by the overflow tests. Game art (SVG scenes, emoji) is unchanged, and the rotating
+  rays were not profiled on a low-end TV laptop.
 - Sound cues are simple synthesized tones, not designed audio; volume balance was checked by
   ear only on one machine. The countdown tick covers the timers that use `Countdown` (memory,
   auction); the family-vote 3–2–1 is silent.

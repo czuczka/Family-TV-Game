@@ -1,0 +1,787 @@
+/* Party-show theme layer: vivid flat stage colours, slowly turning sunburst, chunky rounded type,
+   "sticker" cards with ink outlines and hard offset shadows, bouncy pill buttons. Loaded after
+   global.css so it only restyles; layout and behaviour stay in the base sheets. Original design;
+   fonts are bundled OFL packages (see README "Assets and licences"). */
+
+:root {
+  --ink: #160a33;
+  --line: var(--ink);
+  --line-width: 0.2rem;
+  --pop: 0 0.32rem 0 var(--ink);
+  --pop-lg: 0 0.5rem 0 var(--ink);
+  --stage-bg: #6420c9;
+  --stage-glow: #c13bd8;
+  --color-surface: #26124f;
+  --color-surface-strong: #321a68;
+  --color-text-muted: #ddd3f7;
+  --color-accent: #ffd23f;
+  --color-accent-strong: #ffb000;
+  --color-mint: #4ee6b5;
+  --border-soft: rgba(255, 255, 255, 0.22);
+  --font-display: 'Lilita One', 'Arial Black', 'Segoe UI', sans-serif;
+  --font-body: 'Nunito Variable', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  --radius-sm: 0.9rem;
+  --radius-md: 1.4rem;
+}
+
+body {
+  background: var(--ink);
+}
+
+/* ---------- Stage: flat colour + turning rays + dots ---------- */
+
+.tv-stage {
+  background:
+    radial-gradient(circle at 50% 45%, var(--stage-glow) 0%, transparent 62%),
+    radial-gradient(rgba(255, 255, 255, 0.09) 0.14rem, transparent 0.15rem) 0 0 / 2.4rem 2.4rem,
+    var(--stage-bg);
+  transition: background-color 400ms ease;
+}
+
+.tv-stage::before {
+  /* A square big enough to cover the stage at any rotation; only its transform animates, so the
+     browser turns a cached GPU layer instead of repainting. */
+  inset: 50% auto auto 50%;
+  width: 150vmax;
+  height: 150vmax;
+  margin: -75vmax 0 0 -75vmax;
+  background-image: repeating-conic-gradient(
+    from 4deg at 50% 50%,
+    rgba(255, 255, 255, 0.06) 0deg 9deg,
+    transparent 9deg 22.5deg
+  );
+  background-size: auto;
+  mask-image: none;
+  animation: rays-turn 90s linear infinite;
+}
+
+@keyframes rays-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Per-game stage colours: saturated mid-tones that keep white text readable. */
+.game-screen {
+  --stage-bg: var(--game-bg, #6420c9);
+  --stage-glow: color-mix(in srgb, var(--game-bg, #6420c9) 55%, white 18%);
+}
+[data-game-id='memory'] {
+  --game-bg: #2a55cf;
+}
+[data-game-id='sort'] {
+  --game-bg: #0b7f6c;
+}
+[data-game-id='compare'] {
+  --game-bg: #c64a17;
+}
+[data-game-id='survey'] {
+  --game-bg: #9a5200;
+}
+[data-game-id='rebus'] {
+  --game-bg: #7033d6;
+}
+[data-game-id='truth'] {
+  --game-bg: #c42a62;
+}
+[data-game-id='object'] {
+  --game-bg: #3b7f1c;
+}
+[data-game-id='auction'] {
+  --game-bg: #b3261e;
+}
+[data-game-id='family_vote'] {
+  --game-bg: #a52a7f;
+}
+[data-game-id='generations'] {
+  --game-bg: #0b6fa6;
+}
+[data-game-id='pixel'] {
+  --game-bg: #4b25c2;
+}
+
+/* Calmer rays during play, stronger on title moments. */
+.game-screen:not([data-phase='intro'])::before {
+  opacity: 0.45;
+}
+
+.summary-screen {
+  --stage-bg: #5a1bb8;
+  --stage-glow: #e0489b;
+}
+
+/* ---------- Type ---------- */
+
+h1,
+h2,
+.screen-title,
+.modal-card h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+
+h1 {
+  line-height: 0.98;
+  text-shadow:
+    0 0.06em 0 var(--ink),
+    0.03em 0.03em 0 var(--ink),
+    -0.03em 0.03em 0 var(--ink);
+}
+
+h1 span {
+  color: var(--color-accent);
+  text-shadow:
+    0 0.07em 0 var(--ink),
+    0.03em 0.03em 0 var(--ink),
+    -0.03em 0.03em 0 var(--ink);
+}
+
+.home-content h1 {
+  transform: rotate(-2deg);
+}
+
+.lead,
+.setup-heading > p,
+.round-intro > p:not(.eyebrow),
+.summary-content > p:not(.eyebrow, .winner-line) {
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 0 0.12rem 0 rgba(22, 10, 51, 0.55);
+}
+
+/* Eyebrows become tilted sticker labels. */
+.home-content .eyebrow,
+.round-intro .eyebrow,
+.summary-content .eyebrow,
+.settings-content .eyebrow {
+  align-self: center;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.3rem 0.9rem 0.35rem;
+  border: var(--line-width) solid var(--line);
+  border-radius: 0.6rem;
+  color: var(--ink);
+  background: var(--color-accent);
+  box-shadow: var(--pop);
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  transform: rotate(-2.5deg);
+}
+
+.panel-label,
+.setup-section legend,
+.settings-group legend {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.07em;
+}
+
+/* ---------- Sticker surfaces ---------- */
+
+.highlight-card,
+.round-panel,
+.modal-card,
+.settings-group,
+.game-tile,
+.segmented button,
+.mode-card,
+.choice-card,
+.compare-card,
+.compare-equal,
+.claim-card,
+.order-card,
+.order-slots li,
+.survey-board,
+.vote-card,
+.final-scores article,
+ol.final-scores li,
+.participant-list li,
+.setup-note,
+.pixel-canvas-frame,
+.scene-frame,
+.object-frame,
+.rebus-stage,
+.auction-category,
+.auction-turn,
+.auction-counter,
+.hint-card {
+  border: var(--line-width) solid var(--line);
+  box-shadow: var(--pop);
+  backdrop-filter: none;
+}
+
+.round-panel,
+.modal-card,
+.pixel-canvas-frame,
+.survey-board {
+  box-shadow: var(--pop-lg);
+}
+
+.round-panel,
+.highlight-card,
+.settings-group,
+.final-scores article,
+ol.final-scores li {
+  background: var(--color-surface);
+}
+
+/* The side panel carries the game colour as a thick top band. */
+.game-screen .round-panel {
+  border-top: var(--line-width) solid var(--line);
+  background:
+    linear-gradient(var(--game-accent), var(--game-accent)) top / 100% 0.55rem no-repeat,
+    var(--color-surface);
+  padding-top: calc(clamp(1rem, 2vw, 1.8rem) + 0.4rem);
+}
+
+.game-screen .round-panel.is-revealed {
+  background:
+    linear-gradient(var(--color-mint), var(--color-mint)) top / 100% 0.55rem no-repeat,
+    linear-gradient(160deg, #0f5a55, var(--color-surface) 75%);
+}
+
+.panel-label {
+  align-self: flex-start;
+  padding: 0.2rem 0.6rem 0.25rem;
+  border-radius: 0.45rem;
+  color: var(--ink);
+  background: var(--game-accent, var(--color-accent));
+}
+
+.highlight-card:nth-child(1) {
+  transform: rotate(-1.5deg);
+}
+.highlight-card:nth-child(2) {
+  transform: rotate(1deg) translateY(0.3rem);
+}
+.highlight-card:nth-child(3) {
+  transform: rotate(-0.8deg);
+}
+
+.highlight-icon {
+  border: var(--line-width) solid var(--line);
+  background: var(--color-accent);
+}
+
+/* ---------- Buttons ---------- */
+
+.primary-button,
+.secondary-button,
+.danger-button,
+.icon-button {
+  border: var(--line-width) solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--pop);
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.primary-button {
+  padding-inline: 1.7rem;
+  color: var(--ink);
+  background: var(--color-accent);
+  box-shadow: var(--pop);
+  font-family: var(--font-display);
+  font-size: 1.15em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.secondary-button,
+.icon-button {
+  color: var(--ink);
+  background: #fff;
+}
+
+.danger-button {
+  color: #fff;
+  background: #e5383b;
+}
+
+:is(.primary-button, .secondary-button, .danger-button, .icon-button):not(:disabled):hover {
+  transform: translateY(-0.12rem);
+  box-shadow: 0 0.45rem 0 var(--ink);
+}
+
+:is(.primary-button, .secondary-button, .danger-button, .icon-button):not(:disabled):active {
+  transform: translateY(0.22rem);
+  box-shadow: 0 0.1rem 0 var(--ink);
+}
+
+.icon-button[aria-pressed='true'] {
+  border-color: var(--line);
+  background: var(--color-accent);
+}
+
+.text-button {
+  color: #fff;
+  font-weight: 900;
+}
+
+.guess-row button,
+.award-row button,
+.undo-button,
+.chip-toggle,
+.settings-segments button {
+  border: var(--line-width) solid var(--line);
+  box-shadow: 0 0.2rem 0 var(--ink);
+}
+
+.award-row button {
+  color: var(--ink);
+  background: #fff;
+}
+
+.chip-toggle.is-selected,
+.chip-toggle[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--color-accent);
+}
+
+/* Selected setup tiles turn yellow. */
+.game-tile.is-selected,
+.segmented button.is-selected,
+.mode-card.is-selected {
+  border-color: var(--line);
+  color: var(--ink);
+  background: var(--color-accent);
+  box-shadow: var(--pop);
+}
+
+:is(.game-tile, .segmented button, .mode-card).is-selected :is(small, span) {
+  color: var(--ink);
+}
+
+.game-tile.is-selected .game-tile-check {
+  border-color: var(--ink);
+  color: var(--color-accent);
+  background: var(--ink);
+}
+
+.guess-row input,
+.team-settings input,
+.participant-list input {
+  border: var(--line-width) solid var(--line) !important;
+  color: var(--ink) !important;
+  background: #fff !important;
+  font-weight: 800;
+}
+
+.guess-row input::placeholder {
+  color: #7a6f99;
+}
+
+/* ---------- Home ---------- */
+
+.brand-bar,
+.stage-footer,
+.game-header,
+.host-bar {
+  border: 0;
+}
+
+.game-header {
+  background: linear-gradient(rgba(22, 10, 51, 0.35), transparent);
+}
+
+.host-bar {
+  background: linear-gradient(transparent, rgba(22, 10, 51, 0.45));
+}
+
+.brand-bar > p,
+.stage-footer,
+.host-bar p {
+  color: #fff;
+}
+
+.brand-mark {
+  border: var(--line-width) solid var(--line);
+  box-shadow: var(--pop);
+  transform: rotate(-6deg);
+}
+
+.live-badge,
+.header-chip,
+.milestone-label {
+  border: var(--line-width) solid var(--line);
+  color: var(--ink);
+  background: var(--color-mint);
+  box-shadow: 0 0.2rem 0 var(--ink);
+}
+
+.milestone-label {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+}
+
+.ambient-shape {
+  border: 0.3rem solid var(--ink);
+  filter: none;
+  opacity: 1;
+  animation: bob 6s ease-in-out infinite alternate;
+}
+
+.ambient-shape--one {
+  background: #ff5d8f;
+}
+
+.ambient-shape--two {
+  background: var(--color-mint);
+  animation-delay: -3s;
+}
+
+@keyframes bob {
+  to {
+    transform: translateY(-1.2rem) rotate(8deg);
+  }
+}
+
+/* ---------- Session header ---------- */
+
+.round-progress > span {
+  text-shadow: 0 0.12rem 0 var(--ink);
+}
+
+.round-progress i {
+  height: 0.5rem;
+  border: 0.12rem solid var(--ink);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.round-progress i.is-done {
+  background: #fff;
+}
+
+.game-screen .game-chip {
+  border: var(--line-width) solid var(--line);
+  color: var(--ink);
+  background: var(--game-accent);
+  box-shadow: 0 0.2rem 0 var(--ink);
+}
+
+.score-strip > span {
+  border: var(--line-width) solid var(--line);
+  border-left: 0.55rem solid var(--team-color);
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 0.2rem 0 var(--ink);
+  font-weight: 800;
+}
+
+.score-strip > span > strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.15em;
+}
+
+/* ---------- Round intro ---------- */
+
+.game-screen .round-intro-icon {
+  border: 0.3rem solid var(--line);
+  border-radius: 1.6rem;
+  color: var(--ink);
+  background: var(--game-accent);
+  box-shadow: var(--pop-lg);
+  transform: rotate(-5deg);
+  animation: sticker-in 520ms cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+.game-screen .round-intro-icon.is-wheel {
+  transform: rotate(-5deg);
+}
+
+.round-intro h1 {
+  font-size: clamp(3.2rem, 7vw, 7rem);
+}
+
+@keyframes sticker-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-25deg);
+  }
+}
+
+/* ---------- Answers ---------- */
+
+.choice-cards > :nth-child(4n + 1) {
+  --choice: #ffd23f;
+}
+.choice-cards > :nth-child(4n + 2) {
+  --choice: #ff7ab0;
+}
+.choice-cards > :nth-child(4n + 3) {
+  --choice: #5fd4ff;
+}
+.choice-cards > :nth-child(4n + 4) {
+  --choice: #9be15d;
+}
+
+.choice-card {
+  background: var(--color-surface-strong);
+}
+
+.choice-letter,
+.compare-card .choice-letter {
+  border: var(--line-width) solid var(--ink);
+  color: var(--ink);
+  background: var(--choice, #fff);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  transform: rotate(-4deg);
+}
+
+.choice-card.is-selected,
+.compare-card.is-selected,
+.compare-equal.is-selected {
+  border-color: var(--line);
+  box-shadow:
+    0 0 0 0.3rem var(--choice, var(--color-accent)),
+    var(--pop);
+}
+
+.choice-card.is-selected .choice-letter {
+  background: var(--choice, var(--color-accent));
+}
+
+.choice-card.is-correct,
+.compare-card.is-winner,
+.compare-equal.is-winner {
+  border-color: var(--line);
+  background: linear-gradient(160deg, #11756a, #134a4d);
+  box-shadow:
+    0 0 0 0.3rem var(--color-mint),
+    var(--pop);
+}
+
+.choice-card.is-wrong {
+  border-style: solid;
+  opacity: 0.6;
+}
+
+.choice-badge {
+  border: 0.15rem solid var(--ink);
+}
+
+.survey-slot-number,
+.order-position {
+  border: 0.15rem solid var(--ink);
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+/* ---------- Dialogs ---------- */
+
+.modal-backdrop {
+  background: rgba(22, 10, 51, 0.82);
+  backdrop-filter: blur(0.4rem);
+}
+
+.modal-card {
+  background: var(--color-surface-strong);
+  animation: sticker-pop 320ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+@keyframes sticker-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85) rotate(-2deg);
+  }
+}
+
+kbd {
+  border: 0.15rem solid var(--ink);
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 0.12rem 0 var(--ink);
+}
+
+.settings-segments button[aria-pressed='true'] {
+  border-color: var(--line);
+}
+
+/* ---------- Summary ---------- */
+
+.summary-icon {
+  border: 0.3rem solid var(--line);
+  box-shadow: var(--pop-lg);
+  transform: rotate(-6deg);
+}
+
+.winner-line {
+  padding: 0.3rem 1rem 0.4rem;
+  border: var(--line-width) solid var(--line);
+  border-radius: 0.8rem;
+  color: var(--ink) !important;
+  background: var(--color-accent);
+  box-shadow: var(--pop);
+  transform: rotate(-1.5deg);
+}
+
+ol.final-scores li {
+  border-top: var(--line-width) solid var(--line);
+  background:
+    linear-gradient(var(--team-color, var(--color-accent)), var(--team-color, var(--color-accent)))
+      top / 100% 0.5rem no-repeat,
+    var(--color-surface);
+}
+
+ol.final-scores li.is-winner {
+  border-color: var(--line);
+  color: var(--ink);
+  background: var(--color-accent);
+  box-shadow: var(--pop-lg);
+  transform: rotate(-2deg) scale(1.04);
+}
+
+ol.final-scores li.is-winner :is(strong, small, span) {
+  color: var(--ink);
+}
+
+/* ---------- High contrast: drop the decoration, keep the shapes ---------- */
+
+[data-contrast='high'] {
+  --line: #ffffff;
+  --stage-bg: #000000;
+  --stage-glow: #000000;
+  --color-surface: #120a2a;
+  --color-surface-strong: #1a1038;
+}
+
+[data-contrast='high'] .tv-stage {
+  background: #000;
+}
+
+[data-contrast='high'] .game-screen .round-panel {
+  background: var(--color-surface);
+  border-top-color: var(--game-accent);
+}
+
+[data-contrast='high'] h1,
+[data-contrast='high'] h1 span {
+  text-shadow: none;
+}
+
+/* ---------- Per-game surfaces ---------- */
+
+.game-screen .round-panel.is-revealed {
+  border-color: var(--line);
+}
+
+.claim-card,
+.vote-card {
+  color: var(--ink);
+  background: #fffaf0;
+  box-shadow: var(--pop-lg);
+}
+
+.truth-stamp {
+  background: #fffaf0;
+}
+
+.truth-stamp.is-true {
+  color: #0a7a52;
+}
+
+.truth-stamp.is-false {
+  color: #d1203a;
+}
+
+.survey-board {
+  background: var(--color-surface);
+}
+
+.survey-slot {
+  border: var(--line-width) solid var(--ink);
+  background: var(--color-surface-strong);
+}
+
+.survey-slot.is-found {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: var(--color-mint);
+  animation: sticker-pop 320ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.survey-slot.is-found :is(small, .survey-points) {
+  color: var(--ink);
+}
+
+.survey-slot.is-missed {
+  border-style: solid;
+  background: rgba(50, 26, 104, 0.6);
+}
+
+.summary-games li {
+  border: var(--line-width) solid var(--line);
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 0.2rem 0 var(--ink);
+}
+
+.summary-games strong {
+  color: #c2185b;
+}
+
+.final-scores strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.ambient-shape--one {
+  top: 22%;
+  left: -4rem;
+  width: 9rem;
+  height: 9rem;
+}
+
+.ambient-shape--two {
+  right: -4rem;
+  bottom: 14%;
+  width: 11rem;
+  height: 11rem;
+}
+
+.vote-instruction {
+  color: #fff;
+  font-weight: 700;
+}
+
+.vote-countdown {
+  text-shadow: 0 0.06em 0 var(--ink);
+}
+
+.auction-category {
+  color: var(--ink);
+  background: #fffaf0;
+  box-shadow: var(--pop-lg);
+}
+
+.auction-turn,
+.auction-counter {
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.auction-dial button {
+  border: var(--line-width) solid var(--line);
+  color: var(--ink);
+  background: #fff;
+  box-shadow: var(--pop);
+}
+
+.rebus-stage {
+  background: var(--color-surface);
+}
+
+.settings-group legend {
+  padding: 0.15rem 0.6rem 0.2rem;
+  border: var(--line-width) solid var(--line);
+  border-radius: 0.5rem;
+  color: var(--ink);
+  background: var(--color-accent);
+}
