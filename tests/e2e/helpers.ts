@@ -65,3 +65,8 @@ export async function finishChallengeVerbally(page: Page, gameId: string) {
     await page.getByRole('button', { name: 'Megoldás' }).click();
   }
 }
+
+/** Waits until the brief post-transition input guard is over, before a keyboard shortcut. */
+export async function waitSettled(page: Page) {
+  await expect(page.locator('.game-screen[data-settling]')).toHaveCount(0);
+}

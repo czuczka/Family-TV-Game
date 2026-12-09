@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { collectErrors, openSetup } from './helpers';
+import { collectErrors, openSetup, waitSettled } from './helpers';
 
 test('free play: pick games round by round, use a hint, reveal by voice, then finish', async ({
   page,
@@ -20,6 +20,7 @@ test('free play: pick games round by round, use a hint, reveal by voice, then fi
   await expect(page.locator('.round-panel.is-revealed, .accepted-answers')).toHaveCount(0);
 
   // One host action reveals; nothing advances by itself.
+  await waitSettled(page);
   await page.keyboard.press('Space');
   await expect(page.locator('.round-panel.is-revealed')).toBeVisible();
   await page.getByRole('button', { name: 'Következő játék' }).click();

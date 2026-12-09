@@ -32,10 +32,12 @@ button {
   border: 0;
 }
 
-button:focus-visible,
-input:focus-visible {
-  outline: 0.22rem solid #ffffff;
-  outline-offset: 0.2rem;
+/* One focus ring everywhere: thick, warm and readable from the sofa, with a dark halo so it also
+   stands out on yellow buttons. */
+:focus-visible {
+  outline: 0.25rem solid var(--color-focus);
+  outline-offset: 0.22rem;
+  box-shadow: 0 0 0 0.5rem rgba(8, 11, 31, 0.85);
 }
 
 button:disabled {
@@ -496,7 +498,7 @@ h1 span {
   gap: 0.65rem;
 }
 
-.score-strip span {
+.score-strip > span {
   padding: 0.45rem 0.7rem;
   border-left: 0.3rem solid var(--team-color);
   border-radius: 0.45rem;
@@ -504,7 +506,7 @@ h1 span {
   white-space: nowrap;
 }
 
-.score-strip strong {
+.score-strip > span > strong {
   margin-left: 0.45rem;
   color: var(--color-accent);
 }
@@ -1023,13 +1025,476 @@ h1 span {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+/* Reduced motion is decided in JavaScript (preference + operating system) and set on <html>. */
+[data-motion='reduced'] *,
+[data-motion='reduced'] *::before,
+[data-motion='reduced'] *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* ---------- Milestone 5: shared show polish ---------- */
+
+/* Briefly ignore clicks on progression buttons right after a phase change (see sessionEffects). */
+.game-screen[data-settling='true'] :is(.host-bar, .round-intro) button {
+  pointer-events: none;
+}
+
+.icon-button.icon-only {
+  min-width: 2.9rem;
+  padding-inline: 0.6rem;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.icon-button[aria-pressed='true'] {
+  border-color: var(--color-accent);
+}
+
+/* Game identities: one accent per game, used by the chip, intro badge, progress and reveal. */
+.game-screen {
+  --game-accent: var(--color-accent);
+}
+[data-game-id='memory'] {
+  --game-accent: #6ea8fe;
+}
+[data-game-id='sort'] {
+  --game-accent: #65e0c2;
+}
+[data-game-id='compare'] {
+  --game-accent: #ff9f6b;
+}
+[data-game-id='survey'] {
+  --game-accent: #ffd447;
+}
+[data-game-id='rebus'] {
+  --game-accent: #c79bff;
+}
+[data-game-id='truth'] {
+  --game-accent: #ff7aa8;
+}
+[data-game-id='object'] {
+  --game-accent: #8fe36b;
+}
+[data-game-id='auction'] {
+  --game-accent: #ffb347;
+}
+[data-game-id='family_vote'] {
+  --game-accent: #ff8f8f;
+}
+[data-game-id='generations'] {
+  --game-accent: #7fd8ff;
+}
+[data-game-id='pixel'] {
+  --game-accent: #ffe066;
+}
+
+.game-screen .game-chip {
+  border: 1px solid var(--game-accent);
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--game-accent) 18%, transparent);
+}
+
+.game-screen .round-progress i.is-current {
+  background: var(--game-accent);
+}
+
+.game-screen .round-intro-icon {
+  border-color: var(--game-accent);
+  color: var(--game-accent);
+  background: color-mix(in srgb, var(--game-accent) 12%, transparent);
+  box-shadow: 0 0 3rem color-mix(in srgb, var(--game-accent) 30%, transparent);
+}
+
+.game-screen .round-panel {
+  border-top: 0.3rem solid var(--game-accent);
+}
+
+.round-intro > * {
+  animation: intro-rise 420ms ease-out both;
+}
+
+.round-intro > :nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.round-intro > :nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.round-intro > :nth-child(n + 4) {
+  animation-delay: 180ms;
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.8rem);
+  }
+}
+
+.round-panel.is-revealed {
+  animation: reveal-pop 480ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+@keyframes reveal-pop {
+  0% {
+    transform: scale(0.96);
+    box-shadow: 0 0 0 0 rgba(101, 224, 194, 0.6);
+  }
+  60% {
+    transform: scale(1.015);
+    box-shadow: 0 0 0 1rem rgba(101, 224, 194, 0);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Honest game reel: lands on the game the schedule already picked. */
+.round-intro-icon.is-wheel {
+  --wheel-cell: calc(clamp(5rem, 10vw, 8rem) - 0.5rem);
+  display: block;
+  overflow: hidden;
+  transform: none;
+}
+
+.game-wheel {
+  display: block;
+  height: var(--wheel-cell);
+  overflow: hidden;
+}
+
+.game-wheel-reel {
+  display: flex;
+  flex-direction: column;
+}
+
+.game-wheel-reel > span {
+  display: grid;
+  height: var(--wheel-cell);
+  flex: none;
+  place-items: center;
+}
+
+.game-wheel.is-spinning .game-wheel-reel {
+  animation: wheel-spin 1.3s cubic-bezier(0.15, 0.7, 0.25, 1) both;
+}
+
+@keyframes wheel-spin {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% * var(--reel-steps) / (var(--reel-steps) + 1)));
+  }
+}
+
+/* ---------- Pause dialog + settings ---------- */
+
+.modal-card.is-wide {
+  width: min(46rem, 100%);
+  max-height: calc(100svh - 3rem);
+  overflow-y: auto;
+}
+
+.settings-screen .settings-content {
+  display: flex;
+  width: min(60rem, 100%);
+  min-height: 0;
+  margin-inline: auto;
+  padding: 1rem var(--stage-inline);
+  flex-direction: column;
+  gap: 0.9rem;
+  overflow-y: auto;
+}
+
+.settings-content .screen-title {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+}
+
+.settings-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  text-align: left;
+}
+
+.settings-panel.is-compact {
+  margin-bottom: 1rem;
+}
+
+.settings-group {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0.9rem 1.1rem 1.1rem;
+  flex-direction: column;
+  gap: 0.7rem;
+  align-items: flex-start;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.settings-group legend {
+  padding: 0 0.4rem;
+  color: var(--color-accent);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.settings-switch {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.settings-switch input {
+  width: 1.6rem;
+  height: 1.6rem;
+  accent-color: var(--color-accent);
+}
+
+.settings-range {
+  display: grid;
+  width: 100%;
+  gap: 0.35rem;
+  font-weight: 800;
+}
+
+.settings-range input {
+  width: 100%;
+  accent-color: var(--color-accent);
+}
+
+.settings-segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.settings-segments button {
+  min-height: 2.6rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 0.7rem;
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.settings-segments button[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  color: var(--color-ink);
+  background: var(--color-accent);
+}
+
+.settings-note,
+.settings-keys {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+kbd {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 0.4rem;
+  background: rgba(255, 255, 255, 0.1);
+  font: inherit;
+  font-weight: 900;
+}
+
+/* ---------- Final summary ---------- */
+
+.winner-line {
+  margin: 0.4rem 0 0;
+  color: var(--color-accent) !important;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 2.2rem) !important;
+}
+
+ol.final-scores {
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+
+ol.final-scores li {
+  display: grid;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border-soft);
+  border-top: 0.35rem solid var(--team-color, var(--color-accent));
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+ol.final-scores li.is-winner {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 2.5rem rgba(255, 212, 71, 0.3);
+  animation: reveal-pop 600ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+ol.final-scores span {
+  overflow-wrap: anywhere;
+  font-weight: 800;
+}
+
+.summary-icon {
+  animation: intro-rise 500ms ease-out both;
+}
+
+/* ---------- High contrast ---------- */
+
+[data-contrast='high'] {
+  --color-surface: #141a3f;
+  --color-surface-strong: #1b2250;
+  --color-text-muted: #f2f3ff;
+  --border-soft: rgba(255, 255, 255, 0.6);
+  --color-focus: #ffffff;
+}
+
+[data-contrast='high'] body {
+  background: #000000;
+}
+
+[data-contrast='high'] .tv-stage::before,
+[data-contrast='high'] .ambient-shape {
+  display: none;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-text-muted: #f2f3ff;
+    --border-soft: rgba(255, 255, 255, 0.5);
+  }
+}
+
+@media (max-height: 48rem) and (min-width: 50rem) {
+  .settings-panel {
+    gap: 0.6rem;
+  }
+
+  .settings-group {
+    padding: 0.6rem 0.9rem 0.8rem;
+    gap: 0.45rem;
+  }
+
+  .round-intro-icon.is-wheel {
+    --wheel-cell: 4.5rem;
+  }
+}
+
+/* ---------- Crowded score strip (up to 8 players) ---------- */
+
+.game-header .round-progress,
+.game-header .game-chip {
+  min-width: 0;
+}
+
+.game-header .game-chip {
+  flex: 0 1 auto;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.score-strip {
+  min-width: 0;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem 0.5rem;
+}
+
+.score-strip > span {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 13rem;
+  align-items: baseline;
+}
+
+.score-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.score-strip.is-crowded {
+  flex-basis: 34rem;
+}
+
+.score-strip.is-crowded > span {
+  max-width: 8.2rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+/* Long reveal content (e.g. scoring for eight players) scrolls inside its card instead of spilling
+   over the header; "safe" keeps the top reachable. */
+.round-panel {
+  justify-content: safe center;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.scoring-panel.is-crowded {
+  gap: 0.25rem;
+}
+
+.scoring-panel.is-crowded .award-row button,
+.scoring-panel.is-crowded .undo-button {
+  min-height: 2rem;
+  padding-block: 0.2rem;
+}
+
+ol.final-scores.is-crowded {
+  width: min(64rem, 100%);
+  margin-block: 0.6rem 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+ol.final-scores.is-crowded li {
+  padding: 0.5rem 0.8rem;
+}
+
+ol.final-scores.is-crowded strong {
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+}
+
+ol.final-scores.is-crowded li {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+  text-align: left;
+}
+
+ol.final-scores.is-crowded small {
+  display: none;
+}
+
+@media (max-height: 48rem) {
+  .summary-content {
+    padding-block: 1rem;
+  }
+
+  .summary-icon {
+    width: 4.5rem;
+    margin-bottom: 0.4rem;
+    font-size: 2.6rem;
+  }
+
+  .summary-content > p:not(.eyebrow) {
+    margin-block: 0.5rem;
   }
 }

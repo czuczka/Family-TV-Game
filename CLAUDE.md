@@ -5,16 +5,20 @@ Stack: Vite + React + TypeScript, Vitest + Testing Library, Playwright, ESLint, 
 
 ## Map
 
-- `src/app/` — screens (`App`, `HomeScreen`, `SetupScreen`, `SessionScreen`, `FreePlayPicker`),
-  `participants` (team/player roster helpers)
+- `src/app/` — screens (`App`, `HomeScreen`, `SetupScreen`, `SessionScreen`, `FreePlayPicker`,
+  `SettingsPanel`), `participants` (roster helpers), `PreferencesProvider`/`preferencesContext`
+  (prefs, audio, fullscreen, M/F keys), `sessionEffects` (rapid-click guard, sound/speech cues),
+  `ErrorBoundary`
 - `src/engine/` — seeded `rng`, `scheduler` (mixed bag, filters, theme, era alternation, free-play
   picks), `timer`, `auction` (bidding/counting), `session` reducer (incl. free-play `pick`, scoring)
 - `src/games/registry.ts` — all 11 minigames + `PLAYABLE_GAME_IDS`; `src/games/<id>/<Name>Round.tsx` —
   per-game renderers (all 11); `controls.ts` — host buttons + Space action
-- `src/components/` — shared `AssetImage` (safe fallback), `ChoiceCards`, `Countdown`,
+- `src/components/` — shared `AssetImage` (safe fallback), `ChoiceCards`, `ConfirmDialog`, `Countdown`,
+  `GameWheel`,
   `OrderingBoard`, `RoundPanel` (+ hint/aliases), `ScoreStrip`
 - `src/content/` — zod `schemas`, `packLoader`, `bundledPacks`, `catalog` (merged packs), `packs/*.json`
-- `src/services/` — `assets` (`resolveAssetPath`, base `./`), `preload`, `sessionStorage` (resume)
+- `src/services/` — `assets` (`resolveAssetPath`, base `./`), `preload`, `sessionStorage` (resume),
+  `preferences`, `audio` (synthesized cues), `fullscreen`, `speech` (optional Hungarian TTS)
 - `src/styles/` — `tokens.css`, `global.css` (TV-first layout), `games.css` (round components)
 - `public/assets/<game>/` — original local SVG assets
 - `tests/unit/*.test.ts(x)`, `tests/e2e/*.spec.ts` (viewports tv-720p, tv-1080p, tv-1366)

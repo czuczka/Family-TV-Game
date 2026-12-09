@@ -7,25 +7,40 @@ import {
   type SessionSettings,
   type SessionState,
 } from '../engine/session';
+import type { AudioEngine } from '../services/audio';
 import { clearSession, loadSession, saveSession } from '../services/sessionStorage';
+import { ErrorBoundary } from './ErrorBoundary';
 import { HomeScreen } from './HomeScreen';
+import { PreferencesProvider } from './PreferencesProvider';
 import { SessionScreen } from './SessionScreen';
+import { SettingsScreen } from './SettingsPanel';
 import { SetupScreen } from './SetupScreen';
 
-type View = 'home' | 'setup' | 'session';
+type View = 'home' | 'setup' | 'settings' | 'session';
 
-/** A save is only resumable if every scheduled question still exists in the bundled content. */
+/**
+ * A save is only resumable if it is unfinished and every scheduled question still exists in the
+ * bundled content. Anything else is discarded rather than offered.
+ */
 function loadPlayableSession(): SessionState | null {
   const saved = loadSession();
   if (!saved) return null;
-  const playable = saved.rounds.every(
-    (round) => catalog.findQuestion(round.questionId)?.gameId === round.gameId,
-  );
+  const playable =
+    saved.phase !== 'summary' &&
+    saved.rounds.every((round) => catalog.findQuestion(round.questionId)?.gameId === round.gameId);
   if (!playable) clearSession();
   return playable ? saved : null;
 }
 
-export function App() {
+export function App({ audio }: Readonly<{ audio?: AudioEngine }>) {
+  return (
+    <PreferencesProvider audio={audio}>
+      <AppScreens />
+    </PreferencesProvider>
+  );
+}
+
+function AppScreens() {
   const [view, setView] = useState<View>('home');
   const [session, setSession] = useState<SessionState | null>(null);
   const [savedSession, setSavedSession] = useState<SessionState | null>(loadPlayableSession);
@@ -67,10 +82,14 @@ export function App() {
     setView('session');
   };
 
-  const exitSession = () => {
+  const discardSession = () => {
     clearSession();
     setSession(null);
     setSavedSession(null);
+  };
+
+  const exitSession = () => {
+    discardSession();
     setView('home');
   };
 
@@ -87,23 +106,25 @@ export function App() {
           canResume={savedSession !== null}
           onResume={resumeSession}
           onStart={() => setView('setup')}
+          onSettings={() => setView('settings')}
         />
       ) : null}
+      {view === 'settings' ? <SettingsScreen onBack={() => setView('home')} /> : null}
       {view === 'setup' ? (
         <SetupScreen onBack={() => setView('home')} onStart={startSession} />
       ) : null}
       {view === 'session' && session ? (
-        <SessionScreen
-          state={session}
-          dispatch={dispatch}
-          onExit={exitSession}
-          onPlayAgain={() => {
-            clearSession();
-            setSession(null);
-            setSavedSession(null);
-            setView('setup');
-          }}
-        />
+        <ErrorBoundary onReset={exitSession}>
+          <SessionScreen
+            state={session}
+            dispatch={dispatch}
+            onExit={exitSession}
+            onPlayAgain={() => {
+              discardSession();
+              setView('setup');
+            }}
+          />
+        </ErrorBoundary>
       ) : null}
     </main>
   );

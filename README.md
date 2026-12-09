@@ -1,9 +1,8 @@
 # A Nagy Családi Vetélkedő
 
-Magyar nyelvű, egyetlen eszközön játszható, tévés családi vetélkedő. A projekt jelenleg a
-**3. mérföldkőnél** tart: hét minijáték (Figyeltél?, Rakd sorrendbe!, Több vagy kevesebb?, Igaz vagy
-kamu?, Képbeszéd, Mire való ez?, Pixeltipp) játszható vegyes, 5–20 körös játékban vagy szabad
-játékban. A többi négy minijáték szándékosan még nincs bekapcsolva.
+Magyar nyelvű, egyetlen eszközön játszható, tévés családi vetélkedő. A projekt jelenleg az
+**5. mérföldkőnél** tart: mind a 11 minijáték játszható vegyes, 5–20 körös játékban vagy szabad
+játékban, hangokkal, beállításokkal és biztonságos folytatással.
 
 ## Jelenlegi játékmenet
 
@@ -21,15 +20,24 @@ játékban. A többi négy minijáték szándékosan még nincs bekapcsolva.
 - Pixeltipp: fokozatos pixelesítés és opcionális tippmező.
 - Ha egy kép nem töltődik be, semleges üzenet jelenik meg, és a kör egy gombbal kihagyható.
 - Minden kör játszható tisztán szóban; a képernyős jelölés opcionális.
-- Közös játék pontok nélkül, vagy két csapat opcionális kézi pontozással.
-- Szünet, körkihagyás, kilépési megerősítés, 50/100 pontos díjazás és visszavonás.
-- Automatikus helyi mentés; frissítés után a játék biztonságosan szüneteltetve folytatható.
+- Mit mondana a többség?, Ki tud többet?, Kire illik leginkább?, Generációk csatája: válaszfal,
+  licitálás, közös mutogatás és korszakos kérdések.
+- Közös játék pontok nélkül, 2–4 csapat vagy 2–8 játékos opcionális kézi pontozással.
+- Szünet, körkihagyás, kilépési megerősítés, 25/50/100 pontos díjazás és visszavonás.
+- Automatikus helyi mentés; frissítés után a játék bármelyik lépésnél szüneteltetve folytatható.
+- Beállítások: hangeffektek és hangerő, kevesebb mozgás, erősebb kontraszt, teljes képernyő,
+  játékválasztó forgó, opcionális magyar felolvasás (ha van magyar hang a gépen). A böngésző
+  megjegyzi őket.
+- A hangeffekteket a játék futás közben állítja elő (Web Audio), hangfájlok nélkül; csak az első
+  kattintás vagy billentyű után szólalnak meg.
 - A játékhoz csak egy TV-re kötött böngésző kell; a család szóban tippel.
 
 Billentyűzet játék közben:
 
 - `Szóköz` – az adott képernyő fő művelete (kezdés, élesítés, kérdés, megoldás, tovább)
 - `Esc` – szünet vagy folytatás; nyitott kilépési ablak bezárása
+- `M` – hang némítása vagy visszakapcsolása
+- `F` – teljes képernyő be/ki (ha a böngésző támogatja)
 
 ## Követelmények
 
@@ -92,14 +100,14 @@ src/app/                 alkalmazásváz és képernyők
 src/components/          közös kör-komponensek (válaszkártyák, visszaszámlálás, sorrend, panel)
 src/content/             tartalmi sémák, betöltés, katalógus és fejlesztői csomagok
 src/engine/              seeded vegyes ütemezés, időzítő, session reducer és pontozás
-src/games/               a 11 minijáték nyilvántartása és a hét játszható kör megjelenítése
-src/services/            böngésző- és eszközszolgáltatások
+src/games/               a 11 minijáték nyilvántartása és köreik megjelenítése
+src/services/            mentés, beállítások, hang, teljes képernyő, felolvasás
 src/styles/              design tokenek és TV-first elrendezés
 tests/unit/              unit- és React komponens-tesztek
 public/assets/pixel/     eredeti, helyi Pixeltipp SVG-k
 public/assets/memory/    eredeti, helyi Figyeltél? jelenetek (SVG)
 public/assets/object/    eredeti, helyi Mire való ez? tárgyrajzok (SVG)
-tests/e2e/               Playwright smoke, vegyes és szabad játék tesztek
+tests/e2e/               Playwright tesztek (teljes játékok, folytatás, beállítások, TV-méretek)
 ```
 
 A Vite `base: './'` beállítása és a `resolveAssetPath` segédfüggvény alkönyvtárba telepített

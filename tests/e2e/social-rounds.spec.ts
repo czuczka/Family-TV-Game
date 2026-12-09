@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { collectErrors, openSetup } from './helpers';
+import { collectErrors, openSetup, waitSettled } from './helpers';
 
 async function noOverflow(page: Page) {
   const overflow = await page.evaluate(() => ({
@@ -66,6 +66,7 @@ test('a scored three-team evening of survey, bidding and family-vote rounds', as
       await page.getByRole('button', { name: 'Utolsó pont visszavonása' }).click();
       await expect(strip).toHaveText(before ?? '');
     } else {
+      await waitSettled(page);
       await page.keyboard.press('Space');
       await page.getByRole('button', { name: 'Mindenki mutatott' }).click();
       await expect(page.getByRole('button', { name: 'Pontozás' })).toHaveCount(0);

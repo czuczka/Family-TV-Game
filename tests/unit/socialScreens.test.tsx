@@ -14,7 +14,13 @@ import { findQuestion, makeSettings, teamSettings } from './helpers';
 function Harness({ initial }: Readonly<{ initial: SessionState }>) {
   const [state, dispatch] = useReducer(sessionReducer, initial);
   return (
-    <SessionScreen state={state} dispatch={dispatch} onExit={() => {}} onPlayAgain={() => {}} />
+    <SessionScreen
+      state={state}
+      dispatch={dispatch}
+      onExit={() => {}}
+      onPlayAgain={() => {}}
+      settleMs={0}
+    />
   );
 }
 

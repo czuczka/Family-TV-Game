@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import { ConfirmDialog } from '../components/ConfirmDialog';
+
 const experienceHighlights = [
   { icon: '☝️', title: 'Együtt', detail: 'Beszéljetek, tippeljetek és nevessetek közösen.' },
   { icon: '📺', title: 'Egy képernyőn', detail: 'Elég egy tévére kötött laptop és egy böngésző.' },
@@ -12,9 +15,14 @@ type HomeScreenProps = Readonly<{
   canResume?: boolean;
   onResume?: () => void;
   onStart?: () => void;
+  onSettings?: () => void;
 }>;
 
-export function HomeScreen({ canResume = false, onResume, onStart }: HomeScreenProps) {
+export function HomeScreen({ canResume = false, onResume, onStart, onSettings }: HomeScreenProps) {
+  const [confirmNew, setConfirmNew] = useState(false);
+  // A fresh start discards the paused game, so only that case asks first.
+  const start = () => (canResume ? setConfirmNew(true) : onStart?.());
+
   return (
     <section className="tv-stage" aria-labelledby="home-title">
       <div className="ambient-shape ambient-shape--one" aria-hidden="true" />
@@ -39,14 +47,21 @@ export function HomeScreen({ canResume = false, onResume, onStart }: HomeScreenP
         </p>
 
         <div className="home-actions">
-          <button className="primary-button" type="button" onClick={onStart}>
-            Játék indítása
-          </button>
           {canResume ? (
-            <button className="secondary-button" type="button" onClick={onResume}>
+            <button className="primary-button" type="button" onClick={onResume}>
               Folytatás
             </button>
           ) : null}
+          <button
+            className={canResume ? 'secondary-button' : 'primary-button'}
+            type="button"
+            onClick={start}
+          >
+            Játék indítása
+          </button>
+          <button className="secondary-button" type="button" onClick={onSettings}>
+            Beállítások
+          </button>
         </div>
 
         <div className="highlight-grid" aria-label="A játék fő jellemzői">
@@ -68,6 +83,19 @@ export function HomeScreen({ canResume = false, onResume, onStart }: HomeScreenP
         <p>Egy eszköz · Közös játék · Telefonok nélkül</p>
         <p className="milestone-label">Nálatok van a főszerep</p>
       </footer>
+
+      {confirmNew ? (
+        <ConfirmDialog
+          title="Új játékot kezdtek?"
+          detail="A félbehagyott játék és a pontjai elvesznek."
+          confirmLabel="Új játék"
+          onCancel={() => setConfirmNew(false)}
+          onConfirm={() => {
+            setConfirmNew(false);
+            onStart?.();
+          }}
+        />
+      ) : null}
     </section>
   );
 }

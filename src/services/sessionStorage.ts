@@ -132,7 +132,20 @@ const sessionStateSchema = z
     'A mentett játék körei nem egyeznek az ütemtervvel.',
   );
 
-export function saveSession(state: SessionState, storage: Storage = localStorage): boolean {
+/** Blocked storage (privacy modes, sandboxed frames) throws on access; the game then runs unsaved. */
+function defaultStorage(): Storage | null {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+export function saveSession(
+  state: SessionState,
+  storage: Storage | null = defaultStorage(),
+): boolean {
+  if (!storage) return false;
   try {
     storage.setItem(STORAGE_KEY, JSON.stringify(state));
     return true;
@@ -141,7 +154,8 @@ export function saveSession(state: SessionState, storage: Storage = localStorage
   }
 }
 
-export function loadSession(storage: Storage = localStorage): SessionState | null {
+export function loadSession(storage: Storage | null = defaultStorage()): SessionState | null {
+  if (!storage) return null;
   try {
     const serialized = storage.getItem(STORAGE_KEY);
     if (!serialized) return null;
@@ -173,9 +187,9 @@ export function loadSession(storage: Storage = localStorage): SessionState | nul
   }
 }
 
-export function clearSession(storage: Storage = localStorage): void {
+export function clearSession(storage: Storage | null = defaultStorage()): void {
   try {
-    storage.removeItem(STORAGE_KEY);
+    storage?.removeItem(STORAGE_KEY);
   } catch {
     // Exiting remains possible when storage is unavailable.
   }

@@ -2,6 +2,59 @@
 
 Finished-milestone details moved out of [PROGRESS.md](PROGRESS.md). Newest first.
 
+## Completed in Milestone 5
+
+- Preferences (`services/preferences.ts`, `app/PreferencesProvider.tsx`): sound on/off, volume,
+  motion (`Rendszer szerint` / `Kevesebb mozgás` / `Teljes animáció`), stronger contrast, optional
+  speech, game reel on/off. Stored in `localStorage`; each field falls back to its default on its
+  own, so corrupt or foreign data never breaks the app. New `Beállítások` screen on Home and a
+  compact settings panel inside the pause dialog.
+- Sound (`services/audio.ts`): original cues synthesized with Web Audio at runtime (no audio files,
+  nothing to license). The context is created on the first click/key press only. Cues: round start,
+  reveal, award, survey match/strike, auction count, last-three-second countdown tick, final
+  fanfare. `stopAll()` runs on every phase or round change, on pause and on leaving the session
+  (`app/sessionEffects.ts`), so no sound carries into another round. `M` mutes (header button too).
+  Without Web Audio the engine is a silent no-op and settings say so.
+- Fullscreen (`services/fullscreen.ts`): header button and `F` key when supported; otherwise the
+  button is hidden and settings explain the browser's own fullscreen (F11). Refused requests are
+  swallowed.
+- Reduced motion and contrast are set on `<html>` (`data-motion`, `data-contrast`); motion follows
+  the OS by default. `prefers-contrast: more` is honoured too.
+- Optional Hungarian speech (`services/speech.ts`): reads the round intro aloud only if enabled and a
+  `hu` voice exists; the toggle is disabled with a note otherwise. Speech is cancelled on every
+  step change.
+- Reliability: progression actions (`START_ROUND`, `REVEAL`, `OPEN_SCORING`, `NEXT_ROUND`, skip,
+  etc.) are ignored for 350 ms after a phase/round change, and those buttons take no pointer events
+  meanwhile (`data-settling` on `.game-screen`), so double clicks or a held Enter never skip a
+  reveal or scoring. Game rounds are keyed by round index so timers never carry over. Session
+  storage access is guarded (blocked storage → unsaved play); finished saves are not offered for
+  resume; an `ErrorBoundary` replaces any render crash with a Hungarian recovery card.
+- Confirmations: only for destructive choices — leaving a game (existing) and starting a new game
+  while a paused one exists. `ConfirmDialog` focuses `Mégsem`, Esc cancels, Tab is trapped.
+- Show polish (kept modest; the deep visual overhaul is still planned for the end): one accent
+  colour per game (chip, intro badge, progress dot, reveal card edge), intro with round number,
+  honest game reel that always lands on the scheduled game (mixed sessions; static under reduced
+  motion), reveal pop, ranked final scores with winner/tie line, one strong focus ring everywhere.
+- Crowded sessions: score strip wraps to two rows with truncated names (full name in `title`),
+  compact scoring rows, scrollable reveal card, compact 8-player summary.
+
+## Milestone 5 verification results
+
+- `node scripts/check.mjs --e2e` — format, lint, unit and build passed; 19 Vitest files with
+  170 tests passed; 66 Playwright tests passed (22 specs × 1280×720, 1366×768, 1920×1080).
+- New unit coverage (`polishServices`, `showReliability`): preference defaults/round trip/partial
+  corruption/blocked storage; audio unlock-before-play, mute, zero volume, `stopAll`, suspended and
+  failing contexts; fullscreen unsupported/refused; Hungarian voice detection; rapid-click guard
+  with fake timers; held keys and typing targets; cue sequence and `stopAll` on step change and
+  pause; `M` persistence; award and fanfare cues; tie ranking; reel landing; new-game confirmation;
+  seven kinds of corrupt saves start on Home; scoring-phase resume; error boundary recovery.
+- New e2e coverage (`show-polish.spec.ts`): settings survive reload and apply to `<html>`; corrupt
+  preferences fall back; OS reduced motion stops the reel; animated reel lands on the scheduled
+  game; refresh during challenge, reveal, scoring and intro resumes paused at the same step;
+  double clicks never skip reveal or scoring; exit dialog focus/Esc and new-game confirmation; no
+  fullscreen and no Web Audio stay playable without console errors; eight players with long
+  Hungarian names fit header, scoring and summary at all three sizes.
+
 ## Completed in Milestone 4
 
 - Added the final four games, completing the 11-game roster (`PLAYABLE_GAME_IDS`):

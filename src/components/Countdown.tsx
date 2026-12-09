@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { usePreferences } from '../app/preferencesContext';
 import { displaySeconds, isTimerExpired, remainingMs, type TimerState } from '../engine/timer';
 
 type CountdownProps = Readonly<{
@@ -14,6 +15,7 @@ const TICK_MS = 200;
 export function Countdown({ timer, paused, onExpire, label = 'Hátralévő idő' }: CountdownProps) {
   const [now, setNow] = useState(() => Date.now());
   const expiredRef = useRef(false);
+  const { audio } = usePreferences();
   const running = timer.runningSince !== null && !paused;
 
   useEffect(() => {
@@ -31,6 +33,15 @@ export function Countdown({ timer, paused, onExpire, label = 'Hátralévő idő'
 
   const effectiveNow = running ? Math.max(now, timer.runningSince ?? now) : now;
   const seconds = displaySeconds(timer, effectiveNow);
+  const lastTick = useRef<number | null>(null);
+
+  useEffect(() => {
+    // Audible last three seconds; only while the clock really runs, once per second.
+    if (!running || seconds > 3 || seconds < 1 || lastTick.current === seconds) return;
+    lastTick.current = seconds;
+    audio.play('tick');
+  }, [audio, running, seconds]);
+
   const fraction = timer.durationMs > 0 ? remainingMs(timer, effectiveNow) / timer.durationMs : 0;
 
   return (
