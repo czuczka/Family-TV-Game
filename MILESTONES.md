@@ -23,7 +23,7 @@ product specification; this file is the concise execution and status view.
 | 3         | Creative and discovery rounds     | Complete    | Seven minigames plus free play work verbally               |
 | 4         | Social and interactive rounds     | Complete    | All 11 minigames and scoring modes work                    |
 | 5         | Game-show polish and reliability  | Complete    | Cohesive, resumable and accessible TV experience           |
-| 6         | Custom family content             | Not started | Safe local pack import/export and family content workflow  |
+| 6         | Custom family content             | Complete    | Safe local pack import/export and family content workflow  |
 | 7         | Content completion and deployment | Not started | 120 reviewed prompts and deployable production release     |
 
 ---
@@ -233,7 +233,7 @@ product specification; this file is the concise execution and status view.
 
 ## Milestone 6 — Custom family content and pack tooling
 
-**Status:** Not started  
+**Status:** Complete  
 **Depends on:** Milestone 5  
 **Purpose:** Let families safely add their own local content without editing application code.
 

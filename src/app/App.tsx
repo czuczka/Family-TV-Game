@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { catalog } from '../content/catalog';
+import type { ContentCatalog } from '../content/catalog';
 import {
   createSession,
   sessionReducer,
@@ -8,7 +8,11 @@ import {
   type SessionState,
 } from '../engine/session';
 import type { AudioEngine } from '../services/audio';
+import type { PhotoLibrary } from '../services/photoLibrary';
 import { clearSession, loadSession, saveSession } from '../services/sessionStorage';
+import { ContentProvider } from './ContentProvider';
+import { ContentScreen } from './ContentScreen';
+import { useContentLibrary } from './contentContext';
 import { ErrorBoundary } from './ErrorBoundary';
 import { HomeScreen } from './HomeScreen';
 import { PreferencesProvider } from './PreferencesProvider';
@@ -16,34 +20,47 @@ import { SessionScreen } from './SessionScreen';
 import { SettingsScreen } from './SettingsPanel';
 import { SetupScreen } from './SetupScreen';
 
-type View = 'home' | 'setup' | 'settings' | 'session';
+type View = 'home' | 'setup' | 'settings' | 'content' | 'session';
 
 /**
- * A save is only resumable if it is unfinished and every scheduled question still exists in the
- * bundled content. Anything else is discarded rather than offered.
+ * A save is only resumable if it is unfinished and every scheduled question still exists in an
+ * installed pack (enabled or not). Anything else is discarded rather than offered.
  */
-function loadPlayableSession(): SessionState | null {
+function isPlayable(saved: SessionState, catalog: ContentCatalog): boolean {
+  return (
+    saved.phase !== 'summary' &&
+    saved.rounds.every((round) => catalog.findQuestion(round.questionId)?.gameId === round.gameId)
+  );
+}
+
+function loadPlayableSession(catalog: ContentCatalog): SessionState | null {
   const saved = loadSession();
   if (!saved) return null;
-  const playable =
-    saved.phase !== 'summary' &&
-    saved.rounds.every((round) => catalog.findQuestion(round.questionId)?.gameId === round.gameId);
+  const playable = isPlayable(saved, catalog);
   if (!playable) clearSession();
   return playable ? saved : null;
 }
 
-export function App({ audio }: Readonly<{ audio?: AudioEngine }>) {
+export function App({
+  audio,
+  photoLibrary,
+}: Readonly<{ audio?: AudioEngine; photoLibrary?: PhotoLibrary }>) {
   return (
     <PreferencesProvider audio={audio}>
-      <AppScreens />
+      <ContentProvider photoLibrary={photoLibrary}>
+        <AppScreens />
+      </ContentProvider>
     </PreferencesProvider>
   );
 }
 
 function AppScreens() {
+  const { catalog } = useContentLibrary();
   const [view, setView] = useState<View>('home');
   const [session, setSession] = useState<SessionState | null>(null);
-  const [savedSession, setSavedSession] = useState<SessionState | null>(loadPlayableSession);
+  const [savedSession, setSavedSession] = useState<SessionState | null>(() =>
+    loadPlayableSession(catalog),
+  );
 
   useEffect(() => {
     if (!session) return;
@@ -93,8 +110,11 @@ function AppScreens() {
     setView('home');
   };
 
+  // A custom pack may have been deleted since the save was made.
+  const canResume = savedSession !== null && isPlayable(savedSession, catalog);
+
   const resumeSession = () => {
-    if (!savedSession) return;
+    if (!savedSession || !canResume) return;
     setSession(savedSession);
     setView('session');
   };
@@ -103,19 +123,26 @@ function AppScreens() {
     <main className="app-shell">
       {view === 'home' ? (
         <HomeScreen
-          canResume={savedSession !== null}
+          canResume={canResume}
           onResume={resumeSession}
           onStart={() => setView('setup')}
           onSettings={() => setView('settings')}
+          onContent={() => setView('content')}
         />
       ) : null}
       {view === 'settings' ? <SettingsScreen onBack={() => setView('home')} /> : null}
+      {view === 'content' ? <ContentScreen onBack={() => setView('home')} /> : null}
       {view === 'setup' ? (
-        <SetupScreen onBack={() => setView('home')} onStart={startSession} />
+        <SetupScreen
+          onBack={() => setView('home')}
+          onStart={startSession}
+          questions={catalog.questions}
+        />
       ) : null}
       {view === 'session' && session ? (
         <ErrorBoundary onReset={exitSession}>
           <SessionScreen
+            content={catalog}
             state={session}
             dispatch={dispatch}
             onExit={exitSession}

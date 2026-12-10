@@ -1,7 +1,7 @@
 # Implementation progress
 
-Last updated: 2026-12-09  
-Current boundary: **Milestone 5 complete; Milestone 6 not started.**
+Last updated: 2026-12-10  
+Current boundary: **Milestone 6 complete; Milestone 7 not started.**
 
 ## Completed milestones
 
@@ -11,6 +11,7 @@ Current boundary: **Milestone 5 complete; Milestone 6 not started.**
 - Milestone 3 — Creative and discovery rounds: complete.
 - Milestone 4 — Social and interactive rounds: complete.
 - Milestone 5 — Game-show polish and reliability: complete.
+- Milestone 6 — Custom family content and pack tooling: complete.
 
 Task lists and verification results for finished milestones are in
 [PROGRESS-archive.md](PROGRESS-archive.md). When a milestone finishes, move its details there and
@@ -64,9 +65,26 @@ keep only status, open limitations and the next step here.
   is ignored too. Playwright tests that press `Space` right after a transition wait for it
   (`waitSettled`).
 - The high-contrast mode was checked for overflow, not with an accessibility contrast audit.
+- Custom packs are authored as JSON in a text editor; there is no in-app question editor (V1 scope).
+  The full authoring guide (`docs/sajat-kerdesek.md`) lives in the repository and is not shipped in
+  the static build; the in-app quick start covers the basics. Milestone 7 should decide how
+  families get the guide (e.g. ship it under `public/`).
+- Photo export is deferred: an exported pack keeps only `foto:<id>` references, never the images.
+  On another machine the photos must be added again under the same file name. Photo IDs come from
+  the file name and cannot be renamed in the app (delete and re-add instead).
+- Photos live in IndexedDB. If it is unavailable or does not open within 2 s, the library is
+  session-only and the screen says so. Storage quota was not tested near its limit; a refused save
+  is reported per file. Clearing browser data removes custom packs and photos.
+- Custom packs are stored in `localStorage` (1 MB per file, 500 questions per pack). A refused save
+  (quota) leaves the library unchanged and is reported; the combined quota of several large packs
+  was not tested.
+- The family example pack (6 Kire illik leginkább?, 3 Ki tud többet?, 2 curated survey prompts)
+  and the template are development content, not reviewed release content. Template examples reuse
+  bundled SVGs.
+- Photo-based rounds were exercised end to end only in Pixeltipp (Chromium); memory, object,
+  generations and truth use the same `foto:` resolution through `resolveAssetPath`.
 
 ## Next step (not started)
 
-Milestone 6: custom family content and pack tooling (safe local JSON import/export, family photos
-kept local, validation and clear errors), as specified in `MILESTONES.md`. Do not begin Milestone 6
-without an explicit request.
+Milestone 7: content completion (120 reviewed prompts), release testing and deployment, as
+specified in `MILESTONES.md`. Do not begin Milestone 7 without an explicit request.

@@ -6,7 +6,9 @@ Stack: Vite + React + TypeScript, Vitest + Testing Library, Playwright, ESLint, 
 ## Map
 
 - `src/app/` — screens (`App`, `HomeScreen`, `SetupScreen`, `SessionScreen`, `FreePlayPicker`,
-  `SettingsPanel`), `participants` (roster helpers), `PreferencesProvider`/`preferencesContext`
+  `SettingsPanel`, `ContentScreen` = Saját kérdések), `participants` (roster helpers),
+  `ContentProvider`/`contentContext` (custom packs, enable/disable, photos, live catalog),
+  `PreferencesProvider`/`preferencesContext`
   (prefs, audio, fullscreen, M/F keys), `sessionEffects` (rapid-click guard, sound/speech cues),
   `ErrorBoundary`
 - `src/engine/` — seeded `rng`, `scheduler` (mixed bag, filters, theme, era alternation, free-play
@@ -16,9 +18,14 @@ Stack: Vite + React + TypeScript, Vitest + Testing Library, Playwright, ESLint, 
 - `src/components/` — shared `AssetImage` (safe fallback), `ChoiceCards`, `ConfirmDialog`, `Countdown`,
   `GameWheel`,
   `OrderingBoard`, `RoundPanel` (+ hint/aliases), `ScoreStrip`
-- `src/content/` — zod `schemas`, `packLoader`, `bundledPacks`, `catalog` (merged packs), `packs/*.json`
-- `src/services/` — `assets` (`resolveAssetPath`, base `./`), `preload`, `sessionStorage` (resume),
-  `preferences`, `audio` (synthesized cues), `fullscreen`, `speech` (optional Hungarian TTS)
+- `src/content/` — zod `schemas`, `packLoader`, `packImport` (custom-pack checks, preview, export),
+  `jsonPosition`, `bundledPacks`, `catalog` (merged packs), `packs/*.json`, `templates/*.json`
+  (template + family example pack)
+- `src/services/` — `assets` (`resolveAssetPath`, base `./`, `foto:` → object URL), `preload`,
+  `sessionStorage` (resume), `customContent` (custom packs in localStorage), `photoLibrary`
+  (IndexedDB photos, signature checks, object URLs), `download`, `fileRead`, `preferences`,
+  `audio` (synthesized cues), `fullscreen`, `speech` (optional Hungarian TTS)
+- `docs/sajat-kerdesek.md` — Hungarian family authoring guide for custom packs
 - `src/styles/` — `tokens.css`, `global.css` (TV-first layout), `games.css` (round components)
 - `public/assets/<game>/` — original local SVG assets
 - `tests/unit/*.test.ts(x)`, `tests/e2e/*.spec.ts` (viewports tv-720p, tv-1080p, tv-1366)

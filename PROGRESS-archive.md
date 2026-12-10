@@ -2,6 +2,62 @@
 
 Finished-milestone details moved out of [PROGRESS.md](PROGRESS.md). Newest first.
 
+## Completed in Milestone 6
+
+- Import checks (`content/packImport.ts`, `content/packLoader.ts`): 1 MB file limit, readable JSON
+  syntax errors with line/column (`content/jsonPosition.ts`, independent of browser wording),
+  missing or other `schemaVersion`, 500-question limit, empty packs, Zod issues in Hungarian (zod
+  `hu` locale plus the existing custom messages, with the question ID in the path), duplicate
+  question/asset IDs inside a pack and against every installed pack, bundled pack IDs reserved,
+  same custom pack ID = replacement. Long error lists are cut at 12 lines with a count.
+- Preview before saving: question and image counts, a game × difficulty table, a warning for
+  `foto:` photos missing from the library, and `Hozzáadás` / `Csere` / `Mégsem`.
+- Library (`services/customContent.ts`, `app/ContentProvider.tsx`, `app/contentContext.ts`):
+  custom packs and disabled pack IDs in `localStorage`. Every change is saved first and applied
+  only if the save worked, so a refused save or a bad file never changes the library. Stored packs
+  are revalidated one by one on load; damaged entries are dropped and reported.
+- Enable/disable for bundled and custom packs. New sessions and free-play picks use enabled packs
+  only; lookups cover every installed pack, so a saved game survives a pack being switched off. A
+  save whose questions are gone (pack deleted) is no longer offered for resume.
+- `Saját kérdések` screen (`app/ContentScreen.tsx`, from Home): quick start (add the family example
+  pack, download the template, load a pack), pack list with toggles, export and confirmed delete,
+  family photo library with disclosure, thumbnails, `foto:<id>` codes and confirmed delete.
+- Local photos (`services/photoLibrary.ts`): JPG/PNG/WebP only, checked by MIME type and file
+  signature (SVG, renamed or empty files refused), 5 MB each, 100 photos. Blobs in IndexedDB, or
+  session-only with a visible notice. Object URLs are created on load (before the first frame,
+  `main.tsx`) and revoked on delete; `resolveAssetPath` maps `foto:<id>` to them and a missing
+  photo to `data:,` (the usual image fallback, never a network request). Asset paths accept
+  `foto:<id>` besides safe relative paths.
+- Template (`content/templates/sablon-csomag.json`, one working example per minigame) and neutral
+  family example pack (`content/templates/csaladi-peldacsomag.json`, no names, photos or invented
+  facts), both validated at startup. Export/template download via a local Blob link
+  (`services/download.ts`).
+- Hungarian authoring guide `docs/sajat-kerdesek.md`: quick start, field reference for all 11
+  games, photos and their limits (local only, not in exports), common error messages.
+- `AssetImage` keys failures by resolved URL, so a re-added photo is retried; preload skips
+  `foto:` paths. Imported text is rendered as React text only (no HTML).
+
+## Milestone 6 verification results
+
+- `node scripts/check.mjs --e2e` — format, lint, unit and build passed; 21 Vitest files with
+  203 tests passed; 72 Playwright tests passed (24 specs × 1280×720, 1366×768, 1920×1080).
+- New unit coverage (`customContent.test.ts`, `contentScreen.test.tsx`): valid preview counts;
+  malformed JSON with exact line/column; BOM; missing and mismatched versions; Hungarian schema
+  messages naming the question; oversized file, too many and zero questions; duplicate IDs within
+  a pack and against bundled/custom packs; replacement; eight unsafe asset paths (URL,
+  `javascript:`, `data:`, absolute, `..`, backslash, bad `foto:`); missing references; markup kept
+  as data and rendered as text; export → import round trip; template covers all 11 games; storage
+  round trip, partial corruption, quota and blocked storage; disabled packs excluded from sessions
+  but resolvable; photo signature/type/size checks, ID derivation, object URL revoke; screen flows
+  for import, replace, errors leaving storage byte-identical, refused save, example pack, toggles,
+  confirmed deletes, photo errors, missing-photo warning; no `fetch`/XHR/`sendBeacon` during import
+  and photo add; resume with a disabled custom pack and discard when the pack is gone.
+- New e2e coverage (`custom-content.spec.ts`): a real PNG in IndexedDB and a `foto:` pack survive a
+  reload; with the bundled Pixeltipp pack off, a one-round session plays the family photo
+  (canvas ready, answer revealed); no request leaves the app origin; broken JSON explained;
+  template preview shows 11 games; content screen does not overflow; export downloads
+  `sablon-csomag.json`.
+
 ## Completed in Milestone 5
 
 - Preferences (`services/preferences.ts`, `app/PreferencesProvider.tsx`): sound on/off, volume,

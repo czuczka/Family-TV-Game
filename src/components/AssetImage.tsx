@@ -16,9 +16,11 @@ type AssetImageProps = Readonly<{
  * load. The notice never names the picture, so a broken image cannot give the answer away.
  */
 export function AssetImage({ asset, alt, className, onSkip }: AssetImageProps) {
-  const [failedPath, setFailedPath] = useState<string | null>(null);
+  // Keyed by the resolved URL, so a re-added family photo (new object URL) gets another chance.
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const src = asset ? resolveAssetPath(asset.path) : null;
 
-  if (!asset || failedPath === asset.path) {
+  if (!asset || !src || failedSrc === src) {
     return (
       <div className="image-fallback" role="status" data-testid="image-fallback">
         <span aria-hidden="true">🖼️</span>
@@ -35,10 +37,10 @@ export function AssetImage({ asset, alt, className, onSkip }: AssetImageProps) {
   return (
     <img
       className={className}
-      src={resolveAssetPath(asset.path)}
+      src={src}
       alt={alt ?? asset.altHu}
       draggable={false}
-      onError={() => setFailedPath(asset.path)}
+      onError={() => setFailedSrc(src)}
     />
   );
 }

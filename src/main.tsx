@@ -4,6 +4,7 @@ import '@fontsource/lilita-one/latin.css';
 import '@fontsource/lilita-one/latin-ext.css';
 import '@fontsource-variable/nunito/wght.css';
 import { App } from './app/App';
+import { loadPhotoLibrary } from './services/photoLibrary';
 import './styles/global.css';
 import './styles/theme.css';
 
@@ -18,10 +19,11 @@ function fontsReady(): Promise<unknown> {
   return Promise.race([Promise.all(loads), timeout]);
 }
 
-void fontsReady().then(() => {
+// Family photos are registered before the first frame, so a resumed round can show them at once.
+void Promise.all([loadPhotoLibrary(), fontsReady()]).then(([photoLibrary]) => {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
-      <App />
+      <App photoLibrary={photoLibrary} />
     </StrictMode>,
   );
 });

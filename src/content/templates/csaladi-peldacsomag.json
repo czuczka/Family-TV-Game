@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "csaladi-peldacsomag",
+  "titleHu": "Családi példacsomag",
+  "questions": [
+    {
+      "id": "csalad-vote-szuletesnapok",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["csalad"],
+      "scenarioHu": "Ki emlékszik a legtöbb családi születésnapra?",
+      "followUpHu": "Próbáljátok ki: kinek a születésnapja következik legközelebb?"
+    },
+    {
+      "id": "csalad-vote-tortenetek",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["csalad"],
+      "scenarioHu": "Ki mesél a legszívesebben régi családi történeteket?",
+      "followUpHu": "A győztes meséljen el egyet röviden!"
+    },
+    {
+      "id": "csalad-vote-kirandulas",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["csalad"],
+      "scenarioHu": "Ki szervezné meg a legjobban a következő közös kirándulást?",
+      "followUpHu": "Hová vinné a családot?"
+    },
+    {
+      "id": "csalad-vote-fenykepek",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["csalad"],
+      "scenarioHu": "Ki fényképez a legtöbbet a családi összejöveteleken?"
+    },
+    {
+      "id": "csalad-vote-fozes",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["csalad"],
+      "scenarioHu": "Kitől kérnétek először tanácsot, ha valami nem sikerül a konyhában?",
+      "followUpHu": "Mi az ő legjobb konyhai tippje?"
+    },
+    {
+      "id": "csalad-vote-nevetes",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["csalad"],
+      "scenarioHu": "Ki nevet a leghangosabban egy jó viccen?",
+      "followUpHu": "Mondjon el egy rövid viccet!"
+    },
+    {
+      "id": "csalad-auction-unnepi-etelek",
+      "gameId": "auction",
+      "promptHu": "Hány választ vállaltok?",
+      "difficulty": "easy",
+      "tags": ["csalad"],
+      "categoryHu": "Mondjatok ételeket, amelyek nálatok egy ünnepi asztalra kerülnek!",
+      "seconds": 40,
+      "minBid": 1,
+      "maxBid": 20
+    },
+    {
+      "id": "csalad-auction-helyek",
+      "gameId": "auction",
+      "promptHu": "Hány választ vállaltok?",
+      "difficulty": "medium",
+      "tags": ["csalad"],
+      "categoryHu": "Mondjatok helyeket, ahol a család együtt járt már!",
+      "seconds": 40,
+      "minBid": 1,
+      "maxBid": 20
+    },
+    {
+      "id": "csalad-auction-szokasok",
+      "gameId": "auction",
+      "promptHu": "Hány választ vállaltok?",
+      "difficulty": "medium",
+      "tags": ["csalad"],
+      "categoryHu": "Mondjatok családi szokásokat vagy hagyományokat!",
+      "seconds": 40,
+      "minBid": 1,
+      "maxBid": 15
+    },
+    {
+      "id": "csalad-survey-unnep",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, ami nélkül nem teljes egy családi ünnep!",
+      "difficulty": "easy",
+      "tags": ["csalad"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "kozos-ebed",
+          "labelHu": "Közös ebéd",
+          "aliasesHu": ["ebéd", "vacsora", "közös étkezés"],
+          "points": 35
+        },
+        { "id": "torta", "labelHu": "Torta", "aliasesHu": ["sütemény", "süti"], "points": 25 },
+        { "id": "ajandek", "labelHu": "Ajándék", "aliasesHu": ["ajándékok"], "points": 18 },
+        {
+          "id": "fenykep",
+          "labelHu": "Közös fénykép",
+          "aliasesHu": ["fénykép", "fotó", "családi fotó"],
+          "points": 12
+        },
+        { "id": "zene", "labelHu": "Zene", "aliasesHu": ["éneklés", "dal"], "points": 10 }
+      ]
+    },
+    {
+      "id": "csalad-survey-kirandulas",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, amit egy családi kirándulásra mindenképp visztek!",
+      "difficulty": "easy",
+      "tags": ["csalad"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "szendvics",
+          "labelHu": "Szendvics",
+          "aliasesHu": ["elemózsia", "uzsonna", "kaja"],
+          "points": 35
+        },
+        { "id": "viz", "labelHu": "Víz", "aliasesHu": ["innivaló", "ital"], "points": 25 },
+        {
+          "id": "esokabat",
+          "labelHu": "Esőkabát",
+          "aliasesHu": ["esernyő", "kabát"],
+          "points": 15
+        },
+        { "id": "telefon", "labelHu": "Telefon", "aliasesHu": ["mobil"], "points": 15 },
+        { "id": "labda", "labelHu": "Labda", "aliasesHu": ["játék"], "points": 10 }
+      ]
+    }
+  ],
+  "assets": []
+}

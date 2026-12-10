@@ -345,17 +345,26 @@ export const questionSchema = z.discriminatedUnion('gameId', [
   pixelQuestionSchema,
 ]);
 
+/** `foto:<id>` points at a family photo kept in this browser's local photo library. */
+export const LOCAL_PHOTO_PREFIX = 'foto:';
+const LOCAL_PHOTO_PATH = /^foto:[a-z0-9][a-z0-9._-]*$/;
+
+export function localPhotoId(path: string): string | null {
+  return LOCAL_PHOTO_PATH.test(path) ? path.slice(LOCAL_PHOTO_PREFIX.length) : null;
+}
+
 const safeAssetPath = z
   .string()
   .trim()
   .min(1)
   .refine(
     (path) =>
-      !path.startsWith('/') &&
-      !path.includes('..') &&
-      !path.includes('\\') &&
-      !/^[a-z][a-z\d+.-]*:/i.test(path),
-    'Az eszköz útvonala csak biztonságos, relatív helyi útvonal lehet.',
+      LOCAL_PHOTO_PATH.test(path) ||
+      (!path.startsWith('/') &&
+        !path.includes('..') &&
+        !path.includes('\\') &&
+        !/^[a-z][a-z\d+.-]*:/i.test(path)),
+    'Az eszköz útvonala csak biztonságos, relatív helyi útvonal vagy „foto:” hivatkozás lehet.',
   );
 
 export const assetRefSchema = z.object({

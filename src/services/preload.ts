@@ -1,3 +1,4 @@
+import { localPhotoId } from '../content/schemas';
 import { resolveAssetPath } from './assets';
 
 const MAX_TRACKED = 48;
@@ -9,7 +10,8 @@ const preloaded = new Map<string, HTMLImageElement>();
 export function preloadImages(paths: readonly string[]): void {
   if (typeof Image === 'undefined') return;
   for (const path of paths) {
-    if (!path || preloaded.has(path)) continue;
+    // Family photos are already in memory as object URLs; nothing to warm.
+    if (!path || preloaded.has(path) || localPhotoId(path) !== null) continue;
     const image = new Image();
     image.decoding = 'async';
     image.src = resolveAssetPath(path);

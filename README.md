@@ -1,8 +1,9 @@
 # A Nagy Családi Vetélkedő
 
 Magyar nyelvű, egyetlen eszközön játszható, tévés családi vetélkedő. A projekt jelenleg az
-**5. mérföldkőnél** tart: mind a 11 minijáték játszható vegyes, 5–20 körös játékban vagy szabad
-játékban, hangokkal, beállításokkal és biztonságos folytatással.
+**6. mérföldkőnél** tart: mind a 11 minijáték játszható vegyes, 5–20 körös játékban vagy szabad
+játékban, hangokkal, beállításokkal és biztonságos folytatással, és a család saját kérdéseket és
+fotókat is hozzáadhat.
 
 ## Jelenlegi játékmenet
 
@@ -31,6 +32,9 @@ játékban, hangokkal, beállításokkal és biztonságos folytatással.
 - A hangeffekteket a játék futás közben állítja elő (Web Audio), hangfájlok nélkül; csak az első
   kattintás vagy billentyű után szólalnak meg.
 - A játékhoz csak egy TV-re kötött böngésző kell; a család szóban tippel.
+- Saját kérdések: JSON kérdéscsomag betöltése ellenőrzéssel és előnézettel, csomagok ki- és
+  bekapcsolása, exportálás, sablon minden játékhoz, semleges családi példacsomag, helyi családi
+  fotótár. Minden adat csak a böngészőben marad. Leírás: [docs/sajat-kerdesek.md](docs/sajat-kerdesek.md).
 
 Billentyűzet játék közben:
 
@@ -101,7 +105,9 @@ src/components/          közös kör-komponensek (válaszkártyák, visszaszám
 src/content/             tartalmi sémák, betöltés, katalógus és fejlesztői csomagok
 src/engine/              seeded vegyes ütemezés, időzítő, session reducer és pontozás
 src/games/               a 11 minijáték nyilvántartása és köreik megjelenítése
-src/services/            mentés, beállítások, hang, teljes képernyő, felolvasás
+src/content/templates/   letölthető sablon és családi példacsomag
+src/services/            mentés, beállítások, saját csomagok, fotótár, hang, felolvasás
+docs/                    családoknak szóló leírás a saját kérdésekhez
 src/styles/              design tokenek, TV-first elrendezés és party-show téma (theme.css)
 tests/unit/              unit- és React komponens-tesztek
 public/assets/pixel/     eredeti, helyi Pixeltipp SVG-k

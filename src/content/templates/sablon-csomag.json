@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "id": "sablon-csomag",
+  "titleHu": "Sablon: minden játékhoz egy példa",
+  "questions": [
+    {
+      "id": "sablon-memory-kert",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "easy",
+      "tags": ["sablon"],
+      "sceneAssetId": "sablon-kert-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen állat ült a kerítésen?",
+      "options": [
+        { "id": "madar", "labelHu": "Madár" },
+        { "id": "macska", "labelHu": "Macska" },
+        { "id": "mokus", "labelHu": "Mókus" }
+      ],
+      "correctOptionId": "madar",
+      "explanationHu": "Egy kismadár ült a kerítés tetején."
+    },
+    {
+      "id": "sablon-sort-napok",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a hét napjait hétfőtől kezdve!",
+      "difficulty": "easy",
+      "tags": ["sablon"],
+      "items": [
+        { "id": "hetfo", "labelHu": "Hétfő", "value": 1, "displayValueHu": "a hét 1. napja" },
+        { "id": "szerda", "labelHu": "Szerda", "value": 3, "displayValueHu": "a hét 3. napja" },
+        { "id": "pentek", "labelHu": "Péntek", "value": 5, "displayValueHu": "a hét 5. napja" },
+        { "id": "vasarnap", "labelHu": "Vasárnap", "value": 7, "displayValueHu": "a hét 7. napja" }
+      ],
+      "direction": "ascending",
+      "unitHu": "nap"
+    },
+    {
+      "id": "sablon-compare-honapok",
+      "gameId": "compare",
+      "promptHu": "Melyik hónap a hosszabb?",
+      "difficulty": "easy",
+      "tags": ["sablon"],
+      "left": { "id": "aprilis", "labelHu": "Április", "value": 30, "displayValueHu": "30 nap" },
+      "right": { "id": "majus", "labelHu": "Május", "value": 31, "displayValueHu": "31 nap" },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "nap",
+      "explanationHu": "Az április 30, a május 31 napos."
+    },
+    {
+      "id": "sablon-survey-szuletesnap",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, ami egy születésnapi bulin biztosan előkerül!",
+      "difficulty": "easy",
+      "tags": ["sablon"],
+      "dataKind": "curated",
+      "answers": [
+        { "id": "torta", "labelHu": "Torta", "aliasesHu": ["tortát", "sütemény"], "points": 40 },
+        { "id": "ajandek", "labelHu": "Ajándék", "aliasesHu": ["ajándékot"], "points": 25 },
+        { "id": "gyertya", "labelHu": "Gyertya", "aliasesHu": ["gyertyát"], "points": 15 },
+        { "id": "lufi", "labelHu": "Lufi", "aliasesHu": ["léggömb", "lufit"], "points": 12 },
+        { "id": "zene", "labelHu": "Zene", "aliasesHu": ["éneklés", "dal"], "points": 8 }
+      ]
+    },
+    {
+      "id": "sablon-rebus-almafa",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["sablon"],
+      "clues": [
+        { "symbol": "🍎", "labelHu": "alma" },
+        { "symbol": "🌳", "labelHu": "fa" }
+      ],
+      "answerHu": "Almafa",
+      "aliasesHu": ["alma fa"],
+      "hintHu": "Ősszel szüretelik a termését."
+    },
+    {
+      "id": "sablon-truth-het",
+      "gameId": "truth",
+      "promptHu": "Igaz vagy kamu?",
+      "difficulty": "easy",
+      "tags": ["sablon"],
+      "claimHu": "Egy hétben hét nap van.",
+      "isTrue": true,
+      "explanationHu": "Hétfőtől vasárnapig pontosan hét nap."
+    },
+    {
+      "id": "sablon-object-cipokanal",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["sablon"],
+      "objectAssetId": "sablon-cipokanal-kep",
+      "answerHu": "Cipőkanál",
+      "aliasesHu": ["cipőhúzó"],
+      "hintHu": "Az előszobában a helye.",
+      "era": "shared"
+    },
+    {
+      "id": "sablon-auction-gyumolcsok",
+      "gameId": "auction",
+      "promptHu": "Hány választ vállaltok?",
+      "difficulty": "easy",
+      "tags": ["sablon"],
+      "categoryHu": "Mondjatok gyümölcsöket!",
+      "seconds": 30,
+      "minBid": 1,
+      "maxBid": 20,
+      "examplesHu": ["alma", "körte", "szilva", "barack", "cseresznye"]
+    },
+    {
+      "id": "sablon-vote-mese",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["sablon"],
+      "scenarioHu": "Ki mesélné a legizgalmasabb esti mesét?",
+      "followUpHu": "A győztes mondja el a mese első mondatát!"
+    },
+    {
+      "id": "sablon-generations-kazetta",
+      "gameId": "generations",
+      "promptHu": "Mi ez, és hogyan használták?",
+      "difficulty": "easy",
+      "tags": ["sablon", "generations"],
+      "era": "retro",
+      "format": "identify",
+      "clueAssetId": "sablon-kazetta-kep",
+      "answerHu": "Magnókazetta",
+      "aliasesHu": ["kazetta"],
+      "explanationHu": "A tokban mágnesszalag volt, erre vették fel a zenét."
+    },
+    {
+      "id": "sablon-pixel-bagoly",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "easy",
+      "tags": ["sablon"],
+      "imageAssetId": "sablon-bagoly-kep",
+      "answerHu": "Bagoly",
+      "aliasesHu": ["egy bagoly"],
+      "categoryHu": "Állat"
+    }
+  ],
+  "assets": [
+    {
+      "id": "sablon-kert-jelenet",
+      "path": "assets/memory/kert.svg",
+      "altHu": "Kerti jelenet a Figyeltél? játékhoz"
+    },
+    {
+      "id": "sablon-cipokanal-kep",
+      "path": "assets/object/cipokanal.svg",
+      "altHu": "Egy ismeretlen tárgy rajza"
+    },
+    {
+      "id": "sablon-kazetta-kep",
+      "path": "assets/generations/kazetta.svg",
+      "altHu": "Egy régi tárgy rajza"
+    },
+    {
+      "id": "sablon-bagoly-kep",
+      "path": "assets/pixel/bagoly.svg",
+      "altHu": "Színes rajz a Pixeltipp játékhoz"
+    }
+  ]
+}

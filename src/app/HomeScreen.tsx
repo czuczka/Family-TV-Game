@@ -16,9 +16,16 @@ type HomeScreenProps = Readonly<{
   onResume?: () => void;
   onStart?: () => void;
   onSettings?: () => void;
+  onContent?: () => void;
 }>;
 
-export function HomeScreen({ canResume = false, onResume, onStart, onSettings }: HomeScreenProps) {
+export function HomeScreen({
+  canResume = false,
+  onResume,
+  onStart,
+  onSettings,
+  onContent,
+}: HomeScreenProps) {
   const [confirmNew, setConfirmNew] = useState(false);
   // A fresh start discards the paused game, so only that case asks first.
   const start = () => (canResume ? setConfirmNew(true) : onStart?.());
@@ -58,6 +65,9 @@ export function HomeScreen({ canResume = false, onResume, onStart, onSettings }:
             onClick={start}
           >
             Játék indítása
+          </button>
+          <button className="secondary-button" type="button" onClick={onContent}>
+            Saját kérdések
           </button>
           <button className="secondary-button" type="button" onClick={onSettings}>
             Beállítások

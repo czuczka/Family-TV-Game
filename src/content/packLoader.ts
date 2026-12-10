@@ -1,5 +1,9 @@
+import { z } from 'zod';
 import { collectAssetIds } from './assetRefs';
 import { questionPackSchema, type QuestionPack } from './schemas';
+
+/** Zod's own messages (wrong type, missing field, unknown enum value) in Hungarian. */
+const hungarianErrors = z.locales.hu().localeError;
 
 export class PackValidationError extends Error {
   readonly issues: readonly string[];
@@ -11,8 +15,15 @@ export class PackValidationError extends Error {
   }
 }
 
-function formatPath(path: PropertyKey[]): string {
-  return path.length === 0 ? 'csomag' : path.join('.');
+/** `questions.3.answerHu`, plus the question's own ID when it has one, so authors find it fast. */
+function formatPath(path: PropertyKey[], input: unknown): string {
+  if (path.length === 0) return 'csomag';
+  const text = path.map(String).join('.');
+  if (path[0] !== 'questions' || typeof path[1] !== 'number') return text;
+  const questions = (input as { questions?: unknown } | null)?.questions;
+  const question = Array.isArray(questions) ? (questions[path[1]] as unknown) : undefined;
+  const id = (question as { id?: unknown } | null | undefined)?.id;
+  return typeof id === 'string' && id ? `${text} (${id})` : text;
 }
 
 function validateReferences(pack: QuestionPack): string[] {
@@ -54,11 +65,11 @@ function deepFreeze<T>(value: T): Readonly<T> {
 }
 
 export function parseQuestionPack(input: unknown): Readonly<QuestionPack> {
-  const parsed = questionPackSchema.safeParse(input);
+  const parsed = questionPackSchema.safeParse(input, { error: hungarianErrors });
 
   if (!parsed.success) {
     throw new PackValidationError(
-      parsed.error.issues.map((issue) => `${formatPath(issue.path)}: ${issue.message}`),
+      parsed.error.issues.map((issue) => `${formatPath(issue.path, input)}: ${issue.message}`),
     );
   }
 
