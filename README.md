@@ -64,7 +64,8 @@ mert minden útvonal relatív (`base: './'`). Szerveroldali beállítás nem kel
   (`file://`) nem támogatott, mert a böngészők ott letiltják a modulokat.
 - **GitHub Pages:** a [.github/workflows/pages.yml](.github/workflows/pages.yml) munkafolyamat
   ellenőriz, buildel és közzétesz. Egyszer be kell kapcsolni: Settings → Pages → Source:
-  „GitHub Actions”, majd az Actions fülön kézzel indítható („Run workflow”). Az oldal a
+  „GitHub Actions”. Ezután minden `main`-re küldött push után magától lefut, és az Actions fülön
+  kézzel is indítható („Run workflow”). Az oldal a
   `https://<felhasználó>.github.io/<tároló>/` címen jelenik meg.
 - **Más tárhely (Netlify, saját szerver):** a `dist/` mappa tartalmát kell feltölteni.
 

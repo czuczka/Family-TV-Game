@@ -1,9 +1,11 @@
 # Builds the static game and publishes dist/ to GitHub Pages.
-# Enable it once under Settings → Pages → Source: "GitHub Actions". Runs on manual dispatch only,
-# so nothing is published until someone starts it from the Actions tab.
+# Enable it once under Settings → Pages → Source: "GitHub Actions". Runs on every push to main
+# and can also be started by hand from the Actions tab.
 name: Deploy to GitHub Pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

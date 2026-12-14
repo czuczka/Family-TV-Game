@@ -60,7 +60,8 @@ Done:
   field; difficulty can be changed per prompt (dropdown or `1`/`2`/`3`), which edits the pack
   file (Prettier-formatted) and shows the live difficulty mix the content test enforces. Marks are written
   straight into `docs/content-review.md`. Checked in Chromium by script (mark, flag, filters).
-- `.github/workflows/pages.yml`: manual-dispatch build + `npm run check` + Pages deploy.
+- `.github/workflows/pages.yml`: build + `npm run check` + Pages deploy on push to main
+  or manual dispatch.
 
 Verification actually run (2026-12-10, after the content expansion, Node 20.11.0, Windows):
 `node scripts/check.mjs --e2e` — format, lint, 211 unit tests, build and 78 Playwright tests
@@ -75,10 +76,10 @@ Release blockers and gaps (the gate is **not** passed until these are closed):
 - **Human review done (2026-12-14): 670 / 670 reviewed** in `docs/content-review.md`. The 9
   prompts flagged in the first pass were fixed and re-reviewed. Sources are English Wikipedia
   pointers only.
-- **Clean install not verified.** `npm ci` failed with `EPERM` because a running `npm run dev`
-  server held `esbuild.exe`; node_modules was restored with `npm install` (lockfile unchanged).
-  Re-run `npm ci` with the dev server stopped, then `node scripts/check.mjs --e2e`.
-- The GitHub Pages workflow has not run (no push / dispatch was done). Subfolder hosting was
+- **Clean install verified (2026-12-14):** `npm ci` succeeded with no servers running, then
+  `node scripts/check.mjs --e2e` passed (format, lint, 211 unit, build, 78 e2e).
+- The GitHub Pages workflow has not run yet: it was manual-dispatch only when main was first
+  pushed; it now also runs on push to main. Subfolder hosting was
   verified only through the Playwright route emulation above.
 - Not checked by a person: audio levels, the photos on a real TV (checked only by screenshots at 720p), the whole release matrix by
   hand (cooperative vs scored modes per game, 2 vs 8 participants). Automated coverage of those
@@ -155,6 +156,6 @@ keep only status, open limitations and the next step here.
 
 ## Next step
 
-A clean `npm ci` + `node scripts/check.mjs --e2e` with the dev server stopped, a first Pages
-deployment, and a by-hand pass of the release matrix on the real TV. Only then mark Milestone 7
+Confirm the first Pages deployment (pushed 2026-12-14 as `318f0c0`; run status not yet
+checked) and do a by-hand pass of the release matrix on the real TV. Only then mark Milestone 7
 complete and move these details to `PROGRESS-archive.md`.
