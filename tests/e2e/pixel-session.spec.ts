@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { openSetup } from './helpers';
 
 const answers = ['Ananász', 'Hőlégballon', 'Bagoly', 'Világítótorony', 'Kerékpár', 'Napraforgó'];
@@ -77,7 +78,23 @@ test('a similar typed answer is accepted and reveals the solution', async ({ pag
     'pixel-vilagitotorony': 'vilagitotoron',
     'pixel-kerekpar': 'kerekpar',
     'pixel-napraforgo': 'napraforgo',
+    'pixel-esernyo': 'esernyo',
+    'pixel-teknos': 'teknos',
+    'pixel-gitar': 'gitar',
+    'pixel-szelmalom': 'szelmalom',
+    'pixel-sun': 'sundiszno',
+    'pixel-kaktusz': 'kaktus',
   };
+  // Every other prompt is guessed with its answer typed without accents.
+  const pack = JSON.parse(
+    readFileSync('src/content/packs/pixel-development-pack.json', 'utf8'),
+  ) as { questions: { id: string; answerHu: string }[] };
+  for (const { id, answerHu } of pack.questions) {
+    similarGuesses[id] ??= answerHu
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+  }
 
   await openSetup(page, { games: ['Pixeltipp'], rounds: 5 });
   await page.getByRole('button', { name: 'Játék indítása' }).click();

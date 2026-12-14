@@ -15,16 +15,16 @@ product specification; this file is the concise execution and status view.
 
 ## Roadmap overview
 
-| Milestone | Focus                             | Status      | Primary release gate                                       |
-| --------- | --------------------------------- | ----------- | ---------------------------------------------------------- |
-| 0         | Project foundation                | Complete    | Hungarian TV home screen, validation, tests and build pass |
-| 1         | Pixeltipp vertical slice          | Complete    | Complete five-round single-device Pixeltipp session        |
-| 2         | Core visual and knowledge rounds  | Complete    | Five minigames work in mixed sessions                      |
-| 3         | Creative and discovery rounds     | Complete    | Seven minigames plus free play work verbally               |
-| 4         | Social and interactive rounds     | Complete    | All 11 minigames and scoring modes work                    |
-| 5         | Game-show polish and reliability  | Complete    | Cohesive, resumable and accessible TV experience           |
-| 6         | Custom family content             | Complete    | Safe local pack import/export and family content workflow  |
-| 7         | Content completion and deployment | Not started | 120 reviewed prompts and deployable production release     |
+| Milestone | Focus                             | Status    | Primary release gate                                       |
+| --------- | --------------------------------- | --------- | ---------------------------------------------------------- |
+| 0         | Project foundation                | Complete  | Hungarian TV home screen, validation, tests and build pass |
+| 1         | Pixeltipp vertical slice          | Complete  | Complete five-round single-device Pixeltipp session        |
+| 2         | Core visual and knowledge rounds  | Complete  | Five minigames work in mixed sessions                      |
+| 3         | Creative and discovery rounds     | Complete  | Seven minigames plus free play work verbally               |
+| 4         | Social and interactive rounds     | Complete  | All 11 minigames and scoring modes work                    |
+| 5         | Game-show polish and reliability  | Complete  | Cohesive, resumable and accessible TV experience           |
+| 6         | Custom family content             | Complete  | Safe local pack import/export and family content workflow  |
+| 7         | Content completion and deployment | In review | 120 reviewed prompts and deployable production release     |
 
 ---
 
@@ -269,7 +269,7 @@ product specification; this file is the concise execution and status view.
 
 ## Milestone 7 — Content completion, release testing and deployment
 
-**Status:** Not started  
+**Status:** Implemented; blocked on human content review (see `PROGRESS.md`)  
 **Depends on:** Milestone 6  
 **Purpose:** Replace development breadth with a reviewed, deployable V1 release.
 

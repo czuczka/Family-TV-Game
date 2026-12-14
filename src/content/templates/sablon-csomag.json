@@ -13,9 +13,18 @@
       "observeSeconds": 15,
       "questionHu": "Milyen állat ült a kerítésen?",
       "options": [
-        { "id": "madar", "labelHu": "Madár" },
-        { "id": "macska", "labelHu": "Macska" },
-        { "id": "mokus", "labelHu": "Mókus" }
+        {
+          "id": "madar",
+          "labelHu": "Madár"
+        },
+        {
+          "id": "macska",
+          "labelHu": "Macska"
+        },
+        {
+          "id": "mokus",
+          "labelHu": "Mókus"
+        }
       ],
       "correctOptionId": "madar",
       "explanationHu": "Egy kismadár ült a kerítés tetején."
@@ -27,10 +36,30 @@
       "difficulty": "easy",
       "tags": ["sablon"],
       "items": [
-        { "id": "hetfo", "labelHu": "Hétfő", "value": 1, "displayValueHu": "a hét 1. napja" },
-        { "id": "szerda", "labelHu": "Szerda", "value": 3, "displayValueHu": "a hét 3. napja" },
-        { "id": "pentek", "labelHu": "Péntek", "value": 5, "displayValueHu": "a hét 5. napja" },
-        { "id": "vasarnap", "labelHu": "Vasárnap", "value": 7, "displayValueHu": "a hét 7. napja" }
+        {
+          "id": "hetfo",
+          "labelHu": "Hétfő",
+          "value": 1,
+          "displayValueHu": "a hét 1. napja"
+        },
+        {
+          "id": "szerda",
+          "labelHu": "Szerda",
+          "value": 3,
+          "displayValueHu": "a hét 3. napja"
+        },
+        {
+          "id": "pentek",
+          "labelHu": "Péntek",
+          "value": 5,
+          "displayValueHu": "a hét 5. napja"
+        },
+        {
+          "id": "vasarnap",
+          "labelHu": "Vasárnap",
+          "value": 7,
+          "displayValueHu": "a hét 7. napja"
+        }
       ],
       "direction": "ascending",
       "unitHu": "nap"
@@ -41,8 +70,18 @@
       "promptHu": "Melyik hónap a hosszabb?",
       "difficulty": "easy",
       "tags": ["sablon"],
-      "left": { "id": "aprilis", "labelHu": "Április", "value": 30, "displayValueHu": "30 nap" },
-      "right": { "id": "majus", "labelHu": "Május", "value": 31, "displayValueHu": "31 nap" },
+      "left": {
+        "id": "aprilis",
+        "labelHu": "Április",
+        "value": 30,
+        "displayValueHu": "30 nap"
+      },
+      "right": {
+        "id": "majus",
+        "labelHu": "Május",
+        "value": 31,
+        "displayValueHu": "31 nap"
+      },
       "relation": "right",
       "allowEqual": true,
       "unitHu": "nap",
@@ -56,11 +95,36 @@
       "tags": ["sablon"],
       "dataKind": "curated",
       "answers": [
-        { "id": "torta", "labelHu": "Torta", "aliasesHu": ["tortát", "sütemény"], "points": 40 },
-        { "id": "ajandek", "labelHu": "Ajándék", "aliasesHu": ["ajándékot"], "points": 25 },
-        { "id": "gyertya", "labelHu": "Gyertya", "aliasesHu": ["gyertyát"], "points": 15 },
-        { "id": "lufi", "labelHu": "Lufi", "aliasesHu": ["léggömb", "lufit"], "points": 12 },
-        { "id": "zene", "labelHu": "Zene", "aliasesHu": ["éneklés", "dal"], "points": 8 }
+        {
+          "id": "torta",
+          "labelHu": "Torta",
+          "aliasesHu": ["tortát", "sütemény"],
+          "points": 40
+        },
+        {
+          "id": "ajandek",
+          "labelHu": "Ajándék",
+          "aliasesHu": ["ajándékot"],
+          "points": 25
+        },
+        {
+          "id": "gyertya",
+          "labelHu": "Gyertya",
+          "aliasesHu": ["gyertyát"],
+          "points": 15
+        },
+        {
+          "id": "lufi",
+          "labelHu": "Lufi",
+          "aliasesHu": ["léggömb", "lufit"],
+          "points": 12
+        },
+        {
+          "id": "zene",
+          "labelHu": "Zene",
+          "aliasesHu": ["éneklés", "dal"],
+          "points": 8
+        }
       ]
     },
     {
@@ -70,8 +134,14 @@
       "difficulty": "easy",
       "tags": ["sablon"],
       "clues": [
-        { "symbol": "🍎", "labelHu": "alma" },
-        { "symbol": "🌳", "labelHu": "fa" }
+        {
+          "symbol": "🍎",
+          "labelHu": "alma"
+        },
+        {
+          "symbol": "🌳",
+          "labelHu": "fa"
+        }
       ],
       "answerHu": "Almafa",
       "aliasesHu": ["alma fa"],
@@ -148,23 +218,37 @@
   "assets": [
     {
       "id": "sablon-kert-jelenet",
-      "path": "assets/memory/kert.svg",
-      "altHu": "Kerti jelenet a Figyeltél? játékhoz"
+      "path": "assets/memory/kert.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: NPS (Wikimedia Commons), vágva és átméretezve",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_small_brown_bird_sitting_on_a_white_fence._(658d0ac8-aa7a-44ff-850f-3ad623da992b).JPG"
     },
     {
       "id": "sablon-cipokanal-kep",
-      "path": "assets/object/cipokanal.svg",
-      "altHu": "Egy ismeretlen tárgy rajza"
+      "path": "assets/object/cipokanal.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Batholith (talk) (Wikimedia Commons), vágva és átméretezve",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shoehorn_20101109.jpg"
     },
     {
       "id": "sablon-kazetta-kep",
-      "path": "assets/generations/kazetta.svg",
-      "altHu": "Egy régi tárgy rajza"
+      "path": "assets/generations/kazetta.jpg",
+      "altHu": "Egy régi tárgy fényképe",
+      "credit": "Fotó: DiscoA340 (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blank_Maxell_Compact_Cassette_Case_(Front_%E2%80%93_With_Compact_Cassette).jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
     },
     {
       "id": "sablon-bagoly-kep",
-      "path": "assets/pixel/bagoly.svg",
-      "altHu": "Színes rajz a Pixeltipp játékhoz"
+      "path": "assets/pixel/bagoly.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Charles Patrick Ewing (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eurasian_Owl_Portrait_-_23529959979.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
   ]
 }

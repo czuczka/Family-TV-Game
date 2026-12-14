@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tartalmi ellenőrzés</title>
+    <style>
+      :root {
+        --bg: #f4f1ea;
+        --panel: #fff;
+        --ink: #1f1d1a;
+        --muted: #6d675e;
+        --line: #ddd6c9;
+        --ok: #2f8f4e;
+        --flag: #c8442f;
+        --todo: #b9b1a3;
+        --accent: #3157c4;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          15px/1.45 system-ui,
+          'Segoe UI',
+          sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        height: 100vh;
+      }
+      aside {
+        border-right: 1px solid var(--line);
+        background: var(--panel);
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      .filters {
+        padding: 12px;
+        display: grid;
+        gap: 6px;
+        border-bottom: 1px solid var(--line);
+      }
+      select,
+      button,
+      textarea {
+        font: inherit;
+      }
+      select {
+        padding: 4px 6px;
+      }
+      .progress {
+        height: 8px;
+        background: #eee8dc;
+        border-radius: 4px;
+        overflow: hidden;
+        display: flex;
+      }
+      .progress span:first-child {
+        background: var(--ok);
+      }
+      .progress span:last-child {
+        background: var(--flag);
+      }
+      .stats {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        overflow-y: auto;
+        flex: 1;
+      }
+      li {
+        padding: 5px 12px;
+        cursor: pointer;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-size: 13px;
+        border-left: 3px solid transparent;
+      }
+      li:hover {
+        background: #f7f4ee;
+      }
+      li.current {
+        background: #e9eefc;
+        border-left-color: var(--accent);
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex: none;
+        background: var(--todo);
+      }
+      .dot.x {
+        background: var(--ok);
+      }
+      .dot.\! {
+        background: var(--flag);
+      }
+      li .label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      main {
+        overflow-y: auto;
+        padding: 20px 28px 120px;
+      }
+      .head {
+        display: flex;
+        gap: 10px;
+        align-items: baseline;
+        flex-wrap: wrap;
+      }
+      .head h1 {
+        font-size: 22px;
+        margin: 0;
+      }
+      .chip {
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 10px;
+        background: #ebe5d8;
+        color: var(--muted);
+      }
+      .chip.easy {
+        background: #dff0e3;
+        color: #23683a;
+      }
+      .chip.medium {
+        background: #fdf0d2;
+        color: #8a5c00;
+      }
+      .chip.hard {
+        background: #fadcd6;
+        color: #9b2f1e;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr);
+        gap: 24px;
+        margin-top: 14px;
+        align-items: start;
+      }
+      .layout.no-image {
+        grid-template-columns: minmax(0, 760px);
+      }
+      figure {
+        margin: 0 0 12px;
+      }
+      figure img {
+        width: 100%;
+        border-radius: 8px;
+        display: block;
+        background: #000;
+        cursor: zoom-in;
+      }
+      figcaption {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px 18px;
+      }
+      .field {
+        margin-bottom: 12px;
+      }
+      .field > b {
+        display: block;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .big {
+        font-size: 20px;
+        font-weight: 600;
+      }
+      .answer {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--ok);
+      }
+      .options {
+        margin: 4px 0 0;
+        padding-left: 0;
+        list-style: none;
+      }
+      .options li {
+        padding: 3px 0;
+        cursor: default;
+        font-size: 15px;
+      }
+      .options li.correct {
+        font-weight: 700;
+        color: var(--ok);
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      td,
+      th {
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+        padding: 4px 6px;
+        vertical-align: top;
+      }
+      th {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .clues {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      .clue {
+        text-align: center;
+      }
+      .clue .sym {
+        font-size: 64px;
+        line-height: 1.1;
+      }
+      .clue img {
+        width: 120px;
+      }
+      .checklist {
+        background: #fbf8f1;
+        border: 1px dashed var(--line);
+        border-radius: 8px;
+        padding: 8px 12px 8px 28px;
+        margin: 0 0 14px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .checklist li {
+        display: list-item;
+        padding: 1px 0;
+        cursor: default;
+        font-size: 13px;
+      }
+      a {
+        color: var(--accent);
+      }
+      details {
+        margin-top: 12px;
+        font-size: 12px;
+      }
+      pre {
+        white-space: pre-wrap;
+        background: #f7f4ee;
+        padding: 8px;
+        border-radius: 6px;
+      }
+      .bar {
+        position: fixed;
+        left: 300px;
+        right: 0;
+        bottom: 0;
+        background: var(--panel);
+        border-top: 1px solid var(--line);
+        padding: 10px 28px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .bar textarea {
+        flex: 1;
+        height: 40px;
+        resize: none;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+      .bar button {
+        padding: 9px 14px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: #fff;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .bar button.ok {
+        background: var(--ok);
+        border-color: var(--ok);
+        color: #fff;
+        font-weight: 600;
+      }
+      .bar button.flag {
+        background: var(--flag);
+        border-color: var(--flag);
+        color: #fff;
+        font-weight: 600;
+      }
+      .saved {
+        font-size: 12px;
+        color: var(--muted);
+        min-width: 90px;
+      }
+      .keys {
+        font-size: 12px;
+        color: var(--muted);
+        padding: 8px 12px;
+        border-top: 1px solid var(--line);
+      }
+      kbd {
+        border: 1px solid var(--line);
+        border-bottom-width: 2px;
+        border-radius: 3px;
+        padding: 0 4px;
+        font-size: 11px;
+        background: #fff;
+      }
+      .status-line {
+        margin-left: auto;
+        font-weight: 600;
+      }
+      .status-line.x {
+        color: var(--ok);
+      }
+      .status-line.\! {
+        color: var(--flag);
+      }
+      #view {
+        padding: 6px;
+        border: 1px solid var(--accent);
+        color: var(--accent);
+        background: #fff;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      select.diff {
+        font-size: 12px;
+        padding: 1px 4px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        cursor: pointer;
+      }
+      select.diff.easy {
+        background: #dff0e3;
+        color: #23683a;
+      }
+      select.diff.medium {
+        background: #fdf0d2;
+        color: #8a5c00;
+      }
+      select.diff.hard {
+        background: #fadcd6;
+        color: #9b2f1e;
+      }
+      .mix {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .mix.bad {
+        color: var(--flag);
+        font-weight: 600;
+      }
+      .sheet {
+        width: 100%;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        font-size: 14px;
+      }
+      .sheet td {
+        padding: 6px 8px;
+        vertical-align: middle;
+      }
+      .sheet tr.x {
+        background: #f0f8f2;
+      }
+      .sheet tr.\! {
+        background: #fcefec;
+      }
+      .sheet img {
+        width: 120px;
+        border-radius: 4px;
+        cursor: zoom-in;
+        display: block;
+      }
+      .sheet input[type='checkbox'] {
+        width: 22px;
+        height: 22px;
+        cursor: pointer;
+      }
+      .sheet input[type='text'] {
+        width: 100%;
+        min-width: 180px;
+        padding: 6px;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        font: inherit;
+      }
+      .sheet .prompt {
+        cursor: pointer;
+      }
+      .sheet .prompt:hover {
+        text-decoration: underline;
+      }
+      .sheet .ans {
+        color: var(--ok);
+        font-weight: 600;
+      }
+      .sheet .meta {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      body.table-view .bar {
+        display: none;
+      }
+      body.table-view #list {
+        display: none;
+      }
+      body.table-view .keys {
+        display: none;
+      }
+      .sheet td:last-child {
+        width: 28%;
+      }
+      .zoom {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.9);
+        display: none;
+        place-items: center;
+        z-index: 10;
+        cursor: zoom-out;
+      }
+      .zoom.open {
+        display: grid;
+      }
+      .zoom img {
+        max-width: 96vw;
+        max-height: 96vh;
+      }
+      .empty {
+        color: var(--muted);
+        font-size: 18px;
+        margin-top: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <div class="filters">
+        <select id="game"></select>
+        <select id="status">
+          <option value=" ">Ellenőrizetlen</option>
+          <option value="!">Megjelölt hibás</option>
+          <option value="x">Rendben</option>
+          <option value="all">Mind</option>
+        </select>
+        <select id="difficulty">
+          <option value="all">Minden nehézség</option>
+          <option value="easy">Könnyű</option>
+          <option value="medium">Közepes</option>
+          <option value="hard">Nehéz</option>
+        </select>
+        <button id="view" type="button">Táblázat nézet</button>
+        <div class="progress"><span id="p-ok"></span><span id="p-flag"></span></div>
+        <div class="stats" id="stats"></div>
+        <div class="mix" id="mix"></div>
+      </div>
+      <ul id="list"></ul>
+      <div class="keys">
+        <kbd>A</kbd>/<kbd>Enter</kbd> rendben · <kbd>F</kbd> hibás + megjegyzés ·
+        <kbd>U</kbd> törlés · <kbd>→</kbd>/<kbd>J</kbd> következő · <kbd>←</kbd>/<kbd>K</kbd> előző
+        · <kbd>N</kbd> megjegyzés · <kbd>Z</kbd> kép nagyítása · <kbd>1</kbd>/<kbd>2</kbd>/<kbd
+          >3</kbd
+        >
+        könnyű/közepes/nehéz
+      </div>
+    </aside>
+    <main id="main"></main>
+    <div class="bar">
+      <textarea id="note" placeholder="Megjegyzés (pl. mi a hiba, mit kell javítani)…"></textarea>
+      <button class="ok" id="btn-ok" title="A">✓ Rendben</button>
+      <button class="flag" id="btn-flag" title="F">✗ Hibás</button>
+      <button id="btn-clear" title="U">Törlés</button>
+      <span class="saved" id="saved"></span>
+    </div>
+    <div class="zoom" id="zoom"><img alt="" /></div>
+
+    <script>
+      const GAMES = {
+        memory: 'Figyeltél?',
+        sort: 'Rakd sorrendbe!',
+        compare: 'Több vagy kevesebb?',
+        survey: 'Mit mondana a többség?',
+        rebus: 'Képbeszéd',
+        truth: 'Igaz vagy kamu?',
+        object: 'Mire való ez?',
+        auction: 'Ki tud többet?',
+        family_vote: 'Kire illik leginkább?',
+        generations: 'Generációk csatája',
+        pixel: 'Pixeltipp',
+      };
+      const DIFF = { easy: 'könnyű', medium: 'közepes', hard: 'nehéz' };
+      const ERA = { retro: 'régi', modern: 'mai', shared: 'közös' };
+      const CHECKS = {
+        memory: [
+          'A fotón tényleg jól látszik a helyes válasz?',
+          'A rossz válaszok egyértelműen rosszak?',
+          'Kép nélkül nem lehet kitalálni?',
+        ],
+        pixel: ['A fotón egyértelműen ez látszik?', 'Az elfogadott változatok elég bővek?'],
+        object: [
+          'A fotón felismerhető a tárgy, és nem látszik a neve?',
+          'A magyarázat és a tipp helyes?',
+          'A forrás alátámasztja?',
+        ],
+        generations: ['A megoldás és a magyarázat helyes?', 'A korszak (régi/mai/közös) stimmel?'],
+        sort: ['Minden érték helyes a forrás szerint?', 'A sorrend iránya jó?'],
+        compare: ['Mindkét érték helyes a forrás szerint?', 'Az egység és a kérdés egyértelmű?'],
+        truth: ['Az állítás igazsága a forrás szerint helyes?', 'A magyarázat pontos?'],
+        survey: ['A válaszok és pontok életszerűek?', 'A gyakori szinonimák benne vannak?'],
+        rebus: ['A képek együtt kiadják a megfejtést?', 'Kitalálható családi körben?'],
+        auction: ['Van legalább annyi jó válasz, mint a maximális licit?'],
+        family_vote: ['Kedves, senkit nem bántó helyzet?', 'Érthető és vicces?'],
+      };
+
+      let items = [];
+      let currentId = null;
+      let pendingFlag = false;
+      const $ = (id) => document.getElementById(id);
+      const state = { game: 'all', status: ' ', difficulty: 'all', view: 'card' };
+
+      /** Tiny DOM builder; text always goes in as text, never as HTML. */
+      function h(tag, attrs, ...children) {
+        const el = document.createElement(tag);
+        for (const [key, value] of Object.entries(attrs ?? {})) {
+          if (value === undefined || value === null || value === false) continue;
+          if (key === 'class') el.className = value;
+          else if (key.startsWith('on')) el.addEventListener(key.slice(2), value);
+          else el.setAttribute(key, value);
+        }
+        for (const child of children.flat()) {
+          if (child === null || child === undefined || child === false) continue;
+          el.append(child instanceof Node ? child : String(child));
+        }
+        return el;
+      }
+      const field = (label, ...content) =>
+        h('div', { class: 'field' }, h('b', {}, label), ...content);
+      const list = (values) => (values?.length ? values.join(', ') : '—');
+      const sources = (q) =>
+        q.sources?.length
+          ? field(
+              'Források',
+              ...q.sources.map((url) =>
+                h('div', {}, h('a', { href: url, target: '_blank', rel: 'noreferrer' }, url)),
+              ),
+            )
+          : null;
+      const options = (opts, correctId) =>
+        h(
+          'ul',
+          { class: 'options' },
+          opts.map((o) =>
+            h(
+              'li',
+              { class: o.id === correctId ? 'correct' : '' },
+              (o.id === correctId ? '✓ ' : '· ') + o.labelHu,
+            ),
+          ),
+        );
+
+      function details(q) {
+        const parts = [];
+        // Sort, compare and survey show their prompt as the main question below.
+        const promptLine =
+          q.promptHu && !['sort', 'compare', 'survey'].includes(q.gameId)
+            ? field('Képernyőn', q.promptHu)
+            : null;
+        switch (q.gameId) {
+          case 'memory':
+            parts.push(
+              field('Kérdés (a kép eltűnése után)', h('div', { class: 'big' }, q.questionHu)),
+              field('Válaszlehetőségek', options(q.options, q.correctOptionId)),
+              field('Magyarázat', q.explanationHu),
+              field('Megfigyelési idő', `${q.observeSeconds} mp`),
+            );
+            break;
+          case 'pixel':
+            parts.push(
+              field('Megfejtés', h('div', { class: 'answer' }, q.answerHu)),
+              field('Elfogadott változatok', list(q.aliasesHu)),
+              field('Kategória (tipp)', q.categoryHu),
+            );
+            break;
+          case 'object':
+            parts.push(
+              field('Megfejtés', h('div', { class: 'answer' }, q.answerHu)),
+              field('Elfogadott változatok', list(q.aliasesHu)),
+              field('Tipp', q.hintHu),
+              field('Magyarázat', q.explanationHu),
+              field('Korszak', ERA[q.era] ?? q.era),
+              q.options ? field('Válaszlehetőségek', options(q.options, q.correctOptionId)) : null,
+            );
+            break;
+          case 'generations':
+            parts.push(
+              q.clueHu ? field('Feladvány', h('div', { class: 'big' }, q.clueHu)) : null,
+              field('Megfejtés', h('div', { class: 'answer' }, q.answerHu)),
+              field('Elfogadott változatok', list(q.aliasesHu)),
+              field('Magyarázat', q.explanationHu),
+              field('Korszak · forma', `${ERA[q.era] ?? q.era} · ${q.format}`),
+            );
+            break;
+          case 'sort': {
+            const sorted = [...q.items].sort((a, b) =>
+              q.direction === 'ascending' ? a.value - b.value : b.value - a.value,
+            );
+            parts.push(
+              field('Kérdés', h('div', { class: 'big' }, q.promptHu)),
+              field(
+                `Helyes sorrend (${q.direction === 'ascending' ? 'növekvő' : 'csökkenő'}${q.unitHu ? ', ' + q.unitHu : ''})`,
+                h(
+                  'table',
+                  {},
+                  sorted.map((item, i) =>
+                    h(
+                      'tr',
+                      {},
+                      h('td', {}, `${i + 1}.`),
+                      h('td', {}, item.labelHu),
+                      h('td', {}, item.displayValueHu ?? String(item.value)),
+                    ),
+                  ),
+                ),
+              ),
+              field('Magyarázat', q.explanationHu ?? '—'),
+            );
+            break;
+          }
+          case 'compare': {
+            const side = (s) => `${s.labelHu}: ${s.displayValueHu ?? s.value}`;
+            const verdict = { left: q.left.labelHu, right: q.right.labelHu, equal: 'Ugyanannyi' }[
+              q.relation
+            ];
+            parts.push(
+              field('Kérdés', h('div', { class: 'big' }, q.promptHu)),
+              field('Bal', side(q.left)),
+              field('Jobb', side(q.right)),
+              field('Helyes válasz', h('div', { class: 'answer' }, verdict)),
+              field('Egység', q.unitHu ?? '—'),
+              field('Magyarázat', q.explanationHu ?? '—'),
+            );
+            break;
+          }
+          case 'survey':
+            parts.push(
+              field('Kérdés', h('div', { class: 'big' }, q.promptHu)),
+              field(
+                `Válaszfal (${q.dataKind === 'curated' ? 'játékhoz összeállított' : q.dataKind})`,
+                h(
+                  'table',
+                  {},
+                  h(
+                    'tr',
+                    {},
+                    h('th', {}, 'Válasz'),
+                    h('th', {}, 'Pont'),
+                    h('th', {}, 'Változatok'),
+                  ),
+                  q.answers.map((a) =>
+                    h(
+                      'tr',
+                      {},
+                      h('td', {}, a.labelHu),
+                      h('td', {}, String(a.points)),
+                      h('td', {}, list(a.aliasesHu)),
+                    ),
+                  ),
+                ),
+              ),
+            );
+            break;
+          case 'rebus':
+            parts.push(
+              field(
+                'Képek',
+                h(
+                  'div',
+                  { class: 'clues' },
+                  q.clues.map((c) =>
+                    h(
+                      'div',
+                      { class: 'clue' },
+                      c.symbol ? h('div', { class: 'sym' }, c.symbol) : null,
+                      h('div', {}, c.labelHu),
+                    ),
+                  ),
+                ),
+              ),
+              field('Megfejtés', h('div', { class: 'answer' }, q.answerHu)),
+              field('Elfogadott változatok', list(q.aliasesHu)),
+              field('Tipp · kategória', `${q.hintHu ?? '—'} · ${q.categoryHu ?? '—'}`),
+              q.explanationHu ? field('Magyarázat', q.explanationHu) : null,
+            );
+            break;
+          case 'truth':
+            parts.push(
+              field('Állítás', h('div', { class: 'big' }, q.claimHu)),
+              field('Helyes válasz', h('div', { class: 'answer' }, q.isTrue ? 'IGAZ' : 'KAMU')),
+              field('Magyarázat', q.explanationHu),
+            );
+            break;
+          case 'auction':
+            parts.push(
+              field('Kategória', h('div', { class: 'big' }, q.categoryHu)),
+              field('Licit', `${q.minBid}–${q.maxBid}, ${q.seconds} mp`),
+              field('Példák', list(q.examplesHu)),
+            );
+            break;
+          case 'family_vote':
+            parts.push(
+              field('Helyzet', h('div', { class: 'big' }, q.scenarioHu)),
+              field('Utókérdés', q.followUpHu ?? '—'),
+            );
+            break;
+        }
+        return [promptLine, ...parts, sources(q), field('Címkék', list(q.tags))];
+      }
+
+      const visible = () =>
+        items.filter(
+          (it) =>
+            (state.game === 'all' || it.question.gameId === state.game) &&
+            (state.status === 'all' || it.mark === state.status) &&
+            (state.difficulty === 'all' || it.question.difficulty === state.difficulty),
+        );
+      const current = () => items.find((it) => it.question.id === currentId);
+      const labelOf = (q) =>
+        q.questionHu ??
+        q.answerHu ??
+        q.claimHu ??
+        q.categoryHu ??
+        q.scenarioHu ??
+        // Sort prompts all open with the same instruction; list the part that differs.
+        q.promptHu.replace(/^Rendezzétek (sorba|időrendbe)[,:]?\s*/, '');
+
+      function renderStats() {
+        const ok = items.filter((it) => it.mark === 'x').length;
+        const flag = items.filter((it) => it.mark === '!').length;
+        $('p-ok').style.width = `${(100 * ok) / items.length}%`;
+        $('p-flag').style.width = `${(100 * flag) / items.length}%`;
+        $('stats').textContent =
+          `${ok} / ${items.length} rendben · ${flag} hibás · ${visible().length} a szűrőben`;
+        // The content test needs 35–45 % easy, 35–45 % medium, 15–25 % hard, 3+ easy per game.
+        const share = (d) =>
+          items.filter((it) => it.question.difficulty === d).length / items.length;
+        const pct = (d) => Math.round(share(d) * 100);
+        const fewEasy = Object.keys(GAMES).filter(
+          (g) =>
+            items.filter((it) => it.question.gameId === g && it.question.difficulty === 'easy')
+              .length < 3,
+        );
+        const bad =
+          share('easy') < 0.35 ||
+          share('easy') > 0.45 ||
+          share('medium') < 0.35 ||
+          share('medium') > 0.45 ||
+          share('hard') < 0.15 ||
+          share('hard') > 0.25 ||
+          fewEasy.length > 0;
+        $('mix').className = `mix ${bad ? 'bad' : ''}`;
+        $('mix').textContent =
+          `Arány: könnyű ${pct('easy')}% · közepes ${pct('medium')}% · nehéz ${pct('hard')}%` +
+          (bad ? ' – a teszt 35–45 / 35–45 / 15–25 %-ot vár' : '') +
+          (fewEasy.length
+            ? `; 3-nál kevesebb könnyű: ${fewEasy.map((g) => GAMES[g]).join(', ')}`
+            : '');
+        const select = $('game');
+        const selected = select.value || 'all';
+        select.replaceChildren(
+          h('option', { value: 'all' }, `Minden játék (${items.length})`),
+          ...Object.entries(GAMES).map(([id, name]) => {
+            const all = items.filter((it) => it.question.gameId === id);
+            const done = all.filter((it) => it.mark === 'x').length;
+            return h('option', { value: id }, `${name} (${done}/${all.length})`);
+          }),
+        );
+        select.value = selected;
+      }
+
+      function renderList() {
+        const ul = $('list');
+        ul.replaceChildren(
+          ...visible().map((it) =>
+            h(
+              'li',
+              {
+                class: it.question.id === currentId ? 'current' : '',
+                onclick: () => select(it.question.id),
+                title: it.question.id,
+              },
+              h('span', { class: `dot ${it.mark === 'x' ? 'x' : it.mark === '!' ? '!' : ''}` }),
+              h('span', { class: 'label' }, labelOf(it.question)),
+            ),
+          ),
+        );
+        ul.querySelector('.current')?.scrollIntoView({ block: 'nearest' });
+      }
+
+      function renderMain() {
+        const it = current();
+        const main = $('main');
+        if (!it) {
+          main.replaceChildren(
+            h('div', { class: 'empty' }, 'Ebben a szűrőben nincs több kérdés. 🎉'),
+          );
+          $('note').value = '';
+          return;
+        }
+        const q = it.question;
+        const status = { x: '✓ Rendben', '!': '✗ Hibás', ' ': 'Ellenőrizetlen' }[it.mark];
+        const images = it.images.map((img) =>
+          h(
+            'figure',
+            {},
+            h('img', { src: '/' + img.path, alt: img.id, onclick: () => zoom('/' + img.path) }),
+            h('figcaption', {}, `${img.path} · ${img.credit ?? ''}`),
+          ),
+        );
+        main.replaceChildren(
+          h(
+            'div',
+            { class: 'head' },
+            h('h1', {}, GAMES[q.gameId]),
+            difficultySelect(it),
+            h('span', { class: 'chip' }, q.id),
+            h('span', { class: `status-line ${it.mark}` }, status),
+          ),
+          h(
+            'div',
+            { class: `layout ${images.length ? '' : 'no-image'}` },
+            images.length ? h('div', {}, images) : null,
+            h(
+              'div',
+              { class: 'card' },
+              h(
+                'ul',
+                { class: 'checklist' },
+                (CHECKS[q.gameId] ?? []).map((c) => h('li', {}, c)),
+              ),
+              details(q),
+              h(
+                'details',
+                {},
+                h('summary', {}, 'Nyers adat (JSON)'),
+                h('pre', {}, JSON.stringify(q, null, 2)),
+              ),
+            ),
+          ),
+        );
+        main.scrollTop = 0;
+        $('note').value = it.note;
+      }
+
+      /** Changes a prompt's difficulty in its pack file (the server keeps Prettier formatting). */
+      async function changeDifficulty(it, difficulty) {
+        if (it.question.difficulty === difficulty) return;
+        $('saved').textContent = 'Mentés…';
+        try {
+          const res = await fetch('/api/difficulty', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: it.question.id, difficulty }),
+          });
+          if (!res.ok) throw new Error(await res.text());
+          it.question.difficulty = difficulty;
+          $('saved').textContent = 'Nehézség mentve ✓';
+        } catch (error) {
+          $('saved').textContent = 'Mentés sikertelen!';
+          alert('Nem sikerült menteni: ' + error);
+        }
+        render();
+      }
+
+      function difficultySelect(it) {
+        const select = h(
+          'select',
+          { class: `diff ${it.question.difficulty}`, title: 'Nehézség (1/2/3)' },
+          Object.entries(DIFF).map(([value, label]) => h('option', { value }, label)),
+        );
+        select.value = it.question.difficulty;
+        select.addEventListener('change', () => changeDifficulty(it, select.value));
+        return select;
+      }
+
+      /** Saves one prompt's mark and note; returns false (after telling the user) on failure. */
+      async function save(it, value, note) {
+        $('saved').textContent = 'Mentés…';
+        try {
+          const res = await fetch('/api/mark', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: it.question.id, mark: value, note }),
+          });
+          if (!res.ok) throw new Error(await res.text());
+          const saved = await res.json();
+          it.mark = value;
+          it.note = saved.note;
+          $('saved').textContent = 'Mentve ✓';
+          return true;
+        } catch (error) {
+          $('saved').textContent = 'Mentés sikertelen!';
+          alert('Nem sikerült menteni: ' + error);
+          return false;
+        }
+      }
+
+      /**
+       * Sheet view: an OK checkbox and a note field per row, saved as you go. An unchecked row
+       * with a note counts as flagged ([!]). Rows stay put until the filter changes.
+       */
+      function renderTable() {
+        const rows = visible().map((it) => {
+          const q = it.question;
+          const ok = h('input', { type: 'checkbox', title: 'Rendben' });
+          ok.checked = it.mark === 'x';
+          const note = h('input', { type: 'text', placeholder: 'Megjegyzés…' });
+          note.value = it.note;
+          const tr = h(
+            'tr',
+            { class: it.mark === ' ' ? '' : it.mark },
+            h('td', {}, ok),
+            h(
+              'td',
+              {},
+              it.images.map((img) =>
+                h('img', { src: '/' + img.path, alt: img.id, onclick: () => zoom('/' + img.path) }),
+              ),
+            ),
+            h(
+              'td',
+              {},
+              h(
+                'div',
+                { class: 'meta' },
+                `${GAMES[q.gameId]} · `,
+                difficultySelect(it),
+                ` · ${q.id}`,
+              ),
+              h(
+                'div',
+                {
+                  class: 'prompt',
+                  title: 'Megnyitás kártya nézetben',
+                  onclick: () => {
+                    setView('card');
+                    select(q.id);
+                  },
+                },
+                it.promptText || labelOf(q),
+              ),
+            ),
+            h('td', { class: 'ans' }, it.answerText ?? ''),
+            h('td', {}, note),
+          );
+          const commit = async () => {
+            const text = note.value.trim();
+            const value = ok.checked ? 'x' : text ? '!' : ' ';
+            if (value === it.mark && text === it.note) return;
+            if (await save(it, value, text)) {
+              note.value = it.note;
+              tr.className = value === ' ' ? '' : value;
+              renderStats();
+            } else {
+              ok.checked = it.mark === 'x';
+            }
+          };
+          ok.addEventListener('change', commit);
+          note.addEventListener('change', commit);
+          note.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') note.blur();
+          });
+          return tr;
+        });
+        $('main').replaceChildren(
+          rows.length
+            ? h(
+                'table',
+                { class: 'sheet' },
+                h(
+                  'tr',
+                  {},
+                  ['OK', 'Kép', 'Kérdés', 'Megoldás', 'Megjegyzés'].map((t) => h('th', {}, t)),
+                ),
+                rows,
+              )
+            : h('div', { class: 'empty' }, 'Ebben a szűrőben nincs kérdés.'),
+        );
+      }
+
+      function setView(view) {
+        state.view = view;
+        document.body.classList.toggle('table-view', view === 'table');
+        $('view').textContent = view === 'table' ? 'Kártya nézet' : 'Táblázat nézet';
+      }
+
+      function render() {
+        renderStats();
+        if (state.view === 'table') return renderTable();
+        renderList();
+        renderMain();
+      }
+
+      function select(id) {
+        currentId = id;
+        pendingFlag = false;
+        $('saved').textContent = '';
+        render();
+      }
+
+      function move(step) {
+        const list = visible();
+        if (!list.length) return;
+        const index = list.findIndex((it) => it.question.id === currentId);
+        const next = index === -1 ? 0 : Math.min(list.length - 1, Math.max(0, index + step));
+        select(list[next].question.id);
+      }
+
+      async function mark(value, { advance = false } = {}) {
+        const it = current();
+        if (!it) return;
+        const before = visible();
+        const index = before.findIndex((x) => x === it);
+        if (!(await save(it, value, $('note').value))) return;
+        const after = visible();
+        let next = it;
+        if (advance || !after.includes(it)) {
+          next =
+            before.slice(index + 1).find((x) => after.includes(x)) ??
+            (after.includes(it) ? it : after.at(-1));
+        }
+        currentId = next?.question.id ?? null;
+        pendingFlag = false;
+        render();
+        $('saved').textContent = 'Mentve ✓';
+      }
+
+      $('view').addEventListener('click', () => {
+        setView(state.view === 'table' ? 'card' : 'table');
+        render();
+      });
+
+      function zoom(src) {
+        const box = $('zoom');
+        box.querySelector('img').src = src;
+        box.classList.add('open');
+      }
+      $('zoom').addEventListener('click', () => $('zoom').classList.remove('open'));
+
+      $('btn-ok').addEventListener('click', () => mark('x', { advance: true }));
+      $('btn-flag').addEventListener('click', () => {
+        if (!$('note').value.trim()) {
+          pendingFlag = true;
+          $('note').focus();
+          $('saved').textContent = 'Írd le a hibát!';
+          return;
+        }
+        mark('!', { advance: true });
+      });
+      $('btn-clear').addEventListener('click', () => mark(' '));
+      for (const key of ['game', 'status', 'difficulty']) {
+        $(key).addEventListener('change', (event) => {
+          state[key] = event.target.value;
+          const list = visible();
+          if (!list.some((it) => it.question.id === currentId))
+            currentId = list[0]?.question.id ?? null;
+          render();
+        });
+      }
+
+      $('note').addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && !event.shiftKey) {
+          event.preventDefault();
+          // Enter in the note saves it with the current mark (flag if a note was written on a todo).
+          const it = current();
+          const note = $('note').value.trim();
+          const value = pendingFlag || (it?.mark === ' ' && note) ? '!' : (it?.mark ?? ' ');
+          $('note').blur();
+          mark(value, { advance: value !== ' ' });
+        } else if (event.key === 'Escape') $('note').blur();
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (
+          event.target instanceof HTMLTextAreaElement ||
+          event.target instanceof HTMLSelectElement ||
+          event.target instanceof HTMLInputElement
+        )
+          return;
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        const key = event.key.toLowerCase();
+        if ($('zoom').classList.contains('open')) {
+          if (key === 'escape' || key === 'z') $('zoom').classList.remove('open');
+          return;
+        }
+        if (state.view === 'table') return;
+        if (key === 'arrowright' || key === 'j') move(1);
+        else if (key === 'arrowleft' || key === 'k') move(-1);
+        else if (key === 'a' || key === 'enter') mark('x', { advance: true });
+        else if (key === 'f') {
+          pendingFlag = true;
+          $('note').focus();
+          $('saved').textContent = 'Írd le a hibát, majd Enter';
+        } else if (key === 'u') mark(' ');
+        else if (['1', '2', '3'].includes(key) && current())
+          changeDifficulty(current(), ['easy', 'medium', 'hard'][Number(key) - 1]);
+        else if (key === 'n') $('note').focus();
+        else if (key === 'z') {
+          const img = $('main').querySelector('figure img');
+          if (img) zoom(img.getAttribute('src'));
+        } else return;
+        event.preventDefault();
+      });
+
+      fetch('/api/content')
+        .then((res) => res.json())
+        .then((data) => {
+          items = data.questions;
+          currentId = visible()[0]?.question.id ?? null;
+          render();
+        })
+        .catch((error) => {
+          $('main').textContent = 'Nem sikerült betölteni a tartalmat: ' + error;
+        });
+    </script>
+  </body>
+</html>

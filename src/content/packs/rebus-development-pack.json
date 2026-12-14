@@ -128,7 +128,7 @@
       "id": "rebus-repa",
       "gameId": "rebus",
       "promptHu": "Mit jelentenek együtt a képek?",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "tags": ["development", "mese"],
       "clues": [
         {
@@ -284,7 +284,7 @@
       "id": "rebus-hull-a-pelyhes",
       "gameId": "rebus",
       "promptHu": "Mit jelentenek együtt a képek?",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "tags": ["development", "dal"],
       "clues": [
         {
@@ -364,6 +364,1395 @@
       "hintHu": "Egy furfangos katona főz valamit, amihez a háziak adják az összes hozzávalót.",
       "categoryHu": "Mese",
       "explanationHu": "Népmese: a katona csak egy követ tesz a vízbe, a többit apránként kikönyörgi."
+    },
+    {
+      "id": "rebus-koran-kel",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "szolas"],
+      "clues": [
+        {
+          "symbol": "🌅",
+          "labelHu": "napfelkelte"
+        },
+        {
+          "symbol": "🛏️",
+          "labelHu": "ágy"
+        },
+        {
+          "symbol": "🏃",
+          "labelHu": "futó ember"
+        },
+        {
+          "symbol": "💰",
+          "labelHu": "pénzeszsák"
+        }
+      ],
+      "answerHu": "Ki korán kel, aranyat lel",
+      "aliasesHu": ["Ki korán kel, aranyat lel!", "aki korán kel aranyat lel"],
+      "hintHu": "Aki nem lustálkodik reggel, annak jobban megy a dolga.",
+      "categoryHu": "Közmondás",
+      "explanationHu": "A közmondás szerint a korán kelők többet érnek el a nap folyamán."
+    },
+    {
+      "id": "rebus-sok-lud",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "szolas"],
+      "clues": [
+        {
+          "symbol": "🪿",
+          "labelHu": "liba"
+        },
+        {
+          "symbol": "🪿",
+          "labelHu": "még egy liba"
+        },
+        {
+          "symbol": "🪿",
+          "labelHu": "harmadik liba"
+        },
+        {
+          "symbol": "🏆",
+          "labelHu": "győzelem"
+        },
+        {
+          "symbol": "🐖",
+          "labelHu": "disznó"
+        }
+      ],
+      "answerHu": "Sok lúd disznót győz",
+      "aliasesHu": ["Sok lúd disznót győz!", "sok lúd"],
+      "hintHu": "Ha sokan összefognak, az erősebbet is legyőzik.",
+      "categoryHu": "Közmondás",
+      "explanationHu": "A közmondás szerint a sok kicsi együtt erősebb lehet, mint egy nagy."
+    },
+    {
+      "id": "rebus-hoember",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "osszetett-szo"],
+      "clues": [
+        {
+          "symbol": "❄️",
+          "labelHu": "hó"
+        },
+        {
+          "symbol": "🧍",
+          "labelHu": "ember"
+        }
+      ],
+      "answerHu": "Hóember",
+      "aliasesHu": ["hóemberke"],
+      "hintHu": "Télen építik a kertben, répa az orra.",
+      "categoryHu": "Összetett szó"
+    },
+    {
+      "id": "rebus-napszemuveg",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "osszetett-szo"],
+      "clues": [
+        {
+          "symbol": "☀️",
+          "labelHu": "nap"
+        },
+        {
+          "symbol": "👓",
+          "labelHu": "szemüveg"
+        }
+      ],
+      "answerHu": "Napszemüveg",
+      "aliasesHu": ["napszemcsi"],
+      "hintHu": "Nyáron hordják, hogy ne vakítson a fény.",
+      "categoryHu": "Összetett szó"
+    },
+    {
+      "id": "rebus-kardhal",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "osszetett-szo"],
+      "clues": [
+        {
+          "symbol": "🗡️",
+          "labelHu": "kard"
+        },
+        {
+          "symbol": "🐟",
+          "labelHu": "hal"
+        }
+      ],
+      "answerHu": "Kardhal",
+      "aliasesHu": [],
+      "hintHu": "Egy tengeri állat, hosszú, hegyes orral.",
+      "categoryHu": "Összetett szó"
+    },
+    {
+      "id": "rebus-hovirag",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "osszetett-szo"],
+      "clues": [
+        {
+          "symbol": "❄️",
+          "labelHu": "hó"
+        },
+        {
+          "symbol": "🌸",
+          "labelHu": "virág"
+        }
+      ],
+      "answerHu": "Hóvirág",
+      "aliasesHu": [],
+      "hintHu": "Ez a kis fehér virág nyílik ki elsőként, még a hó alól is.",
+      "categoryHu": "Összetett szó"
+    },
+    {
+      "id": "rebus-almafa",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "osszetett-szo"],
+      "clues": [
+        {
+          "symbol": "🍎",
+          "labelHu": "alma"
+        },
+        {
+          "symbol": "🌳",
+          "labelHu": "fa"
+        }
+      ],
+      "answerHu": "Almafa",
+      "aliasesHu": [],
+      "hintHu": "A kertben áll, ősszel szedik róla a termést.",
+      "categoryHu": "Összetett szó"
+    },
+    {
+      "id": "rebus-kosarlabda",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "osszetett-szo"],
+      "clues": [
+        {
+          "symbol": "🧺",
+          "labelHu": "kosár"
+        },
+        {
+          "symbol": "⚽",
+          "labelHu": "labda"
+        }
+      ],
+      "answerHu": "Kosárlabda",
+      "aliasesHu": ["kosár"],
+      "hintHu": "Sport, amelyben a labdát egy magasan lógó gyűrűbe kell dobni.",
+      "categoryHu": "Összetett szó"
+    },
+    {
+      "id": "rebus-kezilabda",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "osszetett-szo"],
+      "clues": [
+        {
+          "symbol": "✋",
+          "labelHu": "kéz"
+        },
+        {
+          "symbol": "⚽",
+          "labelHu": "labda"
+        }
+      ],
+      "answerHu": "Kézilabda",
+      "aliasesHu": ["kézi"],
+      "hintHu": "Sport, amelyben kézzel dobják kapura a labdát.",
+      "categoryHu": "Összetett szó"
+    },
+    {
+      "id": "rebus-kutyahaz",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "osszetett-szo"],
+      "clues": [
+        {
+          "symbol": "🐶",
+          "labelHu": "kutya"
+        },
+        {
+          "symbol": "🏠",
+          "labelHu": "ház"
+        }
+      ],
+      "answerHu": "Kutyaház",
+      "aliasesHu": ["kutyaól"],
+      "hintHu": "Az udvaron áll, a házőrző alszik benne.",
+      "categoryHu": "Összetett szó"
+    },
+    {
+      "id": "rebus-fakanal",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "osszetett-szo"],
+      "clues": [
+        {
+          "symbol": "🌳",
+          "labelHu": "fa"
+        },
+        {
+          "symbol": "🥄",
+          "labelHu": "kanál"
+        }
+      ],
+      "answerHu": "Fakanál",
+      "aliasesHu": [],
+      "hintHu": "Ezzel keverik a levest vagy a lekvárt.",
+      "categoryHu": "Összetett szó"
+    },
+    {
+      "id": "rebus-esokabat",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "osszetett-szo"],
+      "clues": [
+        {
+          "symbol": "🌧️",
+          "labelHu": "eső"
+        },
+        {
+          "symbol": "🧥",
+          "labelHu": "kabát"
+        }
+      ],
+      "answerHu": "Esőkabát",
+      "aliasesHu": ["esőköpeny"],
+      "hintHu": "Rossz időben veszik fel, hogy ne ázzanak el.",
+      "categoryHu": "Összetett szó"
+    },
+    {
+      "id": "rebus-szemuveg",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "osszetett-szo"],
+      "clues": [
+        {
+          "symbol": "👁️",
+          "labelHu": "szem"
+        },
+        {
+          "symbol": "🍾",
+          "labelHu": "üveg"
+        }
+      ],
+      "answerHu": "Szemüveg",
+      "aliasesHu": [],
+      "hintHu": "Aki rosszul lát, ezt teszi fel.",
+      "categoryHu": "Összetett szó"
+    },
+    {
+      "id": "rebus-jancsi-juliska",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "mese"],
+      "clues": [
+        {
+          "symbol": "👦",
+          "labelHu": "fiú"
+        },
+        {
+          "symbol": "👧",
+          "labelHu": "lány"
+        },
+        {
+          "symbol": "🍬",
+          "labelHu": "édesség"
+        },
+        {
+          "symbol": "🏠",
+          "labelHu": "házikó"
+        },
+        {
+          "symbol": "🧙‍♀️",
+          "labelHu": "boszorkány"
+        }
+      ],
+      "answerHu": "Jancsi és Juliska",
+      "aliasesHu": ["Jancsi és Juliska mese"],
+      "hintHu": "Két testvér eltéved az erdőben, és mézeskalácsházat találnak.",
+      "categoryHu": "Mese"
+    },
+    {
+      "id": "rebus-rut-kiskacsa",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "mese"],
+      "clues": [
+        {
+          "symbol": "🦆",
+          "labelHu": "kacsa"
+        },
+        {
+          "symbol": "🐣",
+          "labelHu": "kiscsibe"
+        },
+        {
+          "symbol": "➡️",
+          "labelHu": "nyíl"
+        },
+        {
+          "symbol": "🦢",
+          "labelHu": "hattyú"
+        }
+      ],
+      "answerHu": "A rút kiskacsa",
+      "aliasesHu": ["rút kiskacsa", "csúnya kiskacsa"],
+      "hintHu": "Mindenki csúfolja, de a végén gyönyörű madár lesz belőle.",
+      "categoryHu": "Mese",
+      "explanationHu": "Andersen meséje egy kismadárról, akiből kiderül, hogy hattyú."
+    },
+    {
+      "id": "rebus-pinokkio",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "mese"],
+      "clues": [
+        {
+          "symbol": "🪵",
+          "labelHu": "fadarab"
+        },
+        {
+          "symbol": "👦",
+          "labelHu": "fiú"
+        },
+        {
+          "symbol": "👃",
+          "labelHu": "orr"
+        },
+        {
+          "symbol": "📏",
+          "labelHu": "vonalzó"
+        }
+      ],
+      "answerHu": "Pinokkió",
+      "aliasesHu": ["Pinocchio"],
+      "hintHu": "Ha hazudik, megnő az orra.",
+      "categoryHu": "Mese"
+    },
+    {
+      "id": "rebus-kis-hableany",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "mese"],
+      "clues": [
+        {
+          "symbol": "🧜‍♀️",
+          "labelHu": "sellő"
+        },
+        {
+          "symbol": "🌊",
+          "labelHu": "tenger"
+        },
+        {
+          "symbol": "🤴",
+          "labelHu": "herceg"
+        }
+      ],
+      "answerHu": "A kis hableány",
+      "aliasesHu": ["kis hableány", "kis sellő", "a kis sellő"],
+      "hintHu": "A tenger mélyén él, és a hangjáért cserébe lábakat kap.",
+      "categoryHu": "Mese"
+    },
+    {
+      "id": "rebus-csizmas-kandur",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "mese"],
+      "clues": [
+        {
+          "symbol": "🐈",
+          "labelHu": "macska"
+        },
+        {
+          "symbol": "👢",
+          "labelHu": "csizma"
+        },
+        {
+          "symbol": "🎩",
+          "labelHu": "kalap"
+        }
+      ],
+      "answerHu": "Csizmás kandúr",
+      "aliasesHu": ["a csizmás kandúr", "csizmás kandur"],
+      "hintHu": "Egy furfangos macska, aki gazdájából márkit csinál.",
+      "categoryHu": "Mese"
+    },
+    {
+      "id": "rebus-eg-a-gyertya",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "dal"],
+      "clues": [
+        {
+          "symbol": "🔥",
+          "labelHu": "láng"
+        },
+        {
+          "symbol": "🕯️",
+          "labelHu": "gyertya"
+        },
+        {
+          "symbol": "🔥",
+          "labelHu": "láng"
+        }
+      ],
+      "answerHu": "Ég a gyertya, ég",
+      "aliasesHu": ["ég a gyertya"],
+      "hintHu": "Körjátékdal: „…el ne aludjék!”",
+      "categoryHu": "Dal"
+    },
+    {
+      "id": "rebus-kiskaracsony",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "dal"],
+      "clues": [
+        {
+          "symbol": "🎄",
+          "labelHu": "kis fenyő"
+        },
+        {
+          "symbol": "🎄",
+          "labelHu": "nagy fenyő"
+        },
+        {
+          "symbol": "🍞",
+          "labelHu": "kalács"
+        }
+      ],
+      "answerHu": "Kis karácsony, nagy karácsony",
+      "aliasesHu": ["kiskarácsony nagykarácsony", "kis karácsony"],
+      "hintHu": "Karácsonyi gyerekdal: „…kisült-e már a kalácsom?”",
+      "categoryHu": "Dal"
+    },
+    {
+      "id": "rebus-bekakiraly",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "mese"],
+      "clues": [
+        {
+          "symbol": "🐸",
+          "labelHu": "béka"
+        },
+        {
+          "symbol": "👑",
+          "labelHu": "korona"
+        },
+        {
+          "symbol": "⚽",
+          "labelHu": "labda"
+        },
+        {
+          "symbol": "⛲",
+          "labelHu": "kút"
+        }
+      ],
+      "answerHu": "A békakirály",
+      "aliasesHu": ["békakirály", "a béka király"],
+      "hintHu": "A királylány aranylabdája a kútba esik, és egy béka hozza fel.",
+      "categoryHu": "Mese"
+    },
+    {
+      "id": "rebus-bremai",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "mese"],
+      "clues": [
+        {
+          "symbol": "🫏",
+          "labelHu": "szamár"
+        },
+        {
+          "symbol": "🐕",
+          "labelHu": "kutya"
+        },
+        {
+          "symbol": "🐈",
+          "labelHu": "macska"
+        },
+        {
+          "symbol": "🐓",
+          "labelHu": "kakas"
+        },
+        {
+          "symbol": "🎶",
+          "labelHu": "zene"
+        }
+      ],
+      "answerHu": "A brémai muzsikusok",
+      "aliasesHu": ["brémai muzsikusok", "brémai zenészek"],
+      "hintHu": "Négy öreg állat útnak indul, hogy zenész legyen a városban.",
+      "categoryHu": "Mese"
+    },
+    {
+      "id": "rebus-kulcslyuk",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "osszetett-szo"],
+      "clues": [
+        {
+          "symbol": "🔑",
+          "labelHu": "kulcs"
+        },
+        {
+          "symbol": "🕳️",
+          "labelHu": "lyuk"
+        }
+      ],
+      "answerHu": "Kulcslyuk",
+      "aliasesHu": [],
+      "hintHu": "Ide kell betenni, ha ki akarod nyitni az ajtót.",
+      "categoryHu": "Összetett szó"
+    },
+    {
+      "id": "rebus-csigalepcso",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "osszetett-szo"],
+      "clues": [
+        {
+          "symbol": "🐌",
+          "labelHu": "csiga"
+        },
+        {
+          "symbol": "🪜",
+          "labelHu": "létra"
+        }
+      ],
+      "answerHu": "Csigalépcső",
+      "aliasesHu": [],
+      "hintHu": "Körbe-körbe kanyarog felfelé egy toronyban.",
+      "categoryHu": "Összetett szó"
+    },
+    {
+      "id": "rebus-tollaslabda",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "osszetett-szo"],
+      "clues": [
+        {
+          "symbol": "🪶",
+          "labelHu": "toll"
+        },
+        {
+          "symbol": "⚽",
+          "labelHu": "labda"
+        }
+      ],
+      "answerHu": "Tollaslabda",
+      "aliasesHu": ["tollas"],
+      "hintHu": "Ütővel játsszák, a labdán tollak vannak.",
+      "categoryHu": "Összetett szó"
+    },
+    {
+      "id": "rebus-tuzijatek",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "hard",
+      "tags": ["development", "osszetett-szo"],
+      "clues": [
+        {
+          "symbol": "🔥",
+          "labelHu": "tűz"
+        },
+        {
+          "symbol": "🎲",
+          "labelHu": "játék"
+        }
+      ],
+      "answerHu": "Tűzijáték",
+      "aliasesHu": ["tüzijáték"],
+      "hintHu": "Szilveszterkor és augusztus 20-án csodálják az égen.",
+      "categoryHu": "Összetett szó"
+    },
+    {
+      "id": "rebus-holdfeny",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "osszetett-szo"],
+      "clues": [
+        {
+          "symbol": "🌙",
+          "labelHu": "hold"
+        },
+        {
+          "symbol": "💡",
+          "labelHu": "fény"
+        }
+      ],
+      "answerHu": "Holdfény",
+      "aliasesHu": ["holdvilág"],
+      "hintHu": "Éjjel ez világítja meg az utat, ha tiszta az ég.",
+      "categoryHu": "Összetett szó"
+    },
+    {
+      "id": "rebus-halaszbastya",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "osszetett-szo"],
+      "clues": [
+        {
+          "symbol": "🐟",
+          "labelHu": "hal"
+        },
+        {
+          "symbol": "🎣",
+          "labelHu": "horgászbot"
+        },
+        {
+          "symbol": "🏰",
+          "labelHu": "bástya"
+        }
+      ],
+      "answerHu": "Halászbástya",
+      "aliasesHu": [],
+      "hintHu": "Budapesti látványosság a Várban, a Mátyás-templom mellett.",
+      "categoryHu": "Összetett szó"
+    },
+    {
+      "id": "rebus-lanchid",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "osszetett-szo"],
+      "clues": [
+        {
+          "symbol": "⛓️",
+          "labelHu": "lánc"
+        },
+        {
+          "symbol": "🌉",
+          "labelHu": "híd"
+        }
+      ],
+      "answerHu": "Lánchíd",
+      "aliasesHu": ["széchenyi lánchíd"],
+      "hintHu": "Budapest legrégebbi állandó Duna-hídja, oroszlánok őrzik.",
+      "categoryHu": "Összetett szó"
+    },
+    {
+      "id": "rebus-mezeskalacs",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "osszetett-szo"],
+      "clues": [
+        {
+          "symbol": "🍯",
+          "labelHu": "méz"
+        },
+        {
+          "symbol": "🍞",
+          "labelHu": "kalács"
+        }
+      ],
+      "answerHu": "Mézeskalács",
+      "aliasesHu": ["mézes"],
+      "hintHu": "Karácsonykor sütik és díszítik, fűszeres és édes.",
+      "categoryHu": "Összetett szó"
+    },
+    {
+      "id": "rebus-aladdin",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "mese"],
+      "clues": [
+        {
+          "symbol": "🧞",
+          "labelHu": "szellem"
+        },
+        {
+          "symbol": "🪔",
+          "labelHu": "olajlámpa"
+        },
+        {
+          "symbol": "🐒",
+          "labelHu": "majom"
+        },
+        {
+          "symbol": "🏜️",
+          "labelHu": "sivatag"
+        }
+      ],
+      "answerHu": "Aladdin és a csodalámpa",
+      "aliasesHu": ["Aladdin", "Aladin", "a csodalámpa"],
+      "hintHu": "Ha megdörzsölik a lámpát, kijön belőle a szellem.",
+      "categoryHu": "Mese"
+    },
+    {
+      "id": "rebus-huvelyk-matyi",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "mese"],
+      "clues": [
+        {
+          "symbol": "👍",
+          "labelHu": "hüvelykujj"
+        },
+        {
+          "symbol": "👦",
+          "labelHu": "fiú"
+        }
+      ],
+      "answerHu": "Hüvelyk Matyi",
+      "aliasesHu": ["hüvelyk matyi", "hüvelyk"],
+      "hintHu": "Akkora fiú, mint egy ujj.",
+      "categoryHu": "Mese"
+    },
+    {
+      "id": "rebus-aranyhaj",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "mese"],
+      "clues": [
+        {
+          "symbol": "👱‍♀️",
+          "labelHu": "szőke lány"
+        },
+        {
+          "symbol": "🏰",
+          "labelHu": "torony"
+        },
+        {
+          "symbol": "🪢",
+          "labelHu": "kötél"
+        },
+        {
+          "symbol": "🤴",
+          "labelHu": "herceg"
+        }
+      ],
+      "answerHu": "Aranyhaj",
+      "aliasesHu": ["Rapunzel", "aranyhaj és a torony"],
+      "hintHu": "Egy toronyba zárt lány leengedi hosszú haját.",
+      "categoryHu": "Mese"
+    },
+    {
+      "id": "rebus-egigero-fa",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "hard",
+      "tags": ["development", "mese"],
+      "clues": [
+        {
+          "symbol": "🌳",
+          "labelHu": "fa"
+        },
+        {
+          "symbol": "⬆️",
+          "labelHu": "felfelé"
+        },
+        {
+          "symbol": "☁️",
+          "labelHu": "felhő"
+        },
+        {
+          "symbol": "👸",
+          "labelHu": "királylány"
+        }
+      ],
+      "answerHu": "Az égig érő fa",
+      "aliasesHu": ["égig érő fa", "égigérő fa"],
+      "hintHu": "Magyar népmese: a kanászfiú felmászik a fára, hogy megmentse a királylányt.",
+      "categoryHu": "Mese"
+    },
+    {
+      "id": "rebus-jegvarazs",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "mese"],
+      "clues": [
+        {
+          "symbol": "🧊",
+          "labelHu": "jég"
+        },
+        {
+          "symbol": "🪄",
+          "labelHu": "varázspálca"
+        },
+        {
+          "symbol": "⛄",
+          "labelHu": "hóember"
+        },
+        {
+          "symbol": "👸",
+          "labelHu": "királylány"
+        }
+      ],
+      "answerHu": "Jégvarázs",
+      "aliasesHu": ["jég varázs", "frozen"],
+      "hintHu": "Rajzfilm két királylány-testvérről, Annáról és Elzáról, meg egy beszélő hóemberről.",
+      "categoryHu": "Mese"
+    },
+    {
+      "id": "rebus-szepseg-szornyeteg",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "mese"],
+      "clues": [
+        {
+          "symbol": "🌹",
+          "labelHu": "rózsa"
+        },
+        {
+          "symbol": "👸",
+          "labelHu": "lány"
+        },
+        {
+          "symbol": "🐻",
+          "labelHu": "vadállat"
+        },
+        {
+          "symbol": "🏰",
+          "labelHu": "kastély"
+        }
+      ],
+      "answerHu": "A szépség és a szörnyeteg",
+      "aliasesHu": ["szépség és a szörnyeteg", "szépség és szörnyeteg"],
+      "hintHu": "Egy elvarázsolt kastélyban a rózsa utolsó szirmáig kell feloldani az átkot.",
+      "categoryHu": "Mese"
+    },
+    {
+      "id": "rebus-ludas-matyi",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "mese"],
+      "clues": [
+        {
+          "symbol": "🦢",
+          "labelHu": "liba"
+        },
+        {
+          "symbol": "🦢",
+          "labelHu": "még egy liba"
+        },
+        {
+          "symbol": "👦",
+          "labelHu": "parasztfiú"
+        },
+        {
+          "symbol": "3️⃣",
+          "labelHu": "három"
+        }
+      ],
+      "answerHu": "Lúdas Matyi",
+      "aliasesHu": ["ludas matyi", "lúdas"],
+      "hintHu": "Háromszor veri vissza Döbrögit, ahogy megígérte.",
+      "categoryHu": "Mese"
+    },
+    {
+      "id": "rebus-tavaszi-szel",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "dal"],
+      "clues": [
+        {
+          "symbol": "🌸",
+          "labelHu": "tavasz"
+        },
+        {
+          "symbol": "🌬️",
+          "labelHu": "szél"
+        },
+        {
+          "symbol": "💧",
+          "labelHu": "víz"
+        },
+        {
+          "symbol": "🌊",
+          "labelHu": "áradás"
+        }
+      ],
+      "answerHu": "Tavaszi szél vizet áraszt",
+      "aliasesHu": ["tavaszi szél"],
+      "hintHu": "Népdal: „…virágom, virágom.”",
+      "categoryHu": "Dal"
+    },
+    {
+      "id": "rebus-bujj-bujj",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "dal"],
+      "clues": [
+        {
+          "symbol": "🫣",
+          "labelHu": "bújik"
+        },
+        {
+          "symbol": "🫣",
+          "labelHu": "bújik"
+        },
+        {
+          "symbol": "🟢",
+          "labelHu": "zöld"
+        },
+        {
+          "symbol": "🌿",
+          "labelHu": "ág"
+        }
+      ],
+      "answerHu": "Bújj, bújj, zöld ág",
+      "aliasesHu": ["bújj bújj zöld ág", "bújj bújj"],
+      "hintHu": "Körjátékdal: „…zöld levelecske.”",
+      "categoryHu": "Dal"
+    },
+    {
+      "id": "rebus-mennybol",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "dal"],
+      "clues": [
+        {
+          "symbol": "☁️",
+          "labelHu": "ég"
+        },
+        {
+          "symbol": "👼",
+          "labelHu": "angyal"
+        },
+        {
+          "symbol": "⬇️",
+          "labelHu": "lefelé"
+        },
+        {
+          "symbol": "🐑",
+          "labelHu": "bárány"
+        }
+      ],
+      "answerHu": "Mennyből az angyal",
+      "aliasesHu": ["mennyből az angyal lejött hozzátok"],
+      "hintHu": "Karácsonyi ének: „…lejött hozzátok, pásztorok.”",
+      "categoryHu": "Dal"
+    },
+    {
+      "id": "rebus-boci-tarka",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "dal"],
+      "clues": [
+        {
+          "symbol": "🐮",
+          "labelHu": "borjú"
+        },
+        {
+          "symbol": "🐮",
+          "labelHu": "borjú"
+        },
+        {
+          "symbol": "🎨",
+          "labelHu": "sokszínű"
+        }
+      ],
+      "answerHu": "Boci, boci tarka",
+      "aliasesHu": ["boci boci tarka"],
+      "hintHu": "Gyerekdal: „…se füle, se farka.”",
+      "categoryHu": "Dal"
+    },
+    {
+      "id": "rebus-hallgatni-arany",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "hard",
+      "tags": ["development", "szolas"],
+      "clues": [
+        {
+          "symbol": "🗣️",
+          "labelHu": "beszéd"
+        },
+        {
+          "symbol": "🥈",
+          "labelHu": "ezüst"
+        },
+        {
+          "symbol": "🤫",
+          "labelHu": "csend"
+        },
+        {
+          "symbol": "🥇",
+          "labelHu": "arany"
+        }
+      ],
+      "answerHu": "Beszélni ezüst, hallgatni arany",
+      "aliasesHu": ["hallgatni arany", "beszélni ezüst hallgatni arany"],
+      "hintHu": "Néha többet ér, ha nem szólsz semmit.",
+      "categoryHu": "Szólás"
+    },
+    {
+      "id": "rebus-kutyabol",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "kozmondas"],
+      "clues": [
+        {
+          "symbol": "🐕",
+          "labelHu": "kutya"
+        },
+        {
+          "symbol": "➡️",
+          "labelHu": "nyíl"
+        },
+        {
+          "symbol": "🚫",
+          "labelHu": "tilos"
+        },
+        {
+          "symbol": "🥓",
+          "labelHu": "sült hús"
+        }
+      ],
+      "answerHu": "Kutyából nem lesz szalonna",
+      "aliasesHu": ["kutyából nem lesz szalonna soha"],
+      "hintHu": "Aki rossz természetű, az nem változik meg.",
+      "categoryHu": "Közmondás"
+    },
+    {
+      "id": "rebus-ket-legyet",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "szolas"],
+      "clues": [
+        {
+          "symbol": "2️⃣",
+          "labelHu": "kettő"
+        },
+        {
+          "symbol": "🪰",
+          "labelHu": "légy"
+        },
+        {
+          "symbol": "1️⃣",
+          "labelHu": "egy"
+        },
+        {
+          "symbol": "✋",
+          "labelHu": "tenyér"
+        }
+      ],
+      "answerHu": "Két legyet üt egy csapásra",
+      "aliasesHu": ["két legyet egy csapásra", "két legyet ütött egy csapásra"],
+      "hintHu": "Egyetlen mozdulattal két dolgot is elintéz.",
+      "categoryHu": "Szólás"
+    },
+    {
+      "id": "rebus-vak-tyuk",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "kozmondas"],
+      "clues": [
+        {
+          "symbol": "🙈",
+          "labelHu": "nem lát"
+        },
+        {
+          "symbol": "🐔",
+          "labelHu": "tyúk"
+        },
+        {
+          "symbol": "🔎",
+          "labelHu": "keresés"
+        },
+        {
+          "symbol": "🌽",
+          "labelHu": "kukorica"
+        }
+      ],
+      "answerHu": "Vak tyúk is talál szemet",
+      "aliasesHu": ["vak tyúk is talál szemet néha"],
+      "hintHu": "Néha annak is sikerül valami, aki nem ért hozzá.",
+      "categoryHu": "Közmondás"
+    },
+    {
+      "id": "rebus-kigyot-bekat",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "hard",
+      "tags": ["development", "szolas"],
+      "clues": [
+        {
+          "symbol": "🐍",
+          "labelHu": "kígyó"
+        },
+        {
+          "symbol": "🐸",
+          "labelHu": "béka"
+        },
+        {
+          "symbol": "📢",
+          "labelHu": "hangosbemondó"
+        }
+      ],
+      "answerHu": "Kígyót-békát kiabál",
+      "aliasesHu": ["kígyót békát kiabál", "kígyót-békát kiabált rá"],
+      "hintHu": "Nagyon szidja, mindenfélét összekiabál.",
+      "categoryHu": "Szólás"
+    },
+    {
+      "id": "rebus-tejfol",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "easy",
+      "tags": ["development", "osszetett-szo"],
+      "clues": [
+        {
+          "symbol": "🥛",
+          "labelHu": "tej"
+        },
+        {
+          "symbol": "⬆️",
+          "labelHu": "fel"
+        }
+      ],
+      "answerHu": "Tejföl",
+      "aliasesHu": [],
+      "hintHu": "A gulyásba és a lecsóba is kerülhet egy kanállal.",
+      "categoryHu": "Összetett szó"
+    },
+    {
+      "id": "rebus-tengeralattjaro",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "medium",
+      "tags": ["development", "osszetett-szo"],
+      "clues": [
+        {
+          "symbol": "🌊",
+          "labelHu": "tenger"
+        },
+        {
+          "symbol": "⬇️",
+          "labelHu": "alatt"
+        },
+        {
+          "symbol": "🚶",
+          "labelHu": "járó"
+        }
+      ],
+      "answerHu": "Tengeralattjáró",
+      "aliasesHu": [],
+      "hintHu": "Hajó, amely a víz alatt is tud közlekedni.",
+      "categoryHu": "Összetett szó"
+    },
+    {
+      "id": "rebus-kiskakas",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "hard",
+      "tags": ["development", "mese"],
+      "clues": [
+        {
+          "symbol": "🐓",
+          "labelHu": "kakas"
+        },
+        {
+          "symbol": "💎",
+          "labelHu": "gyémánt"
+        },
+        {
+          "symbol": "🪙",
+          "labelHu": "érme"
+        },
+        {
+          "symbol": "🤴",
+          "labelHu": "uralkodó"
+        }
+      ],
+      "answerHu": "A kiskakas gyémánt félkrajcárja",
+      "aliasesHu": ["kiskakas gyémánt félkrajcárja", "a kiskakas"],
+      "hintHu": "Magyar népmese: a kiskakas visszaköveteli a kincsét a szultántól.",
+      "categoryHu": "Mese"
+    },
+    {
+      "id": "rebus-vermet-as",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "hard",
+      "tags": ["development", "kozmondas"],
+      "clues": [
+        {
+          "symbol": "⛏️",
+          "labelHu": "ásó"
+        },
+        {
+          "symbol": "🕳️",
+          "labelHu": "gödör"
+        },
+        {
+          "symbol": "🙃",
+          "labelHu": "fejjel lefelé"
+        },
+        {
+          "symbol": "⬇️",
+          "labelHu": "lefelé"
+        }
+      ],
+      "answerHu": "Aki másnak vermet ás, maga esik bele",
+      "aliasesHu": ["aki másnak vermet ás"],
+      "hintHu": "Aki másnak rosszat akar, végül magának árt.",
+      "categoryHu": "Közmondás"
+    },
+    {
+      "id": "rebus-bagoly-mondja",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "hard",
+      "tags": ["development", "szolas"],
+      "clues": [
+        {
+          "symbol": "🦉",
+          "labelHu": "bagoly"
+        },
+        {
+          "symbol": "🗣️",
+          "labelHu": "beszél"
+        },
+        {
+          "symbol": "🐦",
+          "labelHu": "kismadár"
+        },
+        {
+          "symbol": "🧠",
+          "labelHu": "nagy fej"
+        }
+      ],
+      "answerHu": "Bagoly mondja verébnek, hogy nagyfejű",
+      "aliasesHu": ["bagoly mondja verébnek"],
+      "hintHu": "Olyan valakit kritizál, aki ugyanolyan, mint ő.",
+      "categoryHu": "Szólás"
+    },
+    {
+      "id": "rebus-eso-utan",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "hard",
+      "tags": ["development", "szolas"],
+      "clues": [
+        {
+          "symbol": "🌧️",
+          "labelHu": "eső"
+        },
+        {
+          "symbol": "➡️",
+          "labelHu": "utána"
+        },
+        {
+          "symbol": "🧥",
+          "labelHu": "kabát"
+        }
+      ],
+      "answerHu": "Eső után köpönyeg",
+      "aliasesHu": ["eső után köpönyeg"],
+      "hintHu": "Akkor kapunk segítséget, amikor már késő.",
+      "categoryHu": "Szólás"
+    },
+    {
+      "id": "rebus-itt-a-kutya",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "hard",
+      "tags": ["development", "szolas"],
+      "clues": [
+        {
+          "symbol": "👉",
+          "labelHu": "itt"
+        },
+        {
+          "symbol": "🐕",
+          "labelHu": "kutya"
+        },
+        {
+          "symbol": "⛏️",
+          "labelHu": "ásó"
+        },
+        {
+          "symbol": "🕳️",
+          "labelHu": "gödör"
+        }
+      ],
+      "answerHu": "Itt van a kutya elásva",
+      "aliasesHu": ["itt van elásva a kutya", "ott van a kutya elásva"],
+      "hintHu": "Ez a probléma igazi oka.",
+      "categoryHu": "Szólás"
+    },
+    {
+      "id": "rebus-sok-kicsi",
+      "gameId": "rebus",
+      "promptHu": "Mit jelentenek együtt a képek?",
+      "difficulty": "hard",
+      "tags": ["development", "kozmondas"],
+      "clues": [
+        {
+          "symbol": "🪙",
+          "labelHu": "érme"
+        },
+        {
+          "symbol": "🪙",
+          "labelHu": "érme"
+        },
+        {
+          "symbol": "🪙",
+          "labelHu": "érme"
+        },
+        {
+          "symbol": "➡️",
+          "labelHu": "nyíl"
+        },
+        {
+          "symbol": "💰",
+          "labelHu": "pénzeszsák"
+        }
+      ],
+      "answerHu": "Sok kicsi sokra megy",
+      "aliasesHu": ["sok kicsi sokra megy"],
+      "hintHu": "Ha apránként gyűjtesz, a végén sok lesz belőle.",
+      "categoryHu": "Közmondás"
     }
   ],
   "assets": []

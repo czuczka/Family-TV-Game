@@ -40,7 +40,7 @@
       "id": "pixel-vilagitotorony",
       "gameId": "pixel",
       "promptHu": "Mi rejtőzik a pixelek mögött?",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "tags": ["development", "epulet"],
       "imageAssetId": "pixel-vilagitotorony-kep",
       "answerHu": "Világítótorony",
@@ -68,50 +68,1138 @@
       "answerHu": "Napraforgó",
       "aliasesHu": ["egy napraforgó"],
       "categoryHu": "Növény"
+    },
+    {
+      "id": "pixel-esernyo",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "targy"],
+      "imageAssetId": "pixel-esernyo-kep",
+      "answerHu": "Esernyő",
+      "aliasesHu": ["egy esernyő", "ernyő", "napernyő"],
+      "categoryHu": "Tárgy"
+    },
+    {
+      "id": "pixel-teknos",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "allat"],
+      "imageAssetId": "pixel-teknos-kep",
+      "answerHu": "Teknős",
+      "aliasesHu": ["teknősbéka", "egy teknős"],
+      "categoryHu": "Állat"
+    },
+    {
+      "id": "pixel-gitar",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "hangszer"],
+      "imageAssetId": "pixel-gitar-kep",
+      "answerHu": "Gitár",
+      "aliasesHu": ["egy gitár", "akusztikus gitár"],
+      "categoryHu": "Hangszer"
+    },
+    {
+      "id": "pixel-szelmalom",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "epulet"],
+      "imageAssetId": "pixel-szelmalom-kep",
+      "answerHu": "Szélmalom",
+      "aliasesHu": ["malom", "egy szélmalom"],
+      "categoryHu": "Épület"
+    },
+    {
+      "id": "pixel-sun",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "allat"],
+      "imageAssetId": "pixel-sun-kep",
+      "answerHu": "Sün",
+      "aliasesHu": ["sündisznó", "tüskés disznó", "egy sün"],
+      "categoryHu": "Állat"
+    },
+    {
+      "id": "pixel-kaktusz",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "hard",
+      "tags": ["development", "noveny"],
+      "imageAssetId": "pixel-kaktusz-kep",
+      "answerHu": "Kaktusz",
+      "aliasesHu": ["egy kaktusz", "kaktuszvirág"],
+      "categoryHu": "Növény"
+    },
+    {
+      "id": "pixel-zebra",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "easy",
+      "tags": ["development", "allat"],
+      "imageAssetId": "pixel-zebra-kep",
+      "answerHu": "Zebra",
+      "aliasesHu": ["zebrák"],
+      "categoryHu": "Állat"
+    },
+    {
+      "id": "pixel-elefant",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "easy",
+      "tags": ["development", "allat"],
+      "imageAssetId": "pixel-elefant-kep",
+      "answerHu": "Elefánt",
+      "aliasesHu": ["elefántok", "afrikai elefánt"],
+      "categoryHu": "Állat"
+    },
+    {
+      "id": "pixel-oroszlan",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "easy",
+      "tags": ["development", "allat"],
+      "imageAssetId": "pixel-oroszlan-kep",
+      "answerHu": "Oroszlán",
+      "aliasesHu": ["oroszlánkirály", "hím oroszlán"],
+      "categoryHu": "Állat"
+    },
+    {
+      "id": "pixel-pingvin",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "hard",
+      "tags": ["development", "allat"],
+      "imageAssetId": "pixel-pingvin-kep",
+      "answerHu": "Pingvin",
+      "aliasesHu": ["pingvinek"],
+      "categoryHu": "Állat"
+    },
+    {
+      "id": "pixel-katicabogar",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "easy",
+      "tags": ["development", "allat"],
+      "imageAssetId": "pixel-katicabogar-kep",
+      "answerHu": "Katicabogár",
+      "aliasesHu": ["katica", "katicabogárka"],
+      "categoryHu": "Állat"
+    },
+    {
+      "id": "pixel-eper",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "easy",
+      "tags": ["development", "etel"],
+      "imageAssetId": "pixel-eper-kep",
+      "answerHu": "Eper",
+      "aliasesHu": ["földieper", "szamóca"],
+      "categoryHu": "Étel"
+    },
+    {
+      "id": "pixel-gorogdinnye",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "easy",
+      "tags": ["development", "etel"],
+      "imageAssetId": "pixel-gorogdinnye-kep",
+      "answerHu": "Görögdinnye",
+      "aliasesHu": ["dinnye", "dinnyeszelet"],
+      "categoryHu": "Étel"
+    },
+    {
+      "id": "pixel-traktor",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "jarmu"],
+      "imageAssetId": "pixel-traktor-kep",
+      "answerHu": "Traktor",
+      "aliasesHu": ["traktorok", "erőgép"],
+      "categoryHu": "Jármű"
+    },
+    {
+      "id": "pixel-helikopter",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "easy",
+      "tags": ["development", "jarmu"],
+      "imageAssetId": "pixel-helikopter-kep",
+      "answerHu": "Helikopter",
+      "aliasesHu": ["helikopterek"],
+      "categoryHu": "Jármű"
+    },
+    {
+      "id": "pixel-tuzoltoauto",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "easy",
+      "tags": ["development", "jarmu"],
+      "imageAssetId": "pixel-tuzoltoauto-kep",
+      "answerHu": "Tűzoltóautó",
+      "aliasesHu": ["tűzoltókocsi", "tűzoltó autó"],
+      "categoryHu": "Jármű"
+    },
+    {
+      "id": "pixel-szivarvany",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "termeszet"],
+      "imageAssetId": "pixel-szivarvany-kep",
+      "answerHu": "Szivárvány",
+      "aliasesHu": [],
+      "categoryHu": "Természet"
+    },
+    {
+      "id": "pixel-tulipan",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "easy",
+      "tags": ["development", "noveny"],
+      "imageAssetId": "pixel-tulipan-kep",
+      "answerHu": "Tulipán",
+      "aliasesHu": ["tulipánok"],
+      "categoryHu": "Növény"
+    },
+    {
+      "id": "pixel-panda",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "easy",
+      "tags": ["development", "allat"],
+      "imageAssetId": "pixel-panda-kep",
+      "answerHu": "Panda",
+      "aliasesHu": ["óriáspanda", "pandamaci"],
+      "categoryHu": "Állat"
+    },
+    {
+      "id": "pixel-kakas",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "easy",
+      "tags": ["development", "allat"],
+      "imageAssetId": "pixel-kakas-kep",
+      "answerHu": "Kakas",
+      "aliasesHu": ["tyúk", "kakaska"],
+      "categoryHu": "Állat"
+    },
+    {
+      "id": "pixel-zsiraf",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "allat"],
+      "imageAssetId": "pixel-zsiraf-kep",
+      "answerHu": "Zsiráf",
+      "aliasesHu": ["zsiráfok"],
+      "categoryHu": "Állat"
+    },
+    {
+      "id": "pixel-csiga",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "easy",
+      "tags": ["development", "allat"],
+      "imageAssetId": "pixel-csiga-kep",
+      "answerHu": "Csiga",
+      "aliasesHu": ["éti csiga", "házas csiga"],
+      "categoryHu": "Állat"
+    },
+    {
+      "id": "pixel-tok",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "etel"],
+      "imageAssetId": "pixel-tok-kep",
+      "answerHu": "Sütőtök",
+      "aliasesHu": ["tök", "dísztök"],
+      "categoryHu": "Étel"
+    },
+    {
+      "id": "pixel-cseresznye",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "easy",
+      "tags": ["development", "etel"],
+      "imageAssetId": "pixel-cseresznye-kep",
+      "answerHu": "Cseresznye",
+      "aliasesHu": ["meggy", "cseresznyék"],
+      "categoryHu": "Étel"
+    },
+    {
+      "id": "pixel-hoember",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "tel"],
+      "imageAssetId": "pixel-hoember-kep",
+      "answerHu": "Hóember",
+      "aliasesHu": ["hóemberke"],
+      "categoryHu": "Tél"
+    },
+    {
+      "id": "pixel-fank",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "etel"],
+      "imageAssetId": "pixel-fank-kep",
+      "answerHu": "Fánk",
+      "aliasesHu": ["fánkok", "szalagos fánk"],
+      "categoryHu": "Étel"
+    },
+    {
+      "id": "pixel-flamingo",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "allat"],
+      "imageAssetId": "pixel-flamingo-kep",
+      "answerHu": "Flamingó",
+      "aliasesHu": ["flamingók"],
+      "categoryHu": "Állat"
+    },
+    {
+      "id": "pixel-kenguru",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "allat"],
+      "imageAssetId": "pixel-kenguru-kep",
+      "answerHu": "Kenguru",
+      "aliasesHu": ["kengurú"],
+      "categoryHu": "Állat"
+    },
+    {
+      "id": "pixel-koala",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "allat"],
+      "imageAssetId": "pixel-koala-kep",
+      "answerHu": "Koala",
+      "aliasesHu": ["koalamaci"],
+      "categoryHu": "Állat"
+    },
+    {
+      "id": "pixel-mokus",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "allat"],
+      "imageAssetId": "pixel-mokus-kep",
+      "answerHu": "Mókus",
+      "aliasesHu": ["vörös mókus", "evet"],
+      "categoryHu": "Állat"
+    },
+    {
+      "id": "pixel-roka",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "easy",
+      "tags": ["development", "allat"],
+      "imageAssetId": "pixel-roka-kep",
+      "answerHu": "Róka",
+      "aliasesHu": ["vörös róka", "rókakoma"],
+      "categoryHu": "Állat"
+    },
+    {
+      "id": "pixel-papagaj",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "easy",
+      "tags": ["development", "allat"],
+      "imageAssetId": "pixel-papagaj-kep",
+      "answerHu": "Papagáj",
+      "aliasesHu": ["ara", "arapapagáj"],
+      "categoryHu": "Állat"
+    },
+    {
+      "id": "pixel-teve",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "allat"],
+      "imageAssetId": "pixel-teve-kep",
+      "answerHu": "Teve",
+      "aliasesHu": ["dromedár", "egypúpú teve"],
+      "categoryHu": "Állat"
+    },
+    {
+      "id": "pixel-krokodil",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "allat"],
+      "imageAssetId": "pixel-krokodil-kep",
+      "answerHu": "Krokodil",
+      "aliasesHu": ["aligátor"],
+      "categoryHu": "Állat"
+    },
+    {
+      "id": "pixel-perec",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "hard",
+      "tags": ["development", "etel"],
+      "imageAssetId": "pixel-perec-kep",
+      "answerHu": "Perec",
+      "aliasesHu": ["perecek", "sós perec"],
+      "categoryHu": "Étel"
+    },
+    {
+      "id": "pixel-brokkoli",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "etel"],
+      "imageAssetId": "pixel-brokkoli-kep",
+      "answerHu": "Brokkoli",
+      "aliasesHu": ["brokoli"],
+      "categoryHu": "Étel"
+    },
+    {
+      "id": "pixel-legyolo-galoca",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "noveny"],
+      "imageAssetId": "pixel-legyolo-galoca-kep",
+      "answerHu": "Gomba",
+      "aliasesHu": ["légyölő galóca", "galóca", "piros gomba"],
+      "categoryHu": "Növény"
+    },
+    {
+      "id": "pixel-kukorica",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "etel"],
+      "imageAssetId": "pixel-kukorica-kep",
+      "answerHu": "Kukorica",
+      "aliasesHu": ["kukoricacső", "csemegekukorica"],
+      "categoryHu": "Étel"
+    },
+    {
+      "id": "pixel-zongora",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "easy",
+      "tags": ["development", "hangszer"],
+      "imageAssetId": "pixel-zongora-kep",
+      "answerHu": "Zongora",
+      "aliasesHu": ["hangversenyzongora", "pianínó"],
+      "categoryHu": "Hangszer"
+    },
+    {
+      "id": "pixel-hegedu",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "hangszer"],
+      "imageAssetId": "pixel-hegedu-kep",
+      "answerHu": "Hegedű",
+      "aliasesHu": ["hegedü"],
+      "categoryHu": "Hangszer"
+    },
+    {
+      "id": "pixel-foldgomb",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "targy"],
+      "imageAssetId": "pixel-foldgomb-kep",
+      "answerHu": "Földgömb",
+      "aliasesHu": ["glóbusz", "földgolyó"],
+      "categoryHu": "Tárgy"
+    },
+    {
+      "id": "pixel-gozmozdony",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "jarmu"],
+      "imageAssetId": "pixel-gozmozdony-kep",
+      "answerHu": "Gőzmozdony",
+      "aliasesHu": ["mozdony", "vonat", "gőzös"],
+      "categoryHu": "Jármű"
+    },
+    {
+      "id": "pixel-vitorlas",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "jarmu"],
+      "imageAssetId": "pixel-vitorlas-kep",
+      "answerHu": "Vitorlás hajó",
+      "aliasesHu": ["vitorlás", "hajó", "vitorlás hajó"],
+      "categoryHu": "Jármű"
+    },
+    {
+      "id": "pixel-villamos",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "jarmu"],
+      "imageAssetId": "pixel-villamos-kep",
+      "answerHu": "Villamos",
+      "aliasesHu": ["sárga villamos"],
+      "categoryHu": "Jármű"
+    },
+    {
+      "id": "pixel-vulkan",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "termeszet"],
+      "imageAssetId": "pixel-vulkan-kep",
+      "answerHu": "Vulkán",
+      "aliasesHu": ["tűzhányó"],
+      "categoryHu": "Természet"
+    },
+    {
+      "id": "pixel-piramis",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "epulet"],
+      "imageAssetId": "pixel-piramis-kep",
+      "answerHu": "Piramis",
+      "aliasesHu": ["piramisok", "gízai piramisok"],
+      "categoryHu": "Épület"
+    },
+    {
+      "id": "pixel-orszaghaz",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "hard",
+      "tags": ["development", "epulet"],
+      "imageAssetId": "pixel-orszaghaz-kep",
+      "answerHu": "Országház",
+      "aliasesHu": ["parlament", "parlamentépület"],
+      "categoryHu": "Épület"
+    },
+    {
+      "id": "pixel-vizeses",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "hard",
+      "tags": ["development", "termeszet"],
+      "imageAssetId": "pixel-vizeses-kep",
+      "answerHu": "Vízesés",
+      "aliasesHu": ["zuhatag"],
+      "categoryHu": "Természet"
+    },
+    {
+      "id": "pixel-toboz",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "hard",
+      "tags": ["development", "noveny"],
+      "imageAssetId": "pixel-toboz-kep",
+      "answerHu": "Fenyőtoboz",
+      "aliasesHu": ["toboz", "tobozok"],
+      "categoryHu": "Növény"
+    },
+    {
+      "id": "pixel-kagylo",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "hard",
+      "tags": ["development", "termeszet"],
+      "imageAssetId": "pixel-kagylo-kep",
+      "answerHu": "Kagyló",
+      "aliasesHu": ["kagylóhéj", "fésűkagyló"],
+      "categoryHu": "Természet"
+    },
+    {
+      "id": "pixel-meduza",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "hard",
+      "tags": ["development", "allat"],
+      "imageAssetId": "pixel-meduza-kep",
+      "answerHu": "Medúza",
+      "aliasesHu": ["medúzák"],
+      "categoryHu": "Állat"
+    },
+    {
+      "id": "pixel-kameleon",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "medium",
+      "tags": ["development", "allat"],
+      "imageAssetId": "pixel-kameleon-kep",
+      "answerHu": "Kaméleon",
+      "aliasesHu": ["gyík"],
+      "categoryHu": "Állat"
+    },
+    {
+      "id": "pixel-teaskanna",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "hard",
+      "tags": ["development", "targy"],
+      "imageAssetId": "pixel-teaskanna-kep",
+      "answerHu": "Teáskanna",
+      "aliasesHu": ["kanna", "teakanna"],
+      "categoryHu": "Tárgy"
+    },
+    {
+      "id": "pixel-harmonika",
+      "gameId": "pixel",
+      "promptHu": "Mi rejtőzik a pixelek mögött?",
+      "difficulty": "hard",
+      "tags": ["development", "hangszer"],
+      "imageAssetId": "pixel-harmonika-kep",
+      "answerHu": "Harmonika",
+      "aliasesHu": ["tangóharmonika", "tangóharmónika"],
+      "categoryHu": "Hangszer"
     }
   ],
   "assets": [
     {
       "id": "pixel-ananasz-kep",
-      "path": "assets/pixel/ananasz.svg",
-      "altHu": "Színes rajz a Pixeltipp játékhoz",
-      "credit": "Saját, eredeti SVG illusztráció",
-      "license": "Projekt saját tartalma"
+      "path": "assets/pixel/ananasz.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: David Adam Kess (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_pineapple_(Ananas_comosus).JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     },
     {
       "id": "pixel-holegballon-kep",
-      "path": "assets/pixel/holegballon.svg",
-      "altHu": "Színes rajz a Pixeltipp játékhoz",
-      "credit": "Saját, eredeti SVG illusztráció",
-      "license": "Projekt saját tartalma"
+      "path": "assets/pixel/holegballon.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Alexander Novikov (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hot-air_balloon_in_Tambov_-_02.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     },
     {
       "id": "pixel-bagoly-kep",
-      "path": "assets/pixel/bagoly.svg",
-      "altHu": "Színes rajz a Pixeltipp játékhoz",
-      "credit": "Saját, eredeti SVG illusztráció",
-      "license": "Projekt saját tartalma"
+      "path": "assets/pixel/bagoly.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Charles Patrick Ewing (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eurasian_Owl_Portrait_-_23529959979.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     },
     {
       "id": "pixel-vilagitotorony-kep",
-      "path": "assets/pixel/vilagitotorony.svg",
-      "altHu": "Színes rajz a Pixeltipp játékhoz",
-      "credit": "Saját, eredeti SVG illusztráció",
-      "license": "Projekt saját tartalma"
+      "path": "assets/pixel/vilagitotorony.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Marco Leiter (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leuchtturm_in_Westerheversand_crop.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     },
     {
       "id": "pixel-kerekpar-kep",
-      "path": "assets/pixel/kerekpar.svg",
-      "altHu": "Színes rajz a Pixeltipp játékhoz",
-      "credit": "Saját, eredeti SVG illusztráció",
-      "license": "Projekt saját tartalma"
+      "path": "assets/pixel/kerekpar.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Petar Milošević (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dutch_bicycle.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     },
     {
       "id": "pixel-napraforgo-kep",
-      "path": "assets/pixel/napraforgo.svg",
-      "altHu": "Színes rajz a Pixeltipp játékhoz",
-      "credit": "Saját, eredeti SVG illusztráció",
-      "license": "Projekt saját tartalma"
+      "path": "assets/pixel/napraforgo.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Andy Mabbett (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fasciated_sunflower_-_2026-08-14_-_Andy_Mabbett.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-esernyo-kep",
+      "path": "assets/pixel/esernyo.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: DLG Images (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_Umbrella_1.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "pixel-teknos-kep",
+      "path": "assets/pixel/teknos.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Joshua Tree National Park (Wikimedia Commons), vágva és átméretezve",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Desert_tortoise_walking_in_the_Pinto_Basin_(29803471006).jpg"
+    },
+    {
+      "id": "pixel-gitar-kep",
+      "path": "assets/pixel/gitar.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Niranjan Arminius (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mach_1_Acoustic_Guitar.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-szelmalom-kep",
+      "path": "assets/pixel/szelmalom.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Uberprutser (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0 nl",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Windmill_Zeldenrust_in_Dokkum.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en"
+    },
+    {
+      "id": "pixel-sun-kep",
+      "path": "assets/pixel/sun.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Michael Gäbler (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Erinaceus_europaeus_(Linnaeus,_1758).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "pixel-kaktusz-kep",
+      "path": "assets/pixel/kaktusz.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Tomascastelazo (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carnegiea_gigantea_or_Sahuaro_or_Saguaro.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-zebra-kep",
+      "path": "assets/pixel/zebra.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Eric Kilby (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zebra_Standing_in_Tall_Grass.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+      "id": "pixel-elefant-kep",
+      "path": "assets/pixel/elefant.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Giles Laurent (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-oroszlan-kep",
+      "path": "assets/pixel/oroszlan.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: wwarby (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Male_Lion_on_Rock.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "pixel-pingvin-kep",
+      "path": "assets/pixel/pingvin.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Garst, Warren, 1922-2016, photographer (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galapagos_penguin_standing_on_rock_-_DPLA_-_4860d6584fb8dffc7f5e0fd11d035a43.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-katicabogar-kep",
+      "path": "assets/pixel/katicabogar.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Jon Sullivan (PD-PDphoto.org) (Wikimedia Commons), vágva és átméretezve",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ladybird.jpg"
+    },
+    {
+      "id": "pixel-eper-kep",
+      "path": "assets/pixel/eper.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Rob Bertholf (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Strawberry_Fields_In_Carlsbad_Ca_(120852263).jpeg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "id": "pixel-gorogdinnye-kep",
+      "path": "assets/pixel/gorogdinnye.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: John Phelan (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Slice_of_Watermelon_from_Wilson_Farm,_Lexington_MA.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "pixel-traktor-kep",
+      "path": "assets/pixel/traktor.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Andy Dingley (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Field-Marshall_tractor,_Castle_Combe.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "pixel-helikopter-kep",
+      "path": "assets/pixel/helikopter.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Tony Hisgett from Birmingham, UK (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:RAF_Airbus_H135_Juno_Helicopter_ZM525_(53782214443).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "pixel-tuzoltoauto-kep",
+      "path": "assets/pixel/tuzoltoauto.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: High Contrast (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 3.0 de",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Former_Magirus-Deutz_170D11_fire_engine_in_Bavaria.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/de/deed.en"
+    },
+    {
+      "id": "pixel-szivarvany-kep",
+      "path": "assets/pixel/szivarvany.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Rhododendrites (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ring-billed_gull_and_a_rainbow_(52910).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-tulipan-kep",
+      "path": "assets/pixel/tulipan.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Willem van Valkenburg (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_tulip_(bokeh)_3.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "pixel-panda-kep",
+      "path": "assets/pixel/panda.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Gzen92 (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panda_g%C3%A9ant_(Ailuropoda_melanoleuca)_(1).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-kakas-kep",
+      "path": "assets/pixel/kakas.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Frank Schulenburg (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Feral_rooster_on_Kaua%CA%BBi.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-zsiraf-kep",
+      "path": "assets/pixel/zsiraf.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Byrdyak (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Three_giraffes_01.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-csiga-kep",
+      "path": "assets/pixel/csiga.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: George Chernilevsky (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Helix_pomatia_2026_G1.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "id": "pixel-tok-kep",
+      "path": "assets/pixel/tok.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Mozzihh (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pumpkin_2108-1292.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-cseresznye-kep",
+      "path": "assets/pixel/cseresznye.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: W.carter (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Silver_bracelet_and_cherries_by_ASQ.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "id": "pixel-hoember-kep",
+      "path": "assets/pixel/hoember.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: MichalPL (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Snowman_in_Zabrze,_Silesian_Voivodeship,_Poland,_January_2017_(1).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-fank-kep",
+      "path": "assets/pixel/fank.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Angeldm (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doughnut.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "pixel-flamingo-kep",
+      "path": "assets/pixel/flamingo.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: El Golli Mohamed (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flamants_%C3%A0_Thyna_(Sfax).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-kenguru-kep",
+      "path": "assets/pixel/kenguru.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Charles J. Sharp (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Forester_kangaroo_(Macropus_giganteus_tasmaniensis)_Esk_Valley.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-koala-kep",
+      "path": "assets/pixel/koala.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Till Niermann (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koala_in_Zoo_Duisburg.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "id": "pixel-mokus-kep",
+      "path": "assets/pixel/mokus.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Rhododendrites (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_squirrel_(21808).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-roka-kep",
+      "path": "assets/pixel/roka.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: ClaudiaTen (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-papagaj-kep",
+      "path": "assets/pixel/papagaj.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Jud McCranie (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parrot_(macaw).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-teve-kep",
+      "path": "assets/pixel/teve.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Manojkiri photography (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arabian_Camel_in_Kuwait.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-krokodil-kep",
+      "path": "assets/pixel/krokodil.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Leigh Bedford (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nile_crocodile_head.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "pixel-perec-kep",
+      "path": "assets/pixel/perec.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Fumikas Sagisavas (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pretzels%F0%9F%8E%80%F0%9F%A5%A8.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+      "id": "pixel-brokkoli-kep",
+      "path": "assets/pixel/brokkoli.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: HaJunkiyada (Wikimedia Commons), elmosott háttérrel kiegészítve és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Broccoli_from_San_Francisco_farmers_market.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-legyolo-galoca-kep",
+      "path": "assets/pixel/legyolo-galoca.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: MichaelMaggs (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fly_agaric_(Amanita_muscaria),_New_Forest-FocusStacked.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-kukorica-kep",
+      "path": "assets/pixel/kukorica.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Nutrition, Food Safety &amp; Health (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Corn_on_the_cob_(sweet_corn).jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+      "id": "pixel-zongora-kep",
+      "path": "assets/pixel/zongora.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Steinway &amp; Sons, 10 Rondenbarg, Hamburg D-22525, Germany, eu.steinway.com.Steinway &amp; Sons, 1 Steinway Place, Long Island City, New York 11105, The United States, www.steinway.com. (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steinway_%26_Sons_concert_grand_piano,_model_D-274,_manufactured_at_Steinway%27s_factory_in_Hamburg,_Germany.png",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "pixel-hegedu-kep",
+      "path": "assets/pixel/hegedu.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Tumdil (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Violin_Geige.png",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "pixel-foldgomb-kep",
+      "path": "assets/pixel/foldgomb.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Wendy Cope (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Globe_with_yellow_background_1.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "pixel-gozmozdony-kep",
+      "path": "assets/pixel/gozmozdony.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Alexxx1979 (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rostov-on-Don._Museum_of_North_Caucasus_Railway,_steam_locomotive_LV-0333_P9161402_2350.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-vitorlas-kep",
+      "path": "assets/pixel/vitorlas.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Cbuske46 (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal-clipper.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-villamos-kep",
+      "path": "assets/pixel/villamos.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Radek Kucharski from Warsaw, Poland (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yellow_Tram_(51895637647).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "pixel-vulkan-kep",
+      "path": "assets/pixel/vulkan.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Jaycee Esmeria (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mayon_Volcano_eruption_at_Daraga_Church.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-piramis-kep",
+      "path": "assets/pixel/piramis.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Ricardo Liberato (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+      "id": "pixel-orszaghaz-kep",
+      "path": "assets/pixel/orszaghaz.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Lynx1211 (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orsz%C3%A1gh%C3%A1z_(Hungarian_Parliament_Building)(2).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-vizeses-kep",
+      "path": "assets/pixel/vizeses.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Frank Schulenburg (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Waterfall_in_Russian_Gulch_State_Park.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-toboz-kep",
+      "path": "assets/pixel/toboz.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Petar Milošević (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_pine_cone.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-kagylo-kep",
+      "path": "assets/pixel/kagylo.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: George Chernilevsky (Wikimedia Commons), vágva és átméretezve",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flexopecten_ponticus_2008_G1.jpg"
+    },
+    {
+      "id": "pixel-meduza-kep",
+      "path": "assets/pixel/meduza.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: W.carter (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lion%27s_mane_jellyfish_in_Gullmarn_fjord_at_S%C3%A4mstad_8.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+      "id": "pixel-kameleon-kep",
+      "path": "assets/pixel/kameleon.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Charles J. Sharp (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_male_Nosy_Be.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pixel-teaskanna-kep",
+      "path": "assets/pixel/teaskanna.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: George Chernilevsky (Wikimedia Commons), vágva és átméretezve",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Teapot_2010_G1.jpg"
+    },
+    {
+      "id": "pixel-harmonika-kep",
+      "path": "assets/pixel/harmonika.jpg",
+      "altHu": "Fénykép a Pixeltipp játékhoz",
+      "credit": "Fotó: Uberprutser (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charron_Freres_Accordion.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
   ]
 }

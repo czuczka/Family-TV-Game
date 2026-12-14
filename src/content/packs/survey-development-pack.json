@@ -17,15 +17,30 @@
           "aliasesHu": ["kő", "kövek", "kavicsot", "kavicsok"],
           "points": 35
         },
-        { "id": "pok", "labelHu": "Pók", "aliasesHu": ["pókot", "pókok"], "points": 25 },
-        { "id": "viz", "labelHu": "Víz", "aliasesHu": ["vizet", "pocsolya", "sár"], "points": 18 },
+        {
+          "id": "pok",
+          "labelHu": "Pók",
+          "aliasesHu": ["pókot", "pókok"],
+          "points": 25
+        },
+        {
+          "id": "viz",
+          "labelHu": "Víz",
+          "aliasesHu": ["vizet", "pocsolya", "sár"],
+          "points": 18
+        },
         {
           "id": "ragogumi",
           "labelHu": "Rágógumi",
           "aliasesHu": ["rágó", "rágót", "rágógumit"],
           "points": 12
         },
-        { "id": "homok", "labelHu": "Homok", "aliasesHu": ["homokot"], "points": 10 }
+        {
+          "id": "homok",
+          "labelHu": "Homok",
+          "aliasesHu": ["homokot"],
+          "points": 10
+        }
       ]
     },
     {
@@ -94,9 +109,24 @@
           "aliasesHu": ["disznó", "sertés", "röfi"],
           "points": 18
         },
-        { "id": "lo", "labelHu": "Ló", "aliasesHu": ["lovak", "csikó", "póni"], "points": 14 },
-        { "id": "kecske", "labelHu": "Kecske", "aliasesHu": ["kecskék", "gida"], "points": 8 },
-        { "id": "kutya", "labelHu": "Kutya", "aliasesHu": ["házőrző", "kutyus"], "points": 6 }
+        {
+          "id": "lo",
+          "labelHu": "Ló",
+          "aliasesHu": ["lovak", "csikó", "póni"],
+          "points": 14
+        },
+        {
+          "id": "kecske",
+          "labelHu": "Kecske",
+          "aliasesHu": ["kecskék", "gida"],
+          "points": 8
+        },
+        {
+          "id": "kutya",
+          "labelHu": "Kutya",
+          "aliasesHu": ["házőrző", "kutyus"],
+          "points": 6
+        }
       ]
     },
     {
@@ -125,7 +155,12 @@
           "aliasesHu": ["napkrém", "naptejet", "napolaj"],
           "points": 20
         },
-        { "id": "napszemuveg", "labelHu": "Napszemüveg", "aliasesHu": ["szemüveg"], "points": 12 },
+        {
+          "id": "napszemuveg",
+          "labelHu": "Napszemüveg",
+          "aliasesHu": ["szemüveg"],
+          "points": 12
+        },
         {
           "id": "labda",
           "labelHu": "Labda",
@@ -138,7 +173,7 @@
       "id": "survey-karacsonyfa",
       "gameId": "survey",
       "promptHu": "Mondj valamit, amit karácsonykor a fára akasztanak!",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "tags": ["development"],
       "dataKind": "curated",
       "answers": [
@@ -228,7 +263,12 @@
           "aliasesHu": ["tolltartót", "ceruza", "toll"],
           "points": 30
         },
-        { "id": "fuzet", "labelHu": "Füzet", "aliasesHu": ["füzetek", "füzetet"], "points": 26 },
+        {
+          "id": "fuzet",
+          "labelHu": "Füzet",
+          "aliasesHu": ["füzetek", "füzetet"],
+          "points": 26
+        },
         {
           "id": "konyv",
           "labelHu": "Könyv",
@@ -241,7 +281,2150 @@
           "aliasesHu": ["tízórai", "szendvics", "kaja"],
           "points": 14
         },
-        { "id": "vonalzo", "labelHu": "Vonalzó", "aliasesHu": ["vonalzót"], "points": 8 }
+        {
+          "id": "vonalzo",
+          "labelHu": "Vonalzó",
+          "aliasesHu": ["vonalzót"],
+          "points": 8
+        }
+      ]
+    },
+    {
+      "id": "survey-hutto",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, amit szinte minden hűtőben találsz!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "tej",
+          "labelHu": "Tej",
+          "aliasesHu": ["tejet", "kakaó"],
+          "points": 30
+        },
+        {
+          "id": "vaj",
+          "labelHu": "Vaj",
+          "aliasesHu": ["vajat", "margarin"],
+          "points": 22
+        },
+        {
+          "id": "sajt",
+          "labelHu": "Sajt",
+          "aliasesHu": ["sajtot", "trappista"],
+          "points": 18
+        },
+        {
+          "id": "tojas",
+          "labelHu": "Tojás",
+          "aliasesHu": ["tojást", "tojások"],
+          "points": 14
+        },
+        {
+          "id": "felvagott",
+          "labelHu": "Felvágott",
+          "aliasesHu": ["szalámi", "sonka", "parizer", "kolbász"],
+          "points": 10
+        },
+        {
+          "id": "joghurt",
+          "labelHu": "Joghurt",
+          "aliasesHu": ["joghurtot", "kefir", "tejföl"],
+          "points": 6
+        }
+      ]
+    },
+    {
+      "id": "survey-hangszer",
+      "gameId": "survey",
+      "promptHu": "Mondj egy hangszert, amin sok gyerek tanul játszani!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "furulya",
+          "labelHu": "Furulya",
+          "aliasesHu": ["furulyát", "szopránfurulya", "blockflöte"],
+          "points": 32
+        },
+        {
+          "id": "zongora",
+          "labelHu": "Zongora",
+          "aliasesHu": ["zongorát", "pianínó"],
+          "points": 26
+        },
+        {
+          "id": "gitar",
+          "labelHu": "Gitár",
+          "aliasesHu": ["gitárt", "gitározás"],
+          "points": 20
+        },
+        {
+          "id": "hegedu",
+          "labelHu": "Hegedű",
+          "aliasesHu": ["hegedűt", "hegedülés"],
+          "points": 12
+        },
+        {
+          "id": "dob",
+          "labelHu": "Dob",
+          "aliasesHu": ["dobot", "dobfelszerelés", "dobolás"],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "survey-csomagtarto",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, ami egy autó csomagtartójában szokott lenni!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "potkerek",
+          "labelHu": "Pótkerék",
+          "aliasesHu": ["pótkereket", "kerék", "mankókerék"],
+          "points": 30
+        },
+        {
+          "id": "elsosegely",
+          "labelHu": "Elsősegélydoboz",
+          "aliasesHu": ["elsősegélycsomag", "elsősegély", "mentődoboz", "kötszer"],
+          "points": 24
+        },
+        {
+          "id": "haromszog",
+          "labelHu": "Elakadásjelző háromszög",
+          "aliasesHu": ["háromszög", "elakadásjelző", "piros háromszög"],
+          "points": 18
+        },
+        {
+          "id": "borond",
+          "labelHu": "Bőrönd",
+          "aliasesHu": ["csomag", "táska", "bőröndök"],
+          "points": 14
+        },
+        {
+          "id": "melleny",
+          "labelHu": "Láthatósági mellény",
+          "aliasesHu": ["mellény", "sárga mellény", "láthatósági"],
+          "points": 8
+        },
+        {
+          "id": "szatyor",
+          "labelHu": "Bevásárlószatyor",
+          "aliasesHu": ["szatyor", "bevásárlás", "szatyrok"],
+          "points": 6
+        }
+      ]
+    },
+    {
+      "id": "survey-furdoszoba",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, ami minden fürdőszobában megtalálható!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "fogkefe",
+          "labelHu": "Fogkefe",
+          "aliasesHu": ["fogkefék", "fogkefét"],
+          "points": 30
+        },
+        {
+          "id": "szappan",
+          "labelHu": "Szappan",
+          "aliasesHu": ["szappant", "folyékony szappan"],
+          "points": 24
+        },
+        {
+          "id": "torolkozo",
+          "labelHu": "Törölköző",
+          "aliasesHu": ["törülköző", "törölközőt"],
+          "points": 20
+        },
+        {
+          "id": "tukor",
+          "labelHu": "Tükör",
+          "aliasesHu": ["tükröt"],
+          "points": 14
+        },
+        {
+          "id": "fesu",
+          "labelHu": "Fésű",
+          "aliasesHu": ["fésűt", "hajkefe"],
+          "points": 12
+        }
+      ]
+    },
+    {
+      "id": "survey-allatkert",
+      "gameId": "survey",
+      "promptHu": "Mondj egy állatot, amelyet az állatkertben látni szeretnél!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "oroszlan",
+          "labelHu": "Oroszlán",
+          "aliasesHu": ["oroszlánt", "oroszlánok"],
+          "points": 30
+        },
+        {
+          "id": "elefant",
+          "labelHu": "Elefánt",
+          "aliasesHu": ["elefántot", "elefántok"],
+          "points": 25
+        },
+        {
+          "id": "zsiraf",
+          "labelHu": "Zsiráf",
+          "aliasesHu": ["zsiráfot", "zsiráfok"],
+          "points": 20
+        },
+        {
+          "id": "majom",
+          "labelHu": "Majom",
+          "aliasesHu": ["majmok", "majmot"],
+          "points": 15
+        },
+        {
+          "id": "pingvin",
+          "labelHu": "Pingvin",
+          "aliasesHu": ["pingvint", "pingvinek"],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "survey-jatszoter",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, ami egy játszótéren van!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "hinta",
+          "labelHu": "Hinta",
+          "aliasesHu": ["hintát", "hinták"],
+          "points": 34
+        },
+        {
+          "id": "csuszda",
+          "labelHu": "Csúszda",
+          "aliasesHu": ["csúszdát", "csúzda"],
+          "points": 28
+        },
+        {
+          "id": "homokozo",
+          "labelHu": "Homokozó",
+          "aliasesHu": ["homok", "homokozót"],
+          "points": 20
+        },
+        {
+          "id": "maszoka",
+          "labelHu": "Mászóka",
+          "aliasesHu": ["mászókát", "mászófal"],
+          "points": 12
+        },
+        {
+          "id": "libikoka",
+          "labelHu": "Libikóka",
+          "aliasesHu": ["mérleghinta", "libikókát"],
+          "points": 6
+        }
+      ]
+    },
+    {
+      "id": "survey-tel",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, amit télen csinálsz a hóban!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "hoembert-epitek",
+          "labelHu": "Hóembert építek",
+          "aliasesHu": ["hóember", "hóembert", "hóemberépítés"],
+          "points": 32
+        },
+        {
+          "id": "szankozas",
+          "labelHu": "Szánkózás",
+          "aliasesHu": ["szánkó", "szánkózok", "szánkózni"],
+          "points": 28
+        },
+        {
+          "id": "hogolyozas",
+          "labelHu": "Hógolyózás",
+          "aliasesHu": ["hógolyó", "hógolyózni", "hógolyócsata"],
+          "points": 22
+        },
+        {
+          "id": "sieles",
+          "labelHu": "Síelés",
+          "aliasesHu": ["síelni", "sí"],
+          "points": 12
+        },
+        {
+          "id": "hoangyal",
+          "labelHu": "Hóangyal",
+          "aliasesHu": ["angyalt csinálok", "hóangyalt"],
+          "points": 6
+        }
+      ]
+    },
+    {
+      "id": "survey-szinek",
+      "gameId": "survey",
+      "promptHu": "Mondj egy színt, ami sok gyerek kedvence!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "kek",
+          "labelHu": "Kék",
+          "aliasesHu": ["kéket", "világoskék"],
+          "points": 30
+        },
+        {
+          "id": "piros",
+          "labelHu": "Piros",
+          "aliasesHu": ["pirosat", "vörös"],
+          "points": 26
+        },
+        {
+          "id": "rozsaszin",
+          "labelHu": "Rózsaszín",
+          "aliasesHu": ["rózsaszínt", "pink"],
+          "points": 18
+        },
+        {
+          "id": "zold",
+          "labelHu": "Zöld",
+          "aliasesHu": ["zöldet"],
+          "points": 14
+        },
+        {
+          "id": "lila",
+          "labelHu": "Lila",
+          "aliasesHu": ["lilát"],
+          "points": 12
+        }
+      ]
+    },
+    {
+      "id": "survey-reggeli",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, amit reggelire szoktak enni!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "kenyer",
+          "labelHu": "Kenyér",
+          "aliasesHu": ["vajas kenyér", "kenyeret", "szendvics"],
+          "points": 28
+        },
+        {
+          "id": "tojas",
+          "labelHu": "Tojás",
+          "aliasesHu": ["rántotta", "tojást", "főtt tojás"],
+          "points": 22
+        },
+        {
+          "id": "muzli",
+          "labelHu": "Müzli",
+          "aliasesHu": ["gabonapehely", "zabpehely", "zabkása"],
+          "points": 18
+        },
+        {
+          "id": "kifli",
+          "labelHu": "Kifli",
+          "aliasesHu": ["kiflit", "zsemle", "péksütemény"],
+          "points": 18
+        },
+        {
+          "id": "joghurt",
+          "labelHu": "Joghurt",
+          "aliasesHu": ["joghurtot", "kefir"],
+          "points": 14
+        }
+      ]
+    },
+    {
+      "id": "survey-sutemeny",
+      "gameId": "survey",
+      "promptHu": "Mondj egy süteményt, amit a nagyi süt!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "retes",
+          "labelHu": "Rétes",
+          "aliasesHu": ["almás rétes", "rétest", "túrós rétes"],
+          "points": 26
+        },
+        {
+          "id": "pogacsa",
+          "labelHu": "Pogácsa",
+          "aliasesHu": ["pogácsát", "tepertős pogácsa"],
+          "points": 22
+        },
+        {
+          "id": "piskota",
+          "labelHu": "Piskóta",
+          "aliasesHu": ["piskótát", "piskótatekercs"],
+          "points": 18
+        },
+        {
+          "id": "kalacs",
+          "labelHu": "Kalács",
+          "aliasesHu": ["kalácsot", "kakaós csiga", "bejgli"],
+          "points": 18
+        },
+        {
+          "id": "linzer",
+          "labelHu": "Linzer",
+          "aliasesHu": ["linzert", "lekváros linzer"],
+          "points": 16
+        }
+      ]
+    },
+    {
+      "id": "survey-haziallat",
+      "gameId": "survey",
+      "promptHu": "Mondj egy háziállatot, amit sok család tart!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "kutya",
+          "labelHu": "Kutya",
+          "aliasesHu": ["kutyát", "kutyus"],
+          "points": 38
+        },
+        {
+          "id": "macska",
+          "labelHu": "Macska",
+          "aliasesHu": ["cica", "macskát"],
+          "points": 30
+        },
+        {
+          "id": "horcsog",
+          "labelHu": "Hörcsög",
+          "aliasesHu": ["hörcsögöt"],
+          "points": 12
+        },
+        {
+          "id": "papagaj",
+          "labelHu": "Papagáj",
+          "aliasesHu": ["hullámos papagáj", "madár"],
+          "points": 10
+        },
+        {
+          "id": "aranyhal",
+          "labelHu": "Aranyhal",
+          "aliasesHu": ["hal", "halak", "aranyhalat"],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "survey-vakacio",
+      "gameId": "survey",
+      "promptHu": "Mondj egy helyet, ahová nyáron szívesen elmennél!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "balaton",
+          "labelHu": "Balaton",
+          "aliasesHu": ["balatonra", "balatoni nyaralás"],
+          "points": 34
+        },
+        {
+          "id": "tenger",
+          "labelHu": "Tenger",
+          "aliasesHu": ["tengerpart", "tengerre"],
+          "points": 28
+        },
+        {
+          "id": "strand",
+          "labelHu": "Strand",
+          "aliasesHu": ["strandra", "uszoda"],
+          "points": 16
+        },
+        {
+          "id": "hegyek",
+          "labelHu": "Hegyek",
+          "aliasesHu": ["hegy", "hegyekbe", "kirándulás"],
+          "points": 12
+        },
+        {
+          "id": "nagyszulok",
+          "labelHu": "Nagyszülők",
+          "aliasesHu": ["nagyihoz", "nagymamához", "mamához"],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "survey-jarmu",
+      "gameId": "survey",
+      "promptHu": "Mondj egy járművet, amivel már utaztál!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "auto",
+          "labelHu": "Autó",
+          "aliasesHu": ["autóval", "kocsi"],
+          "points": 34
+        },
+        {
+          "id": "busz",
+          "labelHu": "Busz",
+          "aliasesHu": ["autóbusz", "busszal"],
+          "points": 24
+        },
+        {
+          "id": "vonat",
+          "labelHu": "Vonat",
+          "aliasesHu": ["vonattal"],
+          "points": 20
+        },
+        {
+          "id": "villamos",
+          "labelHu": "Villamos",
+          "aliasesHu": ["villamossal"],
+          "points": 12
+        },
+        {
+          "id": "repulo",
+          "labelHu": "Repülő",
+          "aliasesHu": ["repülőgép", "repülővel"],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "survey-sport",
+      "gameId": "survey",
+      "promptHu": "Mondj egy sportot, amit sok gyerek űz!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "foci",
+          "labelHu": "Foci",
+          "aliasesHu": ["labdarúgás", "futball", "focizás"],
+          "points": 34
+        },
+        {
+          "id": "uszas",
+          "labelHu": "Úszás",
+          "aliasesHu": ["úszni"],
+          "points": 24
+        },
+        {
+          "id": "kosarlabda",
+          "labelHu": "Kosárlabda",
+          "aliasesHu": ["kosár", "kosarazás"],
+          "points": 14
+        },
+        {
+          "id": "tanc",
+          "labelHu": "Tánc",
+          "aliasesHu": ["táncolás", "balett"],
+          "points": 14
+        },
+        {
+          "id": "kezilabda",
+          "labelHu": "Kézilabda",
+          "aliasesHu": ["kézi", "kézizés"],
+          "points": 14
+        }
+      ]
+    },
+    {
+      "id": "survey-ovoda",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, amit az óvodában csinálnak a gyerekek!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "jatszanak",
+          "labelHu": "Játszanak",
+          "aliasesHu": ["játék", "játszás"],
+          "points": 34
+        },
+        {
+          "id": "rajzolnak",
+          "labelHu": "Rajzolnak",
+          "aliasesHu": ["rajzolás", "festés", "festenek"],
+          "points": 22
+        },
+        {
+          "id": "enekelnek",
+          "labelHu": "Énekelnek",
+          "aliasesHu": ["éneklés", "dalolnak"],
+          "points": 16
+        },
+        {
+          "id": "alszanak",
+          "labelHu": "Alszanak",
+          "aliasesHu": ["alvás", "délutáni alvás"],
+          "points": 16
+        },
+        {
+          "id": "esznek",
+          "labelHu": "Esznek",
+          "aliasesHu": ["evés", "ebéd", "uzsonna"],
+          "points": 12
+        }
+      ]
+    },
+    {
+      "id": "survey-tavasz",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, ami a tavaszról jut eszedbe!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "viragok",
+          "labelHu": "Virágok",
+          "aliasesHu": ["virág", "virágzás", "nyílnak a virágok"],
+          "points": 34
+        },
+        {
+          "id": "napsutes",
+          "labelHu": "Napsütés",
+          "aliasesHu": ["nap", "meleg", "jó idő"],
+          "points": 20
+        },
+        {
+          "id": "husvet",
+          "labelHu": "Húsvét",
+          "aliasesHu": ["húsvéti nyúl", "tojásfestés"],
+          "points": 18
+        },
+        {
+          "id": "madarak",
+          "labelHu": "Madarak",
+          "aliasesHu": ["madárcsicsergés", "fecskék"],
+          "points": 16
+        },
+        {
+          "id": "eso",
+          "labelHu": "Eső",
+          "aliasesHu": ["esik", "tavaszi eső"],
+          "points": 12
+        }
+      ]
+    },
+    {
+      "id": "survey-jatekbolt",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, amit egy játékboltban lehet venni!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "baba",
+          "labelHu": "Baba",
+          "aliasesHu": ["babát", "játékbaba"],
+          "points": 26
+        },
+        {
+          "id": "kisauto",
+          "labelHu": "Kisautó",
+          "aliasesHu": ["autó", "játékautó"],
+          "points": 24
+        },
+        {
+          "id": "kirako",
+          "labelHu": "Kirakó",
+          "aliasesHu": ["puzzle", "kirakós"],
+          "points": 18
+        },
+        {
+          "id": "labda",
+          "labelHu": "Labda",
+          "aliasesHu": ["labdát"],
+          "points": 16
+        },
+        {
+          "id": "tarsasjatek",
+          "labelHu": "Társasjáték",
+          "aliasesHu": ["társas", "társasjátékot"],
+          "points": 16
+        }
+      ]
+    },
+    {
+      "id": "survey-konyha-szag",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, aminek finom illata van a konyhában!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "sutemeny",
+          "labelHu": "Sütemény",
+          "aliasesHu": ["sütemény sül", "süti", "kalács"],
+          "points": 30
+        },
+        {
+          "id": "kave",
+          "labelHu": "Kávé",
+          "aliasesHu": ["kávéfőzés", "kávét"],
+          "points": 22
+        },
+        {
+          "id": "friss-kenyer",
+          "labelHu": "Friss kenyér",
+          "aliasesHu": ["kenyér", "kenyérsütés"],
+          "points": 18
+        },
+        {
+          "id": "porkolt",
+          "labelHu": "Pörkölt",
+          "aliasesHu": ["gulyás", "leves", "húsleves"],
+          "points": 16
+        },
+        {
+          "id": "fahej",
+          "labelHu": "Fahéj",
+          "aliasesHu": ["fahéjas", "vanília"],
+          "points": 14
+        }
+      ]
+    },
+    {
+      "id": "survey-szulinap-ajandek",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, amit egy gyerek születésnapjára szoktak ajándékozni!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "jatek",
+          "labelHu": "Játék",
+          "aliasesHu": ["játékot", "legó", "építőkocka"],
+          "points": 30
+        },
+        {
+          "id": "konyv",
+          "labelHu": "Könyv",
+          "aliasesHu": ["mesekönyv", "könyvet"],
+          "points": 20
+        },
+        {
+          "id": "ruha",
+          "labelHu": "Ruha",
+          "aliasesHu": ["ruhát", "póló"],
+          "points": 16
+        },
+        {
+          "id": "plussallat",
+          "labelHu": "Plüssállat",
+          "aliasesHu": ["plüss", "maci", "plüssmaci"],
+          "points": 18
+        },
+        {
+          "id": "penz",
+          "labelHu": "Pénz",
+          "aliasesHu": ["pénzt", "utalvány"],
+          "points": 16
+        }
+      ]
+    },
+    {
+      "id": "survey-eso",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, ami esős napon jól jön!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "esernyo",
+          "labelHu": "Esernyő",
+          "aliasesHu": ["ernyő", "esernyőt"],
+          "points": 36
+        },
+        {
+          "id": "gumicsizma",
+          "labelHu": "Gumicsizma",
+          "aliasesHu": ["csizma", "gumicsizmát"],
+          "points": 26
+        },
+        {
+          "id": "esokabat",
+          "labelHu": "Esőkabát",
+          "aliasesHu": ["kabát", "esőköpeny"],
+          "points": 22
+        },
+        {
+          "id": "tarsasjatek",
+          "labelHu": "Társasjáték",
+          "aliasesHu": ["társas", "otthoni játék"],
+          "points": 10
+        },
+        {
+          "id": "forro-tea",
+          "labelHu": "Forró tea",
+          "aliasesHu": ["tea", "kakaó"],
+          "points": 6
+        }
+      ]
+    },
+    {
+      "id": "survey-tanterem",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, ami egy tanteremben van!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "tabla",
+          "labelHu": "Tábla",
+          "aliasesHu": ["táblát", "krétás tábla"],
+          "points": 32
+        },
+        {
+          "id": "pad",
+          "labelHu": "Pad",
+          "aliasesHu": ["padok", "iskolapad"],
+          "points": 26
+        },
+        {
+          "id": "szek",
+          "labelHu": "Szék",
+          "aliasesHu": ["székek"],
+          "points": 16
+        },
+        {
+          "id": "tanari-asztal",
+          "labelHu": "Tanári asztal",
+          "aliasesHu": ["katedra", "asztal"],
+          "points": 14
+        },
+        {
+          "id": "ora",
+          "labelHu": "Óra",
+          "aliasesHu": ["falióra"],
+          "points": 12
+        }
+      ]
+    },
+    {
+      "id": "survey-piros",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, ami piros!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "alma",
+          "labelHu": "Alma",
+          "aliasesHu": ["piros alma"],
+          "points": 26
+        },
+        {
+          "id": "eper",
+          "labelHu": "Eper",
+          "aliasesHu": ["földieper"],
+          "points": 22
+        },
+        {
+          "id": "paradicsom",
+          "labelHu": "Paradicsom",
+          "aliasesHu": ["paradicsomot"],
+          "points": 18
+        },
+        {
+          "id": "tuzoltoauto",
+          "labelHu": "Tűzoltóautó",
+          "aliasesHu": ["tűzoltókocsi", "tűzoltó"],
+          "points": 18
+        },
+        {
+          "id": "sziv",
+          "labelHu": "Szív",
+          "aliasesHu": ["szívecske"],
+          "points": 16
+        }
+      ]
+    },
+    {
+      "id": "survey-kemping",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, amit egy sátras táborozásra viszel!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "sator",
+          "labelHu": "Sátor",
+          "aliasesHu": ["sátrat"],
+          "points": 34
+        },
+        {
+          "id": "halozsak",
+          "labelHu": "Hálózsák",
+          "aliasesHu": ["hálózsákot"],
+          "points": 26
+        },
+        {
+          "id": "elemlampa",
+          "labelHu": "Elemlámpa",
+          "aliasesHu": ["zseblámpa", "lámpa", "fejlámpa"],
+          "points": 18
+        },
+        {
+          "id": "szunyogriaszto",
+          "labelHu": "Szúnyogriasztó",
+          "aliasesHu": ["szúnyogspray", "riasztó"],
+          "points": 12
+        },
+        {
+          "id": "bicska",
+          "labelHu": "Bicska",
+          "aliasesHu": ["zsebkés", "kés"],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "survey-hosszu-ut",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, amit egy hosszú autóúton csinálsz, hogy ne unatkozz!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "zenet-hallgatok",
+          "labelHu": "Zenét hallgatok",
+          "aliasesHu": ["zene", "zenehallgatás", "éneklés"],
+          "points": 28
+        },
+        {
+          "id": "alszom",
+          "labelHu": "Alszom",
+          "aliasesHu": ["alvás", "szundítok"],
+          "points": 22
+        },
+        {
+          "id": "telefonozom",
+          "labelHu": "Telefonozom",
+          "aliasesHu": ["telefon", "tablet", "játszom a telefonon"],
+          "points": 20
+        },
+        {
+          "id": "kinezek-az-ablakon",
+          "labelHu": "Kinézek az ablakon",
+          "aliasesHu": ["nézelődöm", "nézem a tájat"],
+          "points": 16
+        },
+        {
+          "id": "barkochba",
+          "labelHu": "Barkochba",
+          "aliasesHu": ["barkóba", "barkóbázunk", "barkochbázunk", "játszunk", "szójáték"],
+          "points": 14
+        }
+      ]
+    },
+    {
+      "id": "survey-mozi",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, amit moziban szoktak enni vagy inni!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "pattogatott-kukorica",
+          "labelHu": "Pattogatott kukorica",
+          "aliasesHu": ["popcorn", "pattogatott"],
+          "points": 44
+        },
+        {
+          "id": "udito",
+          "labelHu": "Üdítő",
+          "aliasesHu": ["kóla", "üdítőt", "innivaló"],
+          "points": 24
+        },
+        {
+          "id": "nachos",
+          "labelHu": "Nachos",
+          "aliasesHu": ["nacho", "tortilla chips"],
+          "points": 14
+        },
+        {
+          "id": "csoki",
+          "labelHu": "Csoki",
+          "aliasesHu": ["csokoládé", "csokit"],
+          "points": 10
+        },
+        {
+          "id": "gumicukor",
+          "labelHu": "Gumicukor",
+          "aliasesHu": ["gumicukrot", "cukorka"],
+          "points": 8
+        }
+      ]
+    },
+    {
+      "id": "survey-ejszaka-hangok",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, ami éjjel felébreszthet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "vihar",
+          "labelHu": "Vihar",
+          "aliasesHu": ["mennydörgés", "dörgés", "villámlás"],
+          "points": 26
+        },
+        {
+          "id": "horkolas",
+          "labelHu": "Horkolás",
+          "aliasesHu": ["horkol", "valaki horkol"],
+          "points": 22
+        },
+        {
+          "id": "rossz-alom",
+          "labelHu": "Rossz álom",
+          "aliasesHu": ["álom", "lidércnyomás"],
+          "points": 20
+        },
+        {
+          "id": "kutyaugatas",
+          "labelHu": "Kutyaugatás",
+          "aliasesHu": ["ugatás", "kutya"],
+          "points": 18
+        },
+        {
+          "id": "szomjusag",
+          "labelHu": "Szomjúság",
+          "aliasesHu": ["szomjas vagyok", "pisilni kell", "mosdó"],
+          "points": 14
+        }
+      ]
+    },
+    {
+      "id": "survey-huto-hiany",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, ami gyakran elfogy otthon, és venni kell!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "tej",
+          "labelHu": "Tej",
+          "aliasesHu": ["tejet"],
+          "points": 32
+        },
+        {
+          "id": "kenyer",
+          "labelHu": "Kenyér",
+          "aliasesHu": ["kenyeret"],
+          "points": 26
+        },
+        {
+          "id": "vecepapir",
+          "labelHu": "Vécépapír",
+          "aliasesHu": ["wc-papír", "toalettpapír"],
+          "points": 18
+        },
+        {
+          "id": "tojas",
+          "labelHu": "Tojás",
+          "aliasesHu": ["tojást"],
+          "points": 14
+        },
+        {
+          "id": "kave",
+          "labelHu": "Kávé",
+          "aliasesHu": ["kávét"],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "survey-nagyi-mondas",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, amit a nagyszülők gyakran mondanak az unokáknak!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "egyel-meg",
+          "labelHu": "Egyél még",
+          "aliasesHu": ["egyél", "egyél még egy kicsit", "nem ettél semmit"],
+          "points": 32
+        },
+        {
+          "id": "oltozz-fel-melegen",
+          "labelHu": "Öltözz fel melegen",
+          "aliasesHu": ["vegyél sapkát", "meg fogsz fázni"],
+          "points": 22
+        },
+        {
+          "id": "de-megnottel",
+          "labelHu": "De megnőttél",
+          "aliasesHu": ["megnőttél", "mekkorát nőttél"],
+          "points": 20
+        },
+        {
+          "id": "az-en-idomben",
+          "labelHu": "Az én időmben",
+          "aliasesHu": ["bezzeg az én időmben", "régen"],
+          "points": 16
+        },
+        {
+          "id": "vigyazz-magadra",
+          "labelHu": "Vigyázz magadra",
+          "aliasesHu": ["vigyázz", "légy jó"],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "survey-lakas-hely",
+      "gameId": "survey",
+      "promptHu": "Mondj egy helyet otthon, ahová a dolgok el szoktak tűnni!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "kanape-alatt",
+          "labelHu": "Kanapé alatt",
+          "aliasesHu": ["kanapé", "kanapé párnái közé", "heverő"],
+          "points": 30
+        },
+        {
+          "id": "agy-alatt",
+          "labelHu": "Ágy alatt",
+          "aliasesHu": ["ágy", "ágy alá"],
+          "points": 24
+        },
+        {
+          "id": "fiok",
+          "labelHu": "Fiók",
+          "aliasesHu": ["fiókban", "kacatos fiók"],
+          "points": 20
+        },
+        {
+          "id": "mosogep",
+          "labelHu": "Mosógép",
+          "aliasesHu": ["mosógépben", "zokni a mosógépben"],
+          "points": 14
+        },
+        {
+          "id": "taska",
+          "labelHu": "Táska",
+          "aliasesHu": ["táskában", "zsebben"],
+          "points": 12
+        }
+      ]
+    },
+    {
+      "id": "survey-kertben",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, ami egy kertben nő!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "fu",
+          "labelHu": "Fű",
+          "aliasesHu": ["pázsit", "gyep"],
+          "points": 26
+        },
+        {
+          "id": "virag",
+          "labelHu": "Virág",
+          "aliasesHu": ["virágok", "rózsa"],
+          "points": 24
+        },
+        {
+          "id": "paradicsom",
+          "labelHu": "Paradicsom",
+          "aliasesHu": ["paradicsomot"],
+          "points": 18
+        },
+        {
+          "id": "gyumolcsfa",
+          "labelHu": "Gyümölcsfa",
+          "aliasesHu": ["almafa", "fa", "cseresznyefa"],
+          "points": 18
+        },
+        {
+          "id": "gaz",
+          "labelHu": "Gaz",
+          "aliasesHu": ["gyom", "gyomnövény"],
+          "points": 14
+        }
+      ]
+    },
+    {
+      "id": "survey-tanar-mondas",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, amit a tanár gyakran mond az órán!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "csend-legyen",
+          "labelHu": "Csend legyen",
+          "aliasesHu": ["csend", "csendet kérek", "pszt"],
+          "points": 32
+        },
+        {
+          "id": "nyissatok-ki-a-konyvet",
+          "labelHu": "Nyissátok ki a könyvet",
+          "aliasesHu": ["nyissátok ki", "könyvet elő"],
+          "points": 22
+        },
+        {
+          "id": "ez-lesz-a-hazi-feladat",
+          "labelHu": "Ez lesz a házi feladat",
+          "aliasesHu": ["házi feladat", "lecke"],
+          "points": 18
+        },
+        {
+          "id": "figyeljetek",
+          "labelHu": "Figyeljetek",
+          "aliasesHu": ["figyelj", "figyelem"],
+          "points": 16
+        },
+        {
+          "id": "ki-felel",
+          "labelHu": "Ki felel?",
+          "aliasesHu": ["felelés", "ki jön felelni"],
+          "points": 12
+        }
+      ]
+    },
+    {
+      "id": "survey-szuperero",
+      "gameId": "survey",
+      "promptHu": "Mondj egy szupererőt, amit szívesen birtokolnál!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "repules",
+          "labelHu": "Repülés",
+          "aliasesHu": ["repülni", "tudnék repülni"],
+          "points": 34
+        },
+        {
+          "id": "lathatatlansag",
+          "labelHu": "Láthatatlanság",
+          "aliasesHu": ["láthatatlan", "láthatatlanná válni"],
+          "points": 24
+        },
+        {
+          "id": "idoutazas",
+          "labelHu": "Időutazás",
+          "aliasesHu": ["időgép", "időt megállítani"],
+          "points": 16
+        },
+        {
+          "id": "gondolatolvasas",
+          "labelHu": "Gondolatolvasás",
+          "aliasesHu": ["gondolatolvasó", "olvasni a gondolatokban"],
+          "points": 14
+        },
+        {
+          "id": "teleportalas",
+          "labelHu": "Teleportálás",
+          "aliasesHu": ["teleport", "teleportálni"],
+          "points": 12
+        }
+      ]
+    },
+    {
+      "id": "survey-hamar-elromlik",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, ami otthon gyakran elromlik!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "villanykorte",
+          "labelHu": "Villanykörte",
+          "aliasesHu": ["izzó", "égő", "lámpa"],
+          "points": 28
+        },
+        {
+          "id": "csap",
+          "labelHu": "Csap",
+          "aliasesHu": ["csöpögő csap", "vízcsap"],
+          "points": 20
+        },
+        {
+          "id": "taviranyito",
+          "labelHu": "Távirányító",
+          "aliasesHu": ["távkapcsoló", "elem a távirányítóban"],
+          "points": 18
+        },
+        {
+          "id": "mosogep",
+          "labelHu": "Mosógép",
+          "aliasesHu": ["mosógépet"],
+          "points": 18
+        },
+        {
+          "id": "internet",
+          "labelHu": "Internet",
+          "aliasesHu": ["wifi", "router"],
+          "points": 16
+        }
+      ]
+    },
+    {
+      "id": "survey-takaritas",
+      "gameId": "survey",
+      "promptHu": "Mondj egy házimunkát, amit senki sem szeret csinálni!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "vasalas",
+          "labelHu": "Vasalás",
+          "aliasesHu": ["vasalni"],
+          "points": 28
+        },
+        {
+          "id": "mosogatas",
+          "labelHu": "Mosogatás",
+          "aliasesHu": ["mosogatni", "edények"],
+          "points": 26
+        },
+        {
+          "id": "vecepucolas",
+          "labelHu": "Vécépucolás",
+          "aliasesHu": ["wc-pucolás", "vécé takarítás"],
+          "points": 20
+        },
+        {
+          "id": "ablakpucolas",
+          "labelHu": "Ablakpucolás",
+          "aliasesHu": ["ablaktisztítás", "ablakmosás"],
+          "points": 14
+        },
+        {
+          "id": "porszivozas",
+          "labelHu": "Porszívózás",
+          "aliasesHu": ["porszívó", "porszívózni"],
+          "points": 12
+        }
+      ]
+    },
+    {
+      "id": "survey-bolt-sorban",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, amit a bolti pénztár mellől szoktak az utolsó pillanatban levenni!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "ragogumi",
+          "labelHu": "Rágógumi",
+          "aliasesHu": ["rágó"],
+          "points": 30
+        },
+        {
+          "id": "csoki",
+          "labelHu": "Csoki",
+          "aliasesHu": ["csokoládé", "csokiszelet"],
+          "points": 28
+        },
+        {
+          "id": "cukorka",
+          "labelHu": "Cukorka",
+          "aliasesHu": ["cukor", "nyalóka"],
+          "points": 18
+        },
+        {
+          "id": "elem",
+          "labelHu": "Elem",
+          "aliasesHu": ["elemek", "akkumulátor"],
+          "points": 12
+        },
+        {
+          "id": "udito",
+          "labelHu": "Üdítő",
+          "aliasesHu": ["ital", "ásványvíz"],
+          "points": 12
+        }
+      ]
+    },
+    {
+      "id": "survey-lagzi",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, ami egy lakodalomban biztosan van!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "menyasszony",
+          "labelHu": "Menyasszony",
+          "aliasesHu": ["ara", "menyasszonyi ruha"],
+          "points": 26
+        },
+        {
+          "id": "torta",
+          "labelHu": "Torta",
+          "aliasesHu": ["esküvői torta", "lakodalmi torta"],
+          "points": 22
+        },
+        {
+          "id": "tanc",
+          "labelHu": "Tánc",
+          "aliasesHu": ["táncolás", "menyasszonytánc"],
+          "points": 20
+        },
+        {
+          "id": "zene",
+          "labelHu": "Zene",
+          "aliasesHu": ["zenekar", "dj"],
+          "points": 18
+        },
+        {
+          "id": "gyuru",
+          "labelHu": "Gyűrű",
+          "aliasesHu": ["jegygyűrű", "karikagyűrű"],
+          "points": 14
+        }
+      ]
+    },
+    {
+      "id": "survey-vizparton",
+      "gameId": "survey",
+      "promptHu": "Mondj egy állatot, amelyet egy tó partján láthatsz!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "kacsa",
+          "labelHu": "Kacsa",
+          "aliasesHu": ["kacsát", "vadkacsa"],
+          "points": 34
+        },
+        {
+          "id": "beka",
+          "labelHu": "Béka",
+          "aliasesHu": ["békát"],
+          "points": 22
+        },
+        {
+          "id": "hattyu",
+          "labelHu": "Hattyú",
+          "aliasesHu": ["hattyút"],
+          "points": 18
+        },
+        {
+          "id": "hal",
+          "labelHu": "Hal",
+          "aliasesHu": ["halak", "ponty"],
+          "points": 14
+        },
+        {
+          "id": "szunyog",
+          "labelHu": "Szúnyog",
+          "aliasesHu": ["szúnyogok"],
+          "points": 12
+        }
+      ]
+    },
+    {
+      "id": "survey-pinceben",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, amit egy pincében vagy kamrában tárolnak!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "befott",
+          "labelHu": "Befőtt",
+          "aliasesHu": ["befőttes üveg", "lekvár", "savanyúság"],
+          "points": 30
+        },
+        {
+          "id": "krumpli",
+          "labelHu": "Krumpli",
+          "aliasesHu": ["burgonya"],
+          "points": 24
+        },
+        {
+          "id": "bor",
+          "labelHu": "Bor",
+          "aliasesHu": ["borosüveg"],
+          "points": 18
+        },
+        {
+          "id": "szerszamok",
+          "labelHu": "Szerszámok",
+          "aliasesHu": ["szerszám", "barkácsszerszám"],
+          "points": 16
+        },
+        {
+          "id": "kerekpar",
+          "labelHu": "Kerékpár",
+          "aliasesHu": ["bicikli", "bicaj"],
+          "points": 12
+        }
+      ]
+    },
+    {
+      "id": "survey-ejjeli-szekreny",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, ami egy éjjeliszekrényen szokott lenni!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "lampa",
+          "labelHu": "Lámpa",
+          "aliasesHu": ["olvasólámpa", "éjjeli lámpa"],
+          "points": 30
+        },
+        {
+          "id": "telefon",
+          "labelHu": "Telefon",
+          "aliasesHu": ["mobil", "töltő"],
+          "points": 24
+        },
+        {
+          "id": "konyv",
+          "labelHu": "Könyv",
+          "aliasesHu": ["könyvet", "újság"],
+          "points": 20
+        },
+        {
+          "id": "ebresztoora",
+          "labelHu": "Ébresztőóra",
+          "aliasesHu": ["óra", "vekker"],
+          "points": 16
+        },
+        {
+          "id": "pohar-viz",
+          "labelHu": "Pohár víz",
+          "aliasesHu": ["víz", "pohár"],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "survey-tuzijatek",
+      "gameId": "survey",
+      "promptHu": "Mondj egy ünnepet vagy alkalmat, amikor tűzijátékot látni!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "szilveszter",
+          "labelHu": "Szilveszter",
+          "aliasesHu": ["újév", "szilveszter éjjel"],
+          "points": 44
+        },
+        {
+          "id": "augusztus-20",
+          "labelHu": "Augusztus 20.",
+          "aliasesHu": ["augusztus huszadika", "államalapítás ünnepe", "szent istván nap"],
+          "points": 34
+        },
+        {
+          "id": "eskuvo",
+          "labelHu": "Esküvő",
+          "aliasesHu": ["lakodalom"],
+          "points": 10
+        },
+        {
+          "id": "fesztival",
+          "labelHu": "Fesztivál",
+          "aliasesHu": ["városnap", "búcsú"],
+          "points": 6
+        },
+        {
+          "id": "szuletesnap",
+          "labelHu": "Születésnap",
+          "aliasesHu": ["szülinap"],
+          "points": 6
+        }
+      ]
+    },
+    {
+      "id": "survey-autoban",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, amit egy autó kesztyűtartójában találni!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "forgalmi-engedely",
+          "labelHu": "Forgalmi engedély",
+          "aliasesHu": ["forgalmi", "papírok", "iratok"],
+          "points": 26
+        },
+        {
+          "id": "napszemuveg",
+          "labelHu": "Napszemüveg",
+          "aliasesHu": ["szemüveg"],
+          "points": 22
+        },
+        {
+          "id": "zsebkendo",
+          "labelHu": "Zsebkendő",
+          "aliasesHu": ["papírzsebkendő"],
+          "points": 18
+        },
+        {
+          "id": "terkep",
+          "labelHu": "Térkép",
+          "aliasesHu": ["autóatlasz"],
+          "points": 18
+        },
+        {
+          "id": "toll",
+          "labelHu": "Toll",
+          "aliasesHu": ["golyóstoll", "ceruza"],
+          "points": 16
+        }
+      ]
+    },
+    {
+      "id": "survey-ugyetlen",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, amit a legtöbben legalább egyszer leejtettek és eltörtek!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "telefon",
+          "labelHu": "Telefon",
+          "aliasesHu": ["mobil", "telefont"],
+          "points": 30
+        },
+        {
+          "id": "pohar",
+          "labelHu": "Pohár",
+          "aliasesHu": ["üvegpohár", "poharat"],
+          "points": 28
+        },
+        {
+          "id": "tanyer",
+          "labelHu": "Tányér",
+          "aliasesHu": ["tányért"],
+          "points": 20
+        },
+        {
+          "id": "bogre",
+          "labelHu": "Bögre",
+          "aliasesHu": ["csésze", "bögrét"],
+          "points": 12
+        },
+        {
+          "id": "tojas",
+          "labelHu": "Tojás",
+          "aliasesHu": ["tojást"],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "survey-zseb",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, ami egy kisgyerek zsebében előkerülhet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "kavics",
+          "labelHu": "Kavics",
+          "aliasesHu": ["kő", "kövek"],
+          "points": 28
+        },
+        {
+          "id": "cukorka",
+          "labelHu": "Cukorka",
+          "aliasesHu": ["cukor", "nyalóka"],
+          "points": 22
+        },
+        {
+          "id": "zsebkendo",
+          "labelHu": "Zsebkendő",
+          "aliasesHu": ["papírzsebkendő"],
+          "points": 18
+        },
+        {
+          "id": "gesztenye",
+          "labelHu": "Gesztenye",
+          "aliasesHu": ["makk", "termés"],
+          "points": 16
+        },
+        {
+          "id": "kisauto",
+          "labelHu": "Kisautó",
+          "aliasesHu": ["játék", "matchbox"],
+          "points": 16
+        }
+      ]
+    },
+    {
+      "id": "survey-kiralyi",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, ami egy királynak vagy királynőnek van a mesékben!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "korona",
+          "labelHu": "Korona",
+          "aliasesHu": ["koronát"],
+          "points": 36
+        },
+        {
+          "id": "tron",
+          "labelHu": "Trón",
+          "aliasesHu": ["trónus", "trónszék"],
+          "points": 22
+        },
+        {
+          "id": "kastely",
+          "labelHu": "Kastély",
+          "aliasesHu": ["palota", "vár"],
+          "points": 18
+        },
+        {
+          "id": "jogar",
+          "labelHu": "Jogar",
+          "aliasesHu": ["jogart", "pálca"],
+          "points": 12
+        },
+        {
+          "id": "palast",
+          "labelHu": "Palást",
+          "aliasesHu": ["köpeny", "bíborpalást"],
+          "points": 12
+        }
+      ]
+    },
+    {
+      "id": "survey-indulas-elott",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, amit indulás előtt keresni szoktak otthon!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "kulcs",
+          "labelHu": "Kulcs",
+          "aliasesHu": ["kulcsok", "lakáskulcs", "autókulcs"],
+          "points": 36
+        },
+        {
+          "id": "telefon",
+          "labelHu": "Telefon",
+          "aliasesHu": ["mobil", "mobiltelefon"],
+          "points": 24
+        },
+        {
+          "id": "szemuveg",
+          "labelHu": "Szemüveg",
+          "aliasesHu": ["napszemüveg"],
+          "points": 14
+        },
+        {
+          "id": "penztarca",
+          "labelHu": "Pénztárca",
+          "aliasesHu": ["tárca", "buksza"],
+          "points": 14
+        },
+        {
+          "id": "cipo",
+          "labelHu": "Cipő",
+          "aliasesHu": ["cipőt", "másik cipő"],
+          "points": 12
+        }
+      ]
+    },
+    {
+      "id": "survey-hetfo",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, amiért sokan nem szeretik a hétfőt!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "koran-kell-kelni",
+          "labelHu": "Korán kell kelni",
+          "aliasesHu": ["korai kelés", "ébresztő"],
+          "points": 34
+        },
+        {
+          "id": "munka",
+          "labelHu": "Munka",
+          "aliasesHu": ["dolgozni kell", "munkába menni"],
+          "points": 26
+        },
+        {
+          "id": "iskola",
+          "labelHu": "Iskola",
+          "aliasesHu": ["suli", "iskolába menni"],
+          "points": 20
+        },
+        {
+          "id": "vege-a-hetvegenek",
+          "labelHu": "Vége a hétvégének",
+          "aliasesHu": ["véget ért a hétvége", "hétvége vége"],
+          "points": 12
+        },
+        {
+          "id": "dugo",
+          "labelHu": "Dugó",
+          "aliasesHu": ["forgalom", "közlekedési dugó"],
+          "points": 8
+        }
+      ]
+    },
+    {
+      "id": "survey-kesik",
+      "gameId": "survey",
+      "promptHu": "Mondj egy kifogást, amit az mond, aki elkésett!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "dugo-volt",
+          "labelHu": "Dugó volt",
+          "aliasesHu": ["dugó", "forgalom", "nagy volt a forgalom"],
+          "points": 34
+        },
+        {
+          "id": "kesett-a-busz",
+          "labelHu": "Késett a busz",
+          "aliasesHu": ["busz", "késett a vonat", "nem jött a busz"],
+          "points": 26
+        },
+        {
+          "id": "elaludtam",
+          "labelHu": "Elaludtam",
+          "aliasesHu": ["nem szólt az ébresztő", "nem szólt a vekker"],
+          "points": 22
+        },
+        {
+          "id": "nem-talaltam-a-kulcsot",
+          "labelHu": "Nem találtam a kulcsot",
+          "aliasesHu": ["kulcs", "elhagytam a kulcsom"],
+          "points": 10
+        },
+        {
+          "id": "defekt",
+          "labelHu": "Defekt",
+          "aliasesHu": ["lerobbant az autó", "elromlott az autó"],
+          "points": 8
+        }
+      ]
+    },
+    {
+      "id": "survey-sziget",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, amit egy lakatlan szigetre vinnél!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "kes",
+          "labelHu": "Kés",
+          "aliasesHu": ["bicska", "zsebkés"],
+          "points": 26
+        },
+        {
+          "id": "viz",
+          "labelHu": "Víz",
+          "aliasesHu": ["ivóvíz", "vizet"],
+          "points": 22
+        },
+        {
+          "id": "gyufa",
+          "labelHu": "Gyufa",
+          "aliasesHu": ["öngyújtó", "tűzgyújtó"],
+          "points": 18
+        },
+        {
+          "id": "konyv",
+          "labelHu": "Könyv",
+          "aliasesHu": ["könyvet"],
+          "points": 14
+        },
+        {
+          "id": "telefon",
+          "labelHu": "Telefon",
+          "aliasesHu": ["mobil"],
+          "points": 12
+        },
+        {
+          "id": "sator",
+          "labelHu": "Sátor",
+          "aliasesHu": ["sátrat"],
+          "points": 8
+        }
+      ]
+    },
+    {
+      "id": "survey-konyhai-baleset",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, ami a konyhában szokott odaégni vagy kifutni!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "tej",
+          "labelHu": "Tej",
+          "aliasesHu": ["kifutott a tej", "tejet"],
+          "points": 30
+        },
+        {
+          "id": "piritos",
+          "labelHu": "Pirítós",
+          "aliasesHu": ["kenyér", "pirítóst"],
+          "points": 24
+        },
+        {
+          "id": "palacsinta",
+          "labelHu": "Palacsinta",
+          "aliasesHu": ["palacsintát"],
+          "points": 18
+        },
+        {
+          "id": "rizs",
+          "labelHu": "Rizs",
+          "aliasesHu": ["rizst"],
+          "points": 16
+        },
+        {
+          "id": "hagyma",
+          "labelHu": "Hagyma",
+          "aliasesHu": ["pirított hagyma"],
+          "points": 12
+        }
+      ]
+    },
+    {
+      "id": "survey-regi-tevemusor",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, ami a régi tévékben vagy tévézéskor gyakori volt, de ma már nem!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "antenna",
+          "labelHu": "Antenna",
+          "aliasesHu": ["szobaantenna", "antennát igazítani"],
+          "points": 30
+        },
+        {
+          "id": "adasszunet",
+          "labelHu": "Adásszünet",
+          "aliasesHu": ["nem volt adás", "monoszkóp", "hangyafoci"],
+          "points": 22
+        },
+        {
+          "id": "keves-csatorna",
+          "labelHu": "Kevés csatorna",
+          "aliasesHu": ["két csatorna", "csak két adó"],
+          "points": 20
+        },
+        {
+          "id": "kepcso",
+          "labelHu": "Képcső",
+          "aliasesHu": ["nagy dobozos tévé", "vastag tévé"],
+          "points": 14
+        },
+        {
+          "id": "taviranyito-nelkul",
+          "labelHu": "Távirányító nélkül",
+          "aliasesHu": ["fel kellett állni", "nem volt távirányító"],
+          "points": 14
+        }
+      ]
+    },
+    {
+      "id": "survey-hivatal",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, amit egy hivatali ügyintézésnél utálnak az emberek!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "sorban-allas",
+          "labelHu": "Sorban állás",
+          "aliasesHu": ["várakozás", "sor", "sokat kell várni"],
+          "points": 36
+        },
+        {
+          "id": "papirmunka",
+          "labelHu": "Papírmunka",
+          "aliasesHu": ["nyomtatvány", "űrlap", "kitölteni"],
+          "points": 22
+        },
+        {
+          "id": "rossz-nyitvatartas",
+          "labelHu": "Rossz nyitvatartás",
+          "aliasesHu": ["zárva van", "nyitvatartás"],
+          "points": 16
+        },
+        {
+          "id": "hianyzo-irat",
+          "labelHu": "Hiányzó irat",
+          "aliasesHu": ["nem hoztam el a papírt", "hiányzó papír"],
+          "points": 14
+        },
+        {
+          "id": "lassu-rendszer",
+          "labelHu": "Lassú rendszer",
+          "aliasesHu": ["leállt a rendszer", "lassú gép"],
+          "points": 12
+        }
+      ]
+    },
+    {
+      "id": "survey-nyaralas-elfelejt",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, amit nyaraláskor sokan otthon felejtenek!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "tolto",
+          "labelHu": "Töltő",
+          "aliasesHu": ["telefontöltő", "töltőt"],
+          "points": 30
+        },
+        {
+          "id": "fogkefe",
+          "labelHu": "Fogkefe",
+          "aliasesHu": ["fogkefét", "fogkrém"],
+          "points": 22
+        },
+        {
+          "id": "naptej",
+          "labelHu": "Naptej",
+          "aliasesHu": ["naptejet", "naptéj", "naptejjel"],
+          "points": 18
+        },
+        {
+          "id": "furdoruha",
+          "labelHu": "Fürdőruha",
+          "aliasesHu": ["fürdőnadrág", "bikini"],
+          "points": 16
+        },
+        {
+          "id": "utlevel",
+          "labelHu": "Útlevél",
+          "aliasesHu": ["személyi", "igazolvány"],
+          "points": 14
+        }
+      ]
+    },
+    {
+      "id": "survey-csalad-vita",
+      "gameId": "survey",
+      "promptHu": "Mondj valamit, amin egy családban gyakran vitatkoznak!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "dataKind": "curated",
+      "answers": [
+        {
+          "id": "taviranyito",
+          "labelHu": "Távirányító",
+          "aliasesHu": ["mit nézzünk", "tévé"],
+          "points": 26
+        },
+        {
+          "id": "hazimunka",
+          "labelHu": "Házimunka",
+          "aliasesHu": ["ki mosogat", "takarítás"],
+          "points": 24
+        },
+        {
+          "id": "homerseklet",
+          "labelHu": "Hőmérséklet",
+          "aliasesHu": ["fűtés", "ablaknyitás", "hideg van"],
+          "points": 18
+        },
+        {
+          "id": "vacsora",
+          "labelHu": "Vacsora",
+          "aliasesHu": ["mit együnk", "mi legyen a vacsora"],
+          "points": 16
+        },
+        {
+          "id": "kepernyoido",
+          "labelHu": "Képernyőidő",
+          "aliasesHu": ["telefon", "számítógép", "játék a telefonon"],
+          "points": 16
+        }
       ]
     }
   ],

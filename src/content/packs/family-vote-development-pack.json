@@ -65,6 +65,483 @@
       "tags": ["development"],
       "scenarioHu": "Ki menne ki elsőként táncolni egy családi lagziban?",
       "followUpHu": "Melyik dalra perdülne táncra?"
+    },
+    {
+      "id": "vote-komoly-arc",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki bírná a legtovább komoly arccal, ha mindenki más nevetteti?",
+      "followUpHu": "Próbálja is ki most, tíz másodpercig!"
+    },
+    {
+      "id": "vote-kirandulas",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki szervezné meg a legjobb családi kirándulást?",
+      "followUpHu": "Hová vinné a családot, és mi lenne a program?"
+    },
+    {
+      "id": "vote-kepernyo-nelkul",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki bírná ki a legtovább egy hétvégét képernyő nélkül?",
+      "followUpHu": "Mivel töltené a szabad délutánt?"
+    },
+    {
+      "id": "vote-robot",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki tudna a legjobban beszélgetni egy robottal?",
+      "followUpHu": "Mit kérdezne tőle elsőként?"
+    },
+    {
+      "id": "vote-szuperhos",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki lenne a legjobb szuperhős a családban?",
+      "followUpHu": "Mi lenne a szuperereje és a neve?"
+    },
+    {
+      "id": "vote-sutemeny",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki enné meg titokban az utolsó szelet süteményt?",
+      "followUpHu": "Hová dugná el a morzsákat?"
+    },
+    {
+      "id": "vote-allatnyelv",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki értené meg legelőször az állatok nyelvét?",
+      "followUpHu": "Melyik állattal beszélgetne először?"
+    },
+    {
+      "id": "vote-hoember",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki építené a legnagyobb hóembert?",
+      "followUpHu": "Mit adna a hóember kezébe?"
+    },
+    {
+      "id": "vote-viccmesel",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki tudja a legjobb vicceket mesélni?",
+      "followUpHu": "Mondjon el most rögtön egyet!"
+    },
+    {
+      "id": "vote-erdei-kunyho",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki építené a legjobb kunyhót az erdőben?",
+      "followUpHu": "Mi lenne benne a legfontosabb dolog?"
+    },
+    {
+      "id": "vote-allatkert",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki lenne a legjobb állatkerti gondozó?",
+      "followUpHu": "Melyik állatot gondozná a legszívesebben?"
+    },
+    {
+      "id": "vote-karaoke",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki énekelne a leghangosabban egy karaoke-esten?",
+      "followUpHu": "Melyik dalt választaná?"
+    },
+    {
+      "id": "vote-kincskereses",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki rejtené el a legjobban a húsvéti tojásokat?",
+      "followUpHu": "Hol lenne a legravaszabb rejtekhely?"
+    },
+    {
+      "id": "vote-szakacs",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki lenne a legjobb szakács egy főzőversenyen?",
+      "followUpHu": "Mi lenne a győztes étel?"
+    },
+    {
+      "id": "vote-urhajos",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki repülne el elsőként a Holdra, ha lehetne?",
+      "followUpHu": "Mit vinne magával emlékbe?"
+    },
+    {
+      "id": "vote-kertesz",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki lenne a család legjobb kertésze?",
+      "followUpHu": "Mit ültetne el először?"
+    },
+    {
+      "id": "vote-bujocska",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki nyerne bújócskában?",
+      "followUpHu": "Hová bújna el a lakásban?"
+    },
+    {
+      "id": "vote-cirkusz",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki lenne a legjobb bohóc a cirkuszban?",
+      "followUpHu": "Mutassa meg a legviccesebb arcát!"
+    },
+    {
+      "id": "vote-tancverseny",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki nyerne egy táncversenyt?",
+      "followUpHu": "Mutasson be egy táncmozdulatot!"
+    },
+    {
+      "id": "vote-sarkany",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki szelídítene meg egy sárkányt?",
+      "followUpHu": "Milyen nevet adna neki?"
+    },
+    {
+      "id": "vote-palacsinta-dobas",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki tudná a legmagasabbra feldobni a palacsintát úgy, hogy vissza is kapja?",
+      "followUpHu": "Hányszor sikerülne egymás után?"
+    },
+    {
+      "id": "vote-egyszarvu",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Kinek lenne a legszebb egyszarvú lova a mesében?",
+      "followUpHu": "Milyen színű lenne a sörénye?"
+    },
+    {
+      "id": "vote-rendrakas",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki rakna rendet a leggyorsabban a gyerekszobában?",
+      "followUpHu": "Hová kerülne minden játék?"
+    },
+    {
+      "id": "vote-pizsamaparti",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki maradna fenn a legtovább egy pizsamapartin?",
+      "followUpHu": "Mivel tartaná ébren magát?"
+    },
+    {
+      "id": "vote-nyomozo",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "scenarioHu": "Ki lenne a legjobb nyomozó, ha eltűnne a tévé távirányítója?",
+      "followUpHu": "Hol keresné először?"
+    },
+    {
+      "id": "vote-kapitany",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki lenne a legjobb csapatkapitány egy focimeccsen?",
+      "followUpHu": "Milyen biztató mondattal indítaná a meccset?"
+    },
+    {
+      "id": "vote-ebresztoora",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki aludna át legkönnyebben egy ébresztőórát?",
+      "followUpHu": "Hány ébresztő kellene neki?"
+    },
+    {
+      "id": "vote-tortenetmeseles",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki mesélné a legizgalmasabban egy nyaralás történetét?",
+      "followUpHu": "Melyik nyaralásról mesélne?"
+    },
+    {
+      "id": "vote-bevasarlas",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki venne a boltban a legtöbb dolgot, ami nem volt a listán?",
+      "followUpHu": "Mi lenne a legfurcsább dolog a kosárban?"
+    },
+    {
+      "id": "vote-zene-dj",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki lenne a legjobb DJ egy családi bulin?",
+      "followUpHu": "Melyik dallal indítaná a bulit?"
+    },
+    {
+      "id": "vote-rejtveny",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki fejtené meg leggyorsabban a keresztrejtvényt?",
+      "followUpHu": "Melyik szónál akadna el?"
+    },
+    {
+      "id": "vote-tanar",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki lenne a legjobb tanár egy napra az iskolában?",
+      "followUpHu": "Milyen tantárgyat tanítana?"
+    },
+    {
+      "id": "vote-muzeum",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki nézné meg a legtöbb kiállítási tárgyat egy múzeumban?",
+      "followUpHu": "Melyik teremben töltené a legtöbb időt?"
+    },
+    {
+      "id": "vote-lakatlan-sziget",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki boldogulna a legjobban egy lakatlan szigeten?",
+      "followUpHu": "Mi lenne az első dolga?"
+    },
+    {
+      "id": "vote-hirado",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki lenne a legjobb híradós bemondó?",
+      "followUpHu": "Mondja be a mai nap legfontosabb családi hírét!"
+    },
+    {
+      "id": "vote-divat",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki lenne a legjobb divattervező?",
+      "followUpHu": "Milyen ruhát tervezne a következő ünnepre?"
+    },
+    {
+      "id": "vote-tura",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki bírná a leghosszabb gyalogtúrát panaszkodás nélkül?",
+      "followUpHu": "Mit vinne a hátizsákjában?"
+    },
+    {
+      "id": "vote-feltalalo",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki találna fel valami igazán hasznosat?",
+      "followUpHu": "Mi lenne a találmány?"
+    },
+    {
+      "id": "vote-csendes-jatek",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki bírná a legtovább szó nélkül?",
+      "followUpHu": "Mi lenne az első szava utána?"
+    },
+    {
+      "id": "vote-meglepetes",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki szervezné meg a legjobb meglepetésbulit úgy, hogy senki se tudja meg előre?",
+      "followUpHu": "Ki lenne az ünnepelt?"
+    },
+    {
+      "id": "vote-fotos",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki készítené a legszebb családi fényképet?",
+      "followUpHu": "Hol készülne a kép?"
+    },
+    {
+      "id": "vote-penzugy",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki gyűjtené össze a legtöbb pénzt a malacperselyben?",
+      "followUpHu": "Mire költené?"
+    },
+    {
+      "id": "vote-ido-utazas",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki érezné magát a legjobban, ha visszautazhatna a lovagkorba?",
+      "followUpHu": "Lovag, király vagy udvari bolond lenne?"
+    },
+    {
+      "id": "vote-kisallat",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki gondozna egy kiskutyát a legodaadóbban?",
+      "followUpHu": "Mit tanítana meg neki először?"
+    },
+    {
+      "id": "vote-nyelvtoro",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki mondaná el hibátlanul háromszor egymás után a nyelvtörőt?",
+      "followUpHu": "Próbálja ki: „Mit sütsz, kis szűcs?”"
+    },
+    {
+      "id": "vote-tuzoltosag",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki őrizné meg a legjobban a nyugalmát vészhelyzetben?",
+      "followUpHu": "Mi a legfontosabb szabály szerinte?"
+    },
+    {
+      "id": "vote-kirandulas-eltevedes",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "scenarioHu": "Ki tévedne el leghamarabb egy idegen városban?",
+      "followUpHu": "Kitől kérdezne útbaigazítást?"
+    },
+    {
+      "id": "vote-szonok",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "scenarioHu": "Ki mondaná a legszebb pohárköszöntőt egy családi ünnepen?",
+      "followUpHu": "Mondjon most egy rövidet!"
+    },
+    {
+      "id": "vote-titoktartas",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "scenarioHu": "Ki tudna a legjobban titkot tartani?",
+      "followUpHu": "Melyik titkot őrizte a legtovább?"
+    },
+    {
+      "id": "vote-tanacsado",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "scenarioHu": "Kihez fordulnátok elsőként, ha nagy döntést kell hozni?",
+      "followUpHu": "Mi volt az eddigi legjobb tanácsa?"
+    },
+    {
+      "id": "vote-utazas-szervezo",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "scenarioHu": "Ki tervezné meg a legjobb körutazást a világ körül?",
+      "followUpHu": "Melyik országba menne először?"
+    },
+    {
+      "id": "vote-emlek",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "scenarioHu": "Kinek van a legjobb memóriája a családi történetekhez?",
+      "followUpHu": "Meséljen el egy régi családi történetet!"
+    },
+    {
+      "id": "vote-vita",
+      "gameId": "family_vote",
+      "promptHu": "Kire illik leginkább?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "scenarioHu": "Ki nyerne meg egy vitát akkor is, ha nincs igaza?",
+      "followUpHu": "Melyik vitáját nyerte meg a legviccesebben?"
     }
   ],
   "assets": []

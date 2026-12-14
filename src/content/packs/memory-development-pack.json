@@ -7,31 +7,31 @@
       "id": "memory-piknik",
       "gameId": "memory",
       "promptHu": "Jegyezzétek meg minél több részletet!",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "tags": ["development"],
       "sceneAssetId": "memory-piknik-jelenet",
       "observeSeconds": 15,
-      "questionHu": "Milyen színű volt a bögre?",
+      "questionHu": "Milyen alakú volt a nő napszemüvege?",
       "options": [
         {
-          "id": "kek",
-          "labelHu": "Kék"
+          "id": "sziv",
+          "labelHu": "Szív alakú"
         },
         {
-          "id": "piros",
-          "labelHu": "Piros"
+          "id": "kerek",
+          "labelHu": "Kerek"
         },
         {
-          "id": "sarga",
-          "labelHu": "Sárga"
+          "id": "csillag",
+          "labelHu": "Csillag alakú"
         },
         {
-          "id": "zold",
-          "labelHu": "Zöld"
+          "id": "szogletes",
+          "labelHu": "Szögletes"
         }
       ],
-      "correctOptionId": "kek",
-      "explanationHu": "A kockás pokrócon egy kék bögre állt."
+      "correctOptionId": "sziv",
+      "explanationHu": "A piros-fehér csíkos pokrócon ülő nő piros, szív alakú napszemüveget viselt."
     },
     {
       "id": "memory-konyvespolc",
@@ -41,68 +41,12 @@
       "tags": ["development"],
       "sceneAssetId": "memory-konyvespolc-jelenet",
       "observeSeconds": 15,
-      "questionHu": "Hány könyv állt a polcon?",
+      "questionHu": "Milyen színű volt a bal szélső álló könyv?",
       "options": [
         {
-          "id": "db-3",
-          "labelHu": "3"
+          "id": "zold",
+          "labelHu": "Zöld"
         },
-        {
-          "id": "db-4",
-          "labelHu": "4"
-        },
-        {
-          "id": "db-5",
-          "labelHu": "5"
-        },
-        {
-          "id": "db-6",
-          "labelHu": "6"
-        }
-      ],
-      "correctOptionId": "db-5",
-      "explanationHu": "Öt színes könyv állt a polcon, mellettük egy cserepes növény."
-    },
-    {
-      "id": "memory-kert",
-      "gameId": "memory",
-      "promptHu": "Jegyezzétek meg minél több részletet!",
-      "difficulty": "easy",
-      "tags": ["development"],
-      "sceneAssetId": "memory-kert-jelenet",
-      "observeSeconds": 15,
-      "questionHu": "Milyen állat ült a kerítésen?",
-      "options": [
-        {
-          "id": "madar",
-          "labelHu": "Madár"
-        },
-        {
-          "id": "macska",
-          "labelHu": "Macska"
-        },
-        {
-          "id": "mokus",
-          "labelHu": "Mókus"
-        },
-        {
-          "id": "csiga",
-          "labelHu": "Csiga"
-        }
-      ],
-      "correctOptionId": "madar",
-      "explanationHu": "Egy narancssárga mellű kismadár ült a kerítés tetején."
-    },
-    {
-      "id": "memory-utca",
-      "gameId": "memory",
-      "promptHu": "Jegyezzétek meg minél több részletet!",
-      "difficulty": "easy",
-      "tags": ["development"],
-      "sceneAssetId": "memory-utca-jelenet",
-      "observeSeconds": 15,
-      "questionHu": "Milyen színű volt az autó?",
-      "options": [
         {
           "id": "piros",
           "labelHu": "Piros"
@@ -112,16 +56,72 @@
           "labelHu": "Kék"
         },
         {
+          "id": "sarga",
+          "labelHu": "Sárga"
+        }
+      ],
+      "correctOptionId": "zold",
+      "explanationHu": "A sor zöld könyvvel kezdődött, utána lila, narancssárga, kék, bordó és sötétzöld következett."
+    },
+    {
+      "id": "memory-kert",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "sceneAssetId": "memory-kert-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Hol ült a madár?",
+      "options": [
+        {
+          "id": "kerites",
+          "labelHu": "A kerítésen"
+        },
+        {
+          "id": "ag",
+          "labelHu": "Egy faágon"
+        },
+        {
+          "id": "fu",
+          "labelHu": "A fűben"
+        },
+        {
+          "id": "teto",
+          "labelHu": "Egy háztetőn"
+        }
+      ],
+      "correctOptionId": "kerites",
+      "explanationHu": "Egy kis barna madár ült a fehér kerítés tetején, mellette egy zöld növény nőtt."
+    },
+    {
+      "id": "memory-utca",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "sceneAssetId": "memory-utca-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű volt az elöl álló taxi?",
+      "options": [
+        {
+          "id": "zold",
+          "labelHu": "Zöld"
+        },
+        {
+          "id": "sarga",
+          "labelHu": "Sárga"
+        },
+        {
           "id": "feher",
           "labelHu": "Fehér"
         },
         {
-          "id": "zold",
-          "labelHu": "Zöld"
+          "id": "piros",
+          "labelHu": "Piros"
         }
       ],
-      "correctOptionId": "piros",
-      "explanationHu": "Az úton egy piros autó állt, mellette a járdán egy kutya sétált."
+      "correctOptionId": "zold",
+      "explanationHu": "Elöl egy zöld taxi állt sárga csíkkal, mögötte egy fehér autó. A háttérben színes, világító feliratok voltak."
     },
     {
       "id": "memory-tengerpart",
@@ -150,8 +150,8 @@
           "labelHu": "4"
         }
       ],
-      "correctOptionId": "db-2",
-      "explanationHu": "Két vitorlás ringatózott a vízen: egy fehér és egy piros-fehér."
+      "correctOptionId": "db-3",
+      "explanationHu": "Három vitorlás haladt a naplementében, előttük egy sötét kőgát húzódott."
     },
     {
       "id": "memory-szuletesnap",
@@ -161,7 +161,7 @@
       "tags": ["development"],
       "sceneAssetId": "memory-szuletesnap-jelenet",
       "observeSeconds": 15,
-      "questionHu": "Hány gyertya égett a tortán?",
+      "questionHu": "Hány gyertya volt a tortán?",
       "options": [
         {
           "id": "db-4",
@@ -181,51 +181,2165 @@
         }
       ],
       "correctOptionId": "db-6",
-      "explanationHu": "Hat gyertya égett a születésnapi tortán."
+      "explanationHu": "A csokoládétortán hat gyertya volt: három kék csíkos, két fehér és egy sárga."
+    },
+    {
+      "id": "memory-konyha",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "sceneAssetId": "memory-konyha-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Melyik gyümölcs NEM volt a tálban?",
+      "options": [
+        {
+          "id": "granatalma",
+          "labelHu": "Gránátalma"
+        },
+        {
+          "id": "banan",
+          "labelHu": "Banán"
+        },
+        {
+          "id": "korte",
+          "labelHu": "Körte"
+        },
+        {
+          "id": "szolo",
+          "labelHu": "Szőlő"
+        }
+      ],
+      "correctOptionId": "szolo",
+      "explanationHu": "A tálban gránátalma, banán, körte és alma volt, szőlő nem."
+    },
+    {
+      "id": "memory-akvarium",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-akvarium-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű csíkok voltak a halon?",
+      "options": [
+        {
+          "id": "sarga-kek",
+          "labelHu": "Sárga és kék"
+        },
+        {
+          "id": "piros-feher",
+          "labelHu": "Piros és fehér"
+        },
+        {
+          "id": "fekete-narancs",
+          "labelHu": "Fekete és narancssárga"
+        },
+        {
+          "id": "zold-lila",
+          "labelHu": "Zöld és lila"
+        }
+      ],
+      "correctOptionId": "sarga-kek",
+      "explanationHu": "A hal testén sárga és kék csíkok futottak végig, a hasa fehér volt."
+    },
+    {
+      "id": "memory-nappali",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "sceneAssetId": "memory-nappali-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Mi állt a kandallótól jobbra?",
+      "options": [
+        {
+          "id": "teve",
+          "labelHu": "Egy tévé"
+        },
+        {
+          "id": "polc",
+          "labelHu": "Egy könyvespolc"
+        },
+        {
+          "id": "akvarium",
+          "labelHu": "Egy akvárium"
+        },
+        {
+          "id": "zongora",
+          "labelHu": "Egy zongora"
+        }
+      ],
+      "correctOptionId": "teve",
+      "explanationHu": "A kandallótól jobbra egy fiókos szekrényen régi, dobozos tévé állt."
+    },
+    {
+      "id": "memory-tel",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "sceneAssetId": "memory-tel-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Hány gomb volt a hóember hasán?",
+      "options": [
+        {
+          "id": "db-2",
+          "labelHu": "2"
+        },
+        {
+          "id": "db-3",
+          "labelHu": "3"
+        },
+        {
+          "id": "db-4",
+          "labelHu": "4"
+        },
+        {
+          "id": "db-5",
+          "labelHu": "5"
+        }
+      ],
+      "correctOptionId": "db-4",
+      "explanationHu": "A hóember hasán négy piros gomb volt. Kardot és pajzsot is tartott a kezében."
+    },
+    {
+      "id": "memory-piac2",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-piac2-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Hány görögdinnye volt a pult elején?",
+      "options": [
+        {
+          "id": "db-5",
+          "labelHu": "5"
+        },
+        {
+          "id": "db-2",
+          "labelHu": "2"
+        },
+        {
+          "id": "db-3",
+          "labelHu": "3"
+        },
+        {
+          "id": "db-4",
+          "labelHu": "4"
+        }
+      ],
+      "correctOptionId": "db-4",
+      "explanationHu": "Elöl négy csíkos görögdinnye feküdt, mögöttük narancs, szőlő és alma volt tálkákban."
+    },
+    {
+      "id": "memory-jatszoter",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-jatszoter-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű volt a csőcsúszda vége?",
+      "options": [
+        {
+          "id": "zold",
+          "labelHu": "Zöld"
+        },
+        {
+          "id": "lila",
+          "labelHu": "Lila"
+        },
+        {
+          "id": "narancs",
+          "labelHu": "Narancssárga"
+        },
+        {
+          "id": "kek",
+          "labelHu": "Kék"
+        }
+      ],
+      "correctOptionId": "narancs",
+      "explanationHu": "A kanyargós csőcsúszda vége narancssárga volt, a mászóvár sárga-piros."
+    },
+    {
+      "id": "memory-reggeli",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "sceneAssetId": "memory-reggeli-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű volt a bögre?",
+      "options": [
+        {
+          "id": "sarga",
+          "labelHu": "Sárga"
+        },
+        {
+          "id": "kek",
+          "labelHu": "Sötétkék"
+        },
+        {
+          "id": "piros",
+          "labelHu": "Piros"
+        },
+        {
+          "id": "zold",
+          "labelHu": "Zöld"
+        }
+      ],
+      "correctOptionId": "kek",
+      "explanationHu": "A sötétkék bögre a tojástartó mellett állt, a poharakban narancslé volt narancskarikával."
+    },
+    {
+      "id": "memory-jatekbolt",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "sceneAssetId": "memory-jatekbolt-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Mik ültek a legfelső polcon, a piros talpon?",
+      "options": [
+        {
+          "id": "kacsak",
+          "labelHu": "Gumikacsák"
+        },
+        {
+          "id": "macik",
+          "labelHu": "Plüssmacik"
+        },
+        {
+          "id": "babak",
+          "labelHu": "Babák"
+        },
+        {
+          "id": "robotok",
+          "labelHu": "Robotok"
+        }
+      ],
+      "correctOptionId": "kacsak",
+      "explanationHu": "Fent sárga gumikacsák ültek, lent sorban kisautók álltak."
+    },
+    {
+      "id": "memory-pekseg",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-pekseg-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű dobozok álltak a polc tetején?",
+      "options": [
+        {
+          "id": "zold",
+          "labelHu": "Zöld"
+        },
+        {
+          "id": "sarga",
+          "labelHu": "Sárga"
+        },
+        {
+          "id": "piros",
+          "labelHu": "Piros"
+        },
+        {
+          "id": "kek",
+          "labelHu": "Kék"
+        }
+      ],
+      "correctOptionId": "sarga",
+      "explanationHu": "A péksütemények fölött sárga fémdobozok sorakoztak, felettük egy fekete árlista lógott."
+    },
+    {
+      "id": "memory-viragstand",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-viragstand-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű szék állt a virágok előtt?",
+      "options": [
+        {
+          "id": "kek",
+          "labelHu": "Kék"
+        },
+        {
+          "id": "feher",
+          "labelHu": "Fehér"
+        },
+        {
+          "id": "zold",
+          "labelHu": "Zöld"
+        },
+        {
+          "id": "piros",
+          "labelHu": "Piros"
+        }
+      ],
+      "correctOptionId": "piros",
+      "explanationHu": "A zöld sátor alatt virágcsokrok voltak vödrökben, előttük egy piros műanyag szék állt."
+    },
+    {
+      "id": "memory-gesztenye",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "sceneAssetId": "memory-gesztenye-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű volt a palack a kocsi mellett?",
+      "options": [
+        {
+          "id": "piros",
+          "labelHu": "Piros"
+        },
+        {
+          "id": "kek",
+          "labelHu": "Kék"
+        },
+        {
+          "id": "zold",
+          "labelHu": "Zöld"
+        },
+        {
+          "id": "sarga",
+          "labelHu": "Sárga"
+        }
+      ],
+      "correctOptionId": "piros",
+      "explanationHu": "A fehér, kerekes gesztenyesütő kocsi mellett egy piros gázpalack állt."
+    },
+    {
+      "id": "memory-szines-hazak",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "sceneAssetId": "memory-szines-hazak-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű volt a legközelebbi, legmagasabb ház?",
+      "options": [
+        {
+          "id": "kek",
+          "labelHu": "Sötétkék"
+        },
+        {
+          "id": "sarga",
+          "labelHu": "Sárga"
+        },
+        {
+          "id": "piros",
+          "labelHu": "Piros"
+        },
+        {
+          "id": "zold",
+          "labelHu": "Zöld"
+        }
+      ],
+      "correctOptionId": "kek",
+      "explanationHu": "Elöl sötétkék, mögötte sárga, aztán zöld és piros házak sorakoztak."
+    },
+    {
+      "id": "memory-kikoto-hazak",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-kikoto-hazak-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű bóják úsztak a vitorlás előtt?",
+      "options": [
+        {
+          "id": "zold",
+          "labelHu": "Zöld"
+        },
+        {
+          "id": "sarga",
+          "labelHu": "Sárga"
+        },
+        {
+          "id": "piros",
+          "labelHu": "Piros"
+        },
+        {
+          "id": "feher",
+          "labelHu": "Fehér"
+        }
+      ],
+      "correctOptionId": "sarga",
+      "explanationHu": "A régi vitorlás előtt egy sor sárga bója úszott, a parton színes házak álltak."
+    },
+    {
+      "id": "memory-strand",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-strand-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színűek voltak a napozóágyak a jobb oldalon?",
+      "options": [
+        {
+          "id": "sarga",
+          "labelHu": "Sárga"
+        },
+        {
+          "id": "fekete",
+          "labelHu": "Fekete"
+        },
+        {
+          "id": "turkiz",
+          "labelHu": "Türkiz"
+        },
+        {
+          "id": "piros",
+          "labelHu": "Piros"
+        }
+      ],
+      "correctOptionId": "turkiz",
+      "explanationHu": "A homokos parton türkizzöld napozóágyak és összecsukott napernyők álltak."
+    },
+    {
+      "id": "memory-husvet",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "sceneAssetId": "memory-husvet-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű tojások voltak a kosárban?",
+      "options": [
+        {
+          "id": "narancs-rozsa",
+          "labelHu": "Narancs és rózsaszín"
+        },
+        {
+          "id": "kek-sarga",
+          "labelHu": "Kék és sárga"
+        },
+        {
+          "id": "piros-zold",
+          "labelHu": "Piros és zöld"
+        },
+        {
+          "id": "lila-feher",
+          "labelHu": "Lila és fehér"
+        }
+      ],
+      "correctOptionId": "kek-sarga",
+      "explanationHu": "A szalmás kosárban kék és sárga tojások voltak, mellettük egy színes cukorszórással díszített kalács."
+    },
+    {
+      "id": "memory-fagyizo",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-fagyizo-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű volt a fagylaltospult alsó része?",
+      "options": [
+        {
+          "id": "piros",
+          "labelHu": "Piros"
+        },
+        {
+          "id": "zold",
+          "labelHu": "Zöld"
+        },
+        {
+          "id": "fekete",
+          "labelHu": "Fekete"
+        },
+        {
+          "id": "kek",
+          "labelHu": "Kék"
+        }
+      ],
+      "correctOptionId": "kek",
+      "explanationHu": "Az üveges pult alja kék volt, benne sokféle színes fagylalt."
+    },
+    {
+      "id": "memory-cukorkabolt",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-cukorkabolt-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű címke volt a cukorkás üvegeken?",
+      "options": [
+        {
+          "id": "fekete",
+          "labelHu": "Fekete"
+        },
+        {
+          "id": "rozsaszin",
+          "labelHu": "Rózsaszín"
+        },
+        {
+          "id": "kek",
+          "labelHu": "Kék"
+        },
+        {
+          "id": "zold",
+          "labelHu": "Zöld"
+        }
+      ],
+      "correctOptionId": "rozsaszin",
+      "explanationHu": "A nagy befőttesüvegeken kerek, rózsaszín címke volt."
+    },
+    {
+      "id": "memory-tokfold",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "sceneAssetId": "memory-tokfold-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Mi hevert szétszórva a földön?",
+      "options": [
+        {
+          "id": "dinnye",
+          "labelHu": "Dinnyék"
+        },
+        {
+          "id": "kaposzta",
+          "labelHu": "Káposzták"
+        },
+        {
+          "id": "alma",
+          "labelHu": "Almák"
+        },
+        {
+          "id": "tok",
+          "labelHu": "Tökök"
+        }
+      ],
+      "correctOptionId": "tok",
+      "explanationHu": "Az egész mezőn narancssárga tökök hevertek."
+    },
+    {
+      "id": "memory-karacsonyfa",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "sceneAssetId": "memory-karacsonyfa-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Mi állt a kis karácsonyfától balra?",
+      "options": [
+        {
+          "id": "diotoro",
+          "labelHu": "Egy diótörő katona"
+        },
+        {
+          "id": "hoember",
+          "labelHu": "Egy hóember"
+        },
+        {
+          "id": "angyal",
+          "labelHu": "Egy angyal"
+        },
+        {
+          "id": "renszarvas",
+          "labelHu": "Egy rénszarvas"
+        }
+      ],
+      "correctOptionId": "diotoro",
+      "explanationHu": "A fa mellett egy piros kabátos diótörő katona állt, előttük ajándékdobozok."
+    },
+    {
+      "id": "memory-kacsak",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-kacsak-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színűek voltak a kacsák?",
+      "options": [
+        {
+          "id": "barnas",
+          "labelHu": "Világosbarnák, fehér foltokkal"
+        },
+        {
+          "id": "fekete",
+          "labelHu": "Feketék"
+        },
+        {
+          "id": "zold-fej",
+          "labelHu": "Zöld fejűek"
+        },
+        {
+          "id": "sarga",
+          "labelHu": "Sárgák"
+        }
+      ],
+      "correctOptionId": "barnas",
+      "explanationHu": "A vízben és a kövön világosbarna, fehéren foltos kacsák álltak."
+    },
+    {
+      "id": "memory-birkak",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "sceneAssetId": "memory-birkak-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Mi állt a nyáj mögött, középen?",
+      "options": [
+        {
+          "id": "kutya",
+          "labelHu": "Egy kutya"
+        },
+        {
+          "id": "kerites",
+          "labelHu": "Egy kerítés"
+        },
+        {
+          "id": "fa",
+          "labelHu": "Egy fa"
+        },
+        {
+          "id": "pasztor",
+          "labelHu": "Egy pásztor"
+        }
+      ],
+      "correctOptionId": "fa",
+      "explanationHu": "A legelésző birkák körében egy lombtalan fa állt."
+    },
+    {
+      "id": "memory-allomas",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-allomas-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű volt a vonat eleje?",
+      "options": [
+        {
+          "id": "piros",
+          "labelHu": "Piros"
+        },
+        {
+          "id": "kek",
+          "labelHu": "Kék"
+        },
+        {
+          "id": "feher",
+          "labelHu": "Fehér"
+        },
+        {
+          "id": "sarga",
+          "labelHu": "Sárga"
+        }
+      ],
+      "correctOptionId": "sarga",
+      "explanationHu": "A türkizkék vonat eleje sárga volt."
+    },
+    {
+      "id": "memory-korhinta",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-korhinta-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Hány szintje volt a körhintának?",
+      "options": [
+        {
+          "id": "db-1",
+          "labelHu": "1"
+        },
+        {
+          "id": "db-2",
+          "labelHu": "2"
+        },
+        {
+          "id": "db-3",
+          "labelHu": "3"
+        },
+        {
+          "id": "db-4",
+          "labelHu": "4"
+        }
+      ],
+      "correctOptionId": "db-2",
+      "explanationHu": "A díszes körhintának két szintje volt, az emeletre lépcső vezetett."
+    },
+    {
+      "id": "memory-oriaskerek",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-oriaskerek-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű volt az óriáskerék tartóoszlopa?",
+      "options": [
+        {
+          "id": "sarga",
+          "labelHu": "Sárga"
+        },
+        {
+          "id": "feher",
+          "labelHu": "Fehér"
+        },
+        {
+          "id": "kek",
+          "labelHu": "Kék"
+        },
+        {
+          "id": "piros",
+          "labelHu": "Piros"
+        }
+      ],
+      "correctOptionId": "kek",
+      "explanationHu": "Az aranyszínű kereket kék oszlopok tartották."
+    },
+    {
+      "id": "memory-kerekparok",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-kerekparok-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű kerékpárok álltak sorban?",
+      "options": [
+        {
+          "id": "sarga-lila",
+          "labelHu": "Sárgák és lilák"
+        },
+        {
+          "id": "narancs-kek",
+          "labelHu": "Narancssárgák, kékek és ezüstök"
+        },
+        {
+          "id": "piros-fekete",
+          "labelHu": "Pirosak és feketék"
+        },
+        {
+          "id": "zold-feher",
+          "labelHu": "Zöldek és fehérek"
+        }
+      ],
+      "correctOptionId": "narancs-kek",
+      "explanationHu": "A kölcsönözhető kerékpárok narancssárgák, kékek és ezüstszínűek voltak."
+    },
+    {
+      "id": "memory-ajtok",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "sceneAssetId": "memory-ajtok-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű volt a jobb oldali ajtó?",
+      "options": [
+        {
+          "id": "sarga",
+          "labelHu": "Sárga"
+        },
+        {
+          "id": "piros",
+          "labelHu": "Piros"
+        },
+        {
+          "id": "kek",
+          "labelHu": "Kék"
+        },
+        {
+          "id": "zold",
+          "labelHu": "Zöld"
+        }
+      ],
+      "correctOptionId": "piros",
+      "explanationHu": "Bal oldalon kék, jobb oldalon piros ajtó volt, körülöttük virágok."
+    },
+    {
+      "id": "memory-teglahazak",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "sceneAssetId": "memory-teglahazak-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű ajtó NEM volt a téglaházakon?",
+      "options": [
+        {
+          "id": "sarga",
+          "labelHu": "Sárga"
+        },
+        {
+          "id": "kek",
+          "labelHu": "Sötétkék"
+        },
+        {
+          "id": "zold",
+          "labelHu": "Zöld"
+        },
+        {
+          "id": "piros",
+          "labelHu": "Piros"
+        }
+      ],
+      "correctOptionId": "sarga",
+      "explanationHu": "Elöl sötétkék, középen zöld, hátul piros ajtó volt; sárga nem."
+    },
+    {
+      "id": "memory-emeletes-busz",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-emeletes-busz-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű volt az emeletes busz alsó része?",
+      "options": [
+        {
+          "id": "kek",
+          "labelHu": "Kék"
+        },
+        {
+          "id": "zold",
+          "labelHu": "Zöld"
+        },
+        {
+          "id": "sarga",
+          "labelHu": "Sárga"
+        },
+        {
+          "id": "piros",
+          "labelHu": "Piros"
+        }
+      ],
+      "correctOptionId": "zold",
+      "explanationHu": "A busz teteje sárga, az alja zöld volt."
+    },
+    {
+      "id": "memory-szelmalmok",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-szelmalmok-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Mi nőtt sűrűn a víz jobb oldalán?",
+      "options": [
+        {
+          "id": "tulipan",
+          "labelHu": "Tulipán"
+        },
+        {
+          "id": "nad",
+          "labelHu": "Nád"
+        },
+        {
+          "id": "napraforgo",
+          "labelHu": "Napraforgó"
+        },
+        {
+          "id": "kukorica",
+          "labelHu": "Kukorica"
+        }
+      ],
+      "correctOptionId": "nad",
+      "explanationHu": "A csatorna partján magas nád nőtt, a vízen tavirózsalevelek úsztak."
+    },
+    {
+      "id": "memory-sakktabla",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "sceneAssetId": "memory-sakktabla-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Hány bábu állt a sakktábla mellett?",
+      "options": [
+        {
+          "id": "db-1",
+          "labelHu": "1"
+        },
+        {
+          "id": "db-2",
+          "labelHu": "2"
+        },
+        {
+          "id": "db-3",
+          "labelHu": "3"
+        },
+        {
+          "id": "db-4",
+          "labelHu": "4"
+        }
+      ],
+      "correctOptionId": "db-2",
+      "explanationHu": "A tábla mellett két tartalék vezér állt: egy sötét és egy világos."
+    },
+    {
+      "id": "memory-tehenek",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-tehenek-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Mi látszott a háttérben, a tehenek mögött?",
+      "options": [
+        {
+          "id": "erdo",
+          "labelHu": "Egy erdő"
+        },
+        {
+          "id": "varos",
+          "labelHu": "Egy város"
+        },
+        {
+          "id": "tenger",
+          "labelHu": "A tenger"
+        },
+        {
+          "id": "hegyek",
+          "labelHu": "Hegyek"
+        }
+      ],
+      "correctOptionId": "tenger",
+      "explanationHu": "A tehenek egy tengerparti legelőn legeltek."
+    },
+    {
+      "id": "memory-ruhaszarito",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "sceneAssetId": "memory-ruhaszarito-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű volt a legtöbb kiteregetett ruha?",
+      "options": [
+        {
+          "id": "sarga",
+          "labelHu": "Sárga"
+        },
+        {
+          "id": "kek",
+          "labelHu": "Kék"
+        },
+        {
+          "id": "piros",
+          "labelHu": "Piros"
+        },
+        {
+          "id": "feher",
+          "labelHu": "Fehér"
+        }
+      ],
+      "correctOptionId": "sarga",
+      "explanationHu": "A kötélen három kék és hat sárga ruha száradt."
+    },
+    {
+      "id": "memory-garazs",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "sceneAssetId": "memory-garazs-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű volt a garázs fala?",
+      "options": [
+        {
+          "id": "sarga",
+          "labelHu": "Sárga"
+        },
+        {
+          "id": "feher",
+          "labelHu": "Fehér"
+        },
+        {
+          "id": "kek",
+          "labelHu": "Kék"
+        },
+        {
+          "id": "piros",
+          "labelHu": "Piros"
+        }
+      ],
+      "correctOptionId": "kek",
+      "explanationHu": "A kék falon szerszámok és kábelek lógtak."
+    },
+    {
+      "id": "memory-muffinok",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-muffinok-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Mi volt a tejszín alatt a sütikben?",
+      "options": [
+        {
+          "id": "csoki",
+          "labelHu": "Csokoládé"
+        },
+        {
+          "id": "bogyo",
+          "labelHu": "Áfonya"
+        },
+        {
+          "id": "dio",
+          "labelHu": "Dió"
+        },
+        {
+          "id": "lekvar",
+          "labelHu": "Piros lekvár"
+        }
+      ],
+      "correctOptionId": "lekvar",
+      "explanationHu": "A pillangószárnyas sütikben tejszín és piros lekvár volt, porcukorral megszórva."
+    },
+    {
+      "id": "memory-sator",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-sator-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Mi állt a sátortól jobbra, a háttérben?",
+      "options": [
+        {
+          "id": "auto",
+          "labelHu": "Egy autó"
+        },
+        {
+          "id": "bicikli",
+          "labelHu": "Egy kerékpár"
+        },
+        {
+          "id": "kut",
+          "labelHu": "Egy kút"
+        },
+        {
+          "id": "asztal",
+          "labelHu": "Egy piknikasztal"
+        }
+      ],
+      "correctOptionId": "asztal",
+      "explanationHu": "A sárga sátor mögött jobbra egy fa piknikasztal állt, elöl kék virágok nyíltak."
+    },
+    {
+      "id": "memory-sipalya",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "sceneAssetId": "memory-sipalya-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű kabátot viselt a jobb oldali síelő?",
+      "options": [
+        {
+          "id": "kek",
+          "labelHu": "Kéket"
+        },
+        {
+          "id": "zold",
+          "labelHu": "Zöldet"
+        },
+        {
+          "id": "sarga",
+          "labelHu": "Sárgát"
+        },
+        {
+          "id": "piros",
+          "labelHu": "Pirosat"
+        }
+      ],
+      "correctOptionId": "piros",
+      "explanationHu": "Jobb oldalon egy piros kabátos síelő ereszkedett, fölötte a felvonó székei haladtak."
+    },
+    {
+      "id": "memory-tulipanagyas",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "sceneAssetId": "memory-tulipanagyas-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű virágok nyíltak elöl, a tulipánok alatt?",
+      "options": [
+        {
+          "id": "kek",
+          "labelHu": "Kék"
+        },
+        {
+          "id": "rozsaszin",
+          "labelHu": "Rózsaszín"
+        },
+        {
+          "id": "lila",
+          "labelHu": "Lila"
+        },
+        {
+          "id": "feher",
+          "labelHu": "Fehér"
+        }
+      ],
+      "correctOptionId": "lila",
+      "explanationHu": "A piros tulipánok alatt sárga és elöl sötétlila árvácskák nyíltak."
+    },
+    {
+      "id": "memory-macska-ablak",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "sceneAssetId": "memory-macska-ablak-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Hol ült a macska?",
+      "options": [
+        {
+          "id": "kerites",
+          "labelHu": "Egy kerítésen"
+        },
+        {
+          "id": "lepcso",
+          "labelHu": "Egy lépcsőn"
+        },
+        {
+          "id": "ablak",
+          "labelHu": "Egy nyitott ablakban"
+        },
+        {
+          "id": "teto",
+          "labelHu": "Egy háztetőn"
+        }
+      ],
+      "correctOptionId": "ablak",
+      "explanationHu": "A cirmos macska egy sötét faház nyitott, fehér keretes ablakában ült."
+    },
+    {
+      "id": "memory-kutyak",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-kutyak-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű volt a középen álló, nyakörves kutya?",
+      "options": [
+        {
+          "id": "fekete",
+          "labelHu": "Fekete"
+        },
+        {
+          "id": "feher",
+          "labelHu": "Fehér"
+        },
+        {
+          "id": "szurke",
+          "labelHu": "Szürke"
+        },
+        {
+          "id": "barna",
+          "labelHu": "Barna"
+        }
+      ],
+      "correctOptionId": "barna",
+      "explanationHu": "Középen egy barna bulldog állt, mellette egy foltos és egy fekete-fehér kutya."
+    },
+    {
+      "id": "memory-ceruzak",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "sceneAssetId": "memory-ceruzak-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Hogyan voltak elrendezve a színes ceruzák?",
+      "options": [
+        {
+          "id": "pohar",
+          "labelHu": "Egy pohárban"
+        },
+        {
+          "id": "kor",
+          "labelHu": "Körben"
+        },
+        {
+          "id": "sor",
+          "labelHu": "Egy sorban"
+        },
+        {
+          "id": "kupac",
+          "labelHu": "Egy kupacban"
+        }
+      ],
+      "correctOptionId": "kor",
+      "explanationHu": "A ceruzák hegyükkel befelé, körben, szivárványszerűen voltak elrendezve."
+    },
+    {
+      "id": "memory-cipok",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-cipok-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű cipők voltak a legfelső polcon?",
+      "options": [
+        {
+          "id": "rozsaszin",
+          "labelHu": "Rózsaszínek"
+        },
+        {
+          "id": "kek",
+          "labelHu": "Kékek"
+        },
+        {
+          "id": "piros",
+          "labelHu": "Pirosak"
+        },
+        {
+          "id": "narancs",
+          "labelHu": "Narancssárgák"
+        }
+      ],
+      "correctOptionId": "piros",
+      "explanationHu": "Fent piros, középen narancssárga, lent rózsaszín cipők sorakoztak."
+    },
+    {
+      "id": "memory-kalapok",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "sceneAssetId": "memory-kalapok-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű volt a legtöbb kalap?",
+      "options": [
+        {
+          "id": "fekete",
+          "labelHu": "Fekete"
+        },
+        {
+          "id": "piros",
+          "labelHu": "Piros"
+        },
+        {
+          "id": "feher",
+          "labelHu": "Fehér"
+        },
+        {
+          "id": "barna",
+          "labelHu": "Barna"
+        }
+      ],
+      "correctOptionId": "barna",
+      "explanationHu": "A kirakatban többnyire barna, karimás filckalapok voltak."
+    },
+    {
+      "id": "memory-szusi",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "sceneAssetId": "memory-szusi-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Hány rózsa formájú halszelet volt a tálon?",
+      "options": [
+        {
+          "id": "db-1",
+          "labelHu": "1"
+        },
+        {
+          "id": "db-2",
+          "labelHu": "2"
+        },
+        {
+          "id": "db-3",
+          "labelHu": "3"
+        },
+        {
+          "id": "db-4",
+          "labelHu": "4"
+        }
+      ],
+      "correctOptionId": "db-2",
+      "explanationHu": "A fekete tálon két lazacrózsa volt, a szusik mellett."
+    },
+    {
+      "id": "memory-paradicsomkosar",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "sceneAssetId": "memory-paradicsomkosar-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű paradicsomok voltak a kosárban?",
+      "options": [
+        {
+          "id": "zold",
+          "labelHu": "Csak zöldek"
+        },
+        {
+          "id": "sarga-lila",
+          "labelHu": "Sárgák és lilák"
+        },
+        {
+          "id": "piros-fekete",
+          "labelHu": "Pirosak és feketék"
+        },
+        {
+          "id": "piros-narancs",
+          "labelHu": "Pirosak és narancssárgák"
+        }
+      ],
+      "correctOptionId": "piros-narancs",
+      "explanationHu": "A fonott kosárban piros és narancssárga paradicsomok voltak, a tövön még zöldek lógtak."
+    },
+    {
+      "id": "memory-uborkakosar",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-uborkakosar-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Melyik zöldség NEM volt a kosárban?",
+      "options": [
+        {
+          "id": "cukkini",
+          "labelHu": "Cukkini"
+        },
+        {
+          "id": "patiszon",
+          "labelHu": "Patiszon"
+        },
+        {
+          "id": "repa",
+          "labelHu": "Répa"
+        },
+        {
+          "id": "uborka",
+          "labelHu": "Uborka"
+        }
+      ],
+      "correctOptionId": "repa",
+      "explanationHu": "A kosárban uborka, cukkini és fehér patiszon volt, répa nem."
+    },
+    {
+      "id": "memory-postaladak",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-postaladak-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Hány postaláda állt egymás mellett?",
+      "options": [
+        {
+          "id": "db-2",
+          "labelHu": "2"
+        },
+        {
+          "id": "db-3",
+          "labelHu": "3"
+        },
+        {
+          "id": "db-4",
+          "labelHu": "4"
+        },
+        {
+          "id": "db-5",
+          "labelHu": "5"
+        }
+      ],
+      "correctOptionId": "db-3",
+      "explanationHu": "A járdán három fekete, kerek tetejű postaláda állt."
+    },
+    {
+      "id": "memory-lampionok",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-lampionok-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Mi volt a lampionsorok alatt?",
+      "options": [
+        {
+          "id": "ut",
+          "labelHu": "Egy kövezett sétaút"
+        },
+        {
+          "id": "folyo",
+          "labelHu": "Egy folyó"
+        },
+        {
+          "id": "sin",
+          "labelHu": "Vasúti sín"
+        },
+        {
+          "id": "lepcso",
+          "labelHu": "Egy lépcső"
+        }
+      ],
+      "correctOptionId": "ut",
+      "explanationHu": "A színes papírlampionok egy kövezett sétaút fölött lógtak."
+    },
+    {
+      "id": "memory-csonakok",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-csonakok-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű volt a jobb szélső csónak?",
+      "options": [
+        {
+          "id": "piros",
+          "labelHu": "Piros"
+        },
+        {
+          "id": "kek",
+          "labelHu": "Kék"
+        },
+        {
+          "id": "fekete",
+          "labelHu": "Fekete"
+        },
+        {
+          "id": "zold",
+          "labelHu": "Citromzöld"
+        }
+      ],
+      "correctOptionId": "zold",
+      "explanationHu": "Balról fehér, rózsaszínes és citromzöld csónak állt a parton."
+    },
+    {
+      "id": "memory-park-hid",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "sceneAssetId": "memory-park-hid-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű volt a híd korlátja?",
+      "options": [
+        {
+          "id": "zold",
+          "labelHu": "Zöld"
+        },
+        {
+          "id": "piros",
+          "labelHu": "Piros"
+        },
+        {
+          "id": "feher",
+          "labelHu": "Fehér"
+        },
+        {
+          "id": "fekete",
+          "labelHu": "Fekete"
+        }
+      ],
+      "correctOptionId": "zold",
+      "explanationHu": "A patak fölött egy zöld korlátú gyaloghíd ívelt át."
+    },
+    {
+      "id": "memory-torpek",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-torpek-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Mit tartott a magasan ülő, zöld ruhás törpe?",
+      "options": [
+        {
+          "id": "kalapacs",
+          "labelHu": "Egy kalapácsot"
+        },
+        {
+          "id": "furulya",
+          "labelHu": "Egy furulyát"
+        },
+        {
+          "id": "konyv",
+          "labelHu": "Egy könyvet"
+        },
+        {
+          "id": "lampa",
+          "labelHu": "Egy lámpást"
+        }
+      ],
+      "correctOptionId": "furulya",
+      "explanationHu": "A piros sapkás, zöld ruhás törpe egy dobozon ülve furulyázott."
+    },
+    {
+      "id": "memory-szines-szekek",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-szines-szekek-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű volt a legközelebbi szék?",
+      "options": [
+        {
+          "id": "kek",
+          "labelHu": "Kék"
+        },
+        {
+          "id": "feher",
+          "labelHu": "Fehér"
+        },
+        {
+          "id": "narancs",
+          "labelHu": "Narancssárga"
+        },
+        {
+          "id": "rozsaszin",
+          "labelHu": "Rózsaszín"
+        }
+      ],
+      "correctOptionId": "narancs",
+      "explanationHu": "Elöl egy narancssárga szék állt, mögötte rózsaszín, zöld, piros, kék és sárga székek."
+    },
+    {
+      "id": "memory-sutemenyes-pult",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-sutemenyes-pult-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színűek voltak az árcédulák többsége?",
+      "options": [
+        {
+          "id": "sarga",
+          "labelHu": "Sárga"
+        },
+        {
+          "id": "zold",
+          "labelHu": "Zöld"
+        },
+        {
+          "id": "kek",
+          "labelHu": "Kék"
+        },
+        {
+          "id": "piros",
+          "labelHu": "Piros"
+        }
+      ],
+      "correctOptionId": "kek",
+      "explanationHu": "A legtöbb árcédula kék volt, csak egy-kettő piros."
+    },
+    {
+      "id": "memory-halaszcsonak",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-halaszcsonak-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen színű volt az elöl ringatózó csónak?",
+      "options": [
+        {
+          "id": "zold-fekete",
+          "labelHu": "Zöld és fekete"
+        },
+        {
+          "id": "narancs",
+          "labelHu": "Narancssárga"
+        },
+        {
+          "id": "kek-feher",
+          "labelHu": "Világoskék és fehér"
+        },
+        {
+          "id": "piros-sarga",
+          "labelHu": "Piros és sárga"
+        }
+      ],
+      "correctOptionId": "kek-feher",
+      "explanationHu": "Elöl egy világoskék-fehér halászcsónak ringott, mögötte sárga házak álltak a domboldalon."
+    },
+    {
+      "id": "memory-fureszhal",
+      "gameId": "memory",
+      "promptHu": "Jegyezzétek meg minél több részletet!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "sceneAssetId": "memory-fureszhal-jelenet",
+      "observeSeconds": 15,
+      "questionHu": "Milyen volt a nagy hal orra?",
+      "options": [
+        {
+          "id": "kampos",
+          "labelHu": "Kampós, mint egy csőr"
+        },
+        {
+          "id": "rovid",
+          "labelHu": "Rövid és tüskés"
+        },
+        {
+          "id": "fureszes",
+          "labelHu": "Hosszú és fűrészes"
+        },
+        {
+          "id": "kerek",
+          "labelHu": "Kerek és tompa"
+        }
+      ],
+      "correctOptionId": "fureszes",
+      "explanationHu": "A nagy barna hal egy fűrészhal volt: hosszú, fűrészfogas orral."
     }
   ],
   "assets": [
     {
       "id": "memory-piknik-jelenet",
-      "path": "assets/memory/piknik.svg",
-      "altHu": "Eredeti színes jelenet a Figyeltél? játékhoz",
-      "credit": "Saját, eredeti SVG illusztráció",
-      "license": "Projekt saját tartalma"
+      "path": "assets/memory/piknik.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Amy Clarke (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Remember_december.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     },
     {
       "id": "memory-konyvespolc-jelenet",
-      "path": "assets/memory/konyvespolc.svg",
-      "altHu": "Eredeti színes jelenet a Figyeltél? játékhoz",
-      "credit": "Saját, eredeti SVG illusztráció",
-      "license": "Projekt saját tartalma"
+      "path": "assets/memory/konyvespolc.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: MorningbirdPhoto (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Books-bookshelf-bookstore-159778.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
     },
     {
       "id": "memory-kert-jelenet",
-      "path": "assets/memory/kert.svg",
-      "altHu": "Eredeti színes jelenet a Figyeltél? játékhoz",
-      "credit": "Saját, eredeti SVG illusztráció",
-      "license": "Projekt saját tartalma"
+      "path": "assets/memory/kert.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: NPS (Wikimedia Commons), vágva és átméretezve",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_small_brown_bird_sitting_on_a_white_fence._(658d0ac8-aa7a-44ff-850f-3ad623da992b).JPG"
     },
     {
       "id": "memory-utca-jelenet",
-      "path": "assets/memory/utca.svg",
-      "altHu": "Eredeti színes jelenet a Figyeltél? játékhoz",
-      "credit": "Saját, eredeti SVG illusztráció",
-      "license": "Projekt saját tartalma"
+      "path": "assets/memory/utca.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Basile Morin (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Green_and_yellow_taxi_at_night_in_Yasukuni-dori_Avenue,_Shinjuku,_Tokyo.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     },
     {
       "id": "memory-tengerpart-jelenet",
-      "path": "assets/memory/tengerpart.svg",
-      "altHu": "Eredeti színes jelenet a Figyeltél? játékhoz",
-      "credit": "Saját, eredeti SVG illusztráció",
-      "license": "Projekt saját tartalma"
+      "path": "assets/memory/tengerpart.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Quinn Dombrowski from Berkeley, USA (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sailboats_and_beach_(2129021202).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
     },
     {
       "id": "memory-szuletesnap-jelenet",
-      "path": "assets/memory/szuletesnap.svg",
-      "altHu": "Eredeti színes jelenet a Figyeltél? játékhoz",
-      "credit": "Saját, eredeti SVG illusztráció",
-      "license": "Projekt saját tartalma"
+      "path": "assets/memory/szuletesnap.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Editor:Rlevente Original author:Ardfern (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Birthday_cake_with_6_candles.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "memory-konyha-jelenet",
+      "path": "assets/memory/konyha.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Yosarian (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fruit_bowl_on_wooden_table.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "memory-akvarium-jelenet",
+      "path": "assets/memory/akvarium.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Flavio~ (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fish_Tank_06.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "memory-nappali-jelenet",
+      "path": "assets/memory/nappali.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Adele Berenstein (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Living_room_area.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "memory-tel-jelenet",
+      "path": "assets/memory/tel.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Hiposnow (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Snowman_2013-12-27.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "memory-piac2-jelenet",
+      "path": "assets/memory/piac2.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Acabashi (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Outdoor_market_fruit_stall_Market_Place_Romford_London_01.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "memory-jatszoter-jelenet",
+      "path": "assets/memory/jatszoter.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: PAULIX04 (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colorful_Playground_Equipment_in_the_Park.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "memory-reggeli-jelenet",
+      "path": "assets/memory/reggeli.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Marc-Lautenbacher (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hard_boiled_egg_on_breakfast_table.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "memory-jatekbolt-jelenet",
+      "path": "assets/memory/jatekbolt.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Pittigrilli (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shop_window_with_collection_of_toys,_dolls,_car_models_etc._in_Munich,_Germany_(2023)_(cropped).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "id": "memory-pekseg-jelenet",
+      "path": "assets/memory/pekseg.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Mmangan333 (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_display_of_Scali_bread_at_the_Winter_Hill_Bakery.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "memory-viragstand-jelenet",
+      "path": "assets/memory/viragstand.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: SPARTAN PHOTOGRAPHY KENYA (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flower_stall_at_the_City_Market_-_Nairobi.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "id": "memory-gesztenye-jelenet",
+      "path": "assets/memory/gesztenye.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Jeff Thomas (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Traditional_roasted_chestnut_stall_at_Rochester_Christmas_Market,_Kent,_England,_29_November_2021.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "memory-szines-hazak-jelenet",
+      "path": "assets/memory/szines-hazak.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Coastal Elite from Halifax, Canada (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Row_of_colorful_homes,_Moncton,_New_Brunswick_(38607503132).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+      "id": "memory-kikoto-hazak-jelenet",
+      "path": "assets/memory/kikoto-hazak.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Dietmar Rabich (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kopenhagen_(DK),_Nyhavn_--_2017_--_1704.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "memory-strand-jelenet",
+      "path": "assets/memory/strand.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Roma Neus (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Samui_2014,_february_-_panoramio_(111).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "id": "memory-husvet-jelenet",
+      "path": "assets/memory/husvet.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Olha Mozok (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Easter_(105198229).jpeg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "id": "memory-fagyizo-jelenet",
+      "path": "assets/memory/fagyizo.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Globetrotter19 (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gelato_Show._-_Kossuth_Lajos_Street,_Keszthely,_2016_Hungary.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "memory-cukorkabolt-jelenet",
+      "path": "assets/memory/cukorkabolt.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Matthew Paul Argall (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sassafras_Sweet_Co._candy_in_jars.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "memory-tokfold-jelenet",
+      "path": "assets/memory/tokfold.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: David Stanley from Nanaimo, Canada (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pumpkin_Patch_(10147408426).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "memory-karacsonyfa-jelenet",
+      "path": "assets/memory/karacsonyfa.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Ladypink.Fairydust (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wooden_Nutcracker_Soldier_Toy.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "memory-kacsak-jelenet",
+      "path": "assets/memory/kacsak.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Billjones94 (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Duck_pond_and_ducks_in_Howrah,_West_Bengal,_India.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "memory-birkak-jelenet",
+      "path": "assets/memory/birkak.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Gerda Arendt (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wallrabenstein,_flock_of_sheep_on_meadow,_close.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+      "id": "memory-allomas-jelenet",
+      "path": "assets/memory/allomas.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: mattbuck (category) (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cardiff_Queen_Street_railway_station_MMB_01_150229.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "memory-korhinta-jelenet",
+      "path": "assets/memory/korhinta.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Jebulon (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Man%C3%A8geLR1.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "memory-oriaskerek-jelenet",
+      "path": "assets/memory/oriaskerek.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Dietmar Rabich (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_Schlossplatz,_Fr%C3%BChjahrssend_--_2019_--_4150.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "memory-kerekparok-jelenet",
+      "path": "assets/memory/kerekparok.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Robert Lamb (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_a_row_of_bicycles_parked_at_Trafalgar_Square_-_geograph.org.uk_-_5548304.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+      "id": "memory-ajtok-jelenet",
+      "path": "assets/memory/ajtok.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Enrico Strocchi (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colorful_doors_in_Kinsale.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+      "id": "memory-teglahazak-jelenet",
+      "path": "assets/memory/teglahazak.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Thomas Fuhrmann (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shrewsbury_colorful_doors_at_Frankwell_street.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "memory-emeletes-busz-jelenet",
+      "path": "assets/memory/emeletes-busz.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Craig Wallace (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Highland_Scotbus_double-decker_bus,_on_Torvean_Avenue_-_geograph.org.uk_-_4047018.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+      "id": "memory-szelmalmok-jelenet",
+      "path": "assets/memory/szelmalmok.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Tarod (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0 nl",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_windmills_of_Kinderdijk.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en"
+    },
+    {
+      "id": "memory-sakktabla-jelenet",
+      "path": "assets/memory/sakktabla.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Wilfredo Rodríguez (Wilfredor) (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chess_game_Staunton_No._6_perfil_view_8.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+      "id": "memory-tehenek-jelenet",
+      "path": "assets/memory/tehenek.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: OleNeitzel (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grazing_cows_near_Ales_Stenar.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "id": "memory-ruhaszarito-jelenet",
+      "path": "assets/memory/ruhaszarito.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Neil Theasby (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Washing_line_in_recess_beneath_Nottingham_Castle_-_geograph.org.uk_-_2239926.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+      "id": "memory-garazs-jelenet",
+      "path": "assets/memory/garazs.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Federal Bureau of Investigation (Wikimedia Commons), vágva és átméretezve",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:EFTA00002614_-_Cluttered_garage_with_tools_equipment_and_supplies_hanging_on_the_blue_wall_a_workbench_and_a_large_fan_in_the_corner.jpg"
+    },
+    {
+      "id": "memory-muffinok-jelenet",
+      "path": "assets/memory/muffinok.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: AlphaLemur (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Australian_butterfly_cupcakes_01.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "id": "memory-sator-jelenet",
+      "path": "assets/memory/sator.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Einir Pritchard (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dinas_camping_-_geograph.org.uk_-_1731943.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+      "id": "memory-sipalya-jelenet",
+      "path": "assets/memory/sipalya.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Neil Doherty, published by Delta Press of W. Nyack, NY (Wikimedia Commons), vágva és átméretezve",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Double_chair_lift,_Mount_Ski_Ski_Area,_Holyoke,_Massachusetts_(c._1969).jpg"
+    },
+    {
+      "id": "memory-tulipanagyas-jelenet",
+      "path": "assets/memory/tulipanagyas.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Leonid Dzhepko (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flower-bed-Moscow.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "memory-macska-ablak-jelenet",
+      "path": "assets/memory/macska-ablak.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Pudelek (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:P%C5%99%C3%ADchovice_-_old_window_and_cat.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "memory-kutyak-jelenet",
+      "path": "assets/memory/kutyak.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Chiara Coetzee from Menlo Park, CA, USA (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dogs_at_Marymoor_Park_(3618931116).jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+      "id": "memory-ceruzak-jelenet",
+      "path": "assets/memory/ceruzak.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: MichaelMaggs (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colouring_pencils.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "memory-cipok-jelenet",
+      "path": "assets/memory/cipok.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Tomascastelazo (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shoes_in_a_spanish_shoe_store.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "memory-kalapok-jelenet",
+      "path": "assets/memory/kalapok.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Garry Knight from London, England (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hats_(3063874316).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "memory-szusi-jelenet",
+      "path": "assets/memory/szusi.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Mojmir Churavy (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sushi_Plate_in_Organic_Sushi_Prague_4.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+      "id": "memory-paradicsomkosar-jelenet",
+      "path": "assets/memory/paradicsomkosar.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: George Chernilevsky (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tomatoes_in_basket_2026_G2.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "id": "memory-uborkakosar-jelenet",
+      "path": "assets/memory/uborkakosar.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: George Chernilevsky (Wikimedia Commons), vágva és átméretezve",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Basket_with_vegetables_2017_G1.jpg"
+    },
+    {
+      "id": "memory-postaladak-jelenet",
+      "path": "assets/memory/postaladak.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Mavencostseg (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Row_of_Mailboxes_on_a_Sidewalk_in_Midtown_Manhattan,_New_York_City_(MV-NYC-0473).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "id": "memory-lampionok-jelenet",
+      "path": "assets/memory/lampionok.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Bernard Gagnon (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paper_lanterns_at_Tongdosa_Temple_01.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+      "id": "memory-csonakok-jelenet",
+      "path": "assets/memory/csonakok.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Colin Kinnear (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rowing_boats_at_Grasmere_-_geograph.org.uk_-_7447514.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+      "id": "memory-park-hid-jelenet",
+      "path": "assets/memory/park-hid.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Robin Webster (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Footbridge_over_River_Colne,_Oxhey_Park_-_geograph.org.uk_-_6894246.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+      "id": "memory-torpek-jelenet",
+      "path": "assets/memory/torpek.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Trogain (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garden_gnomes_-_Uraj%C3%A4rvi_Manor_Museum.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "memory-szines-szekek-jelenet",
+      "path": "assets/memory/szines-szekek.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Vegasjon (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colorful_chairs_in_Harvard_Yard.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "memory-sutemenyes-pult-jelenet",
+      "path": "assets/memory/sutemenyes-pult.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: juggadery (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:P%C3%A2tisserie_in_Gosaba_(24129480971).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+      "id": "memory-halaszcsonak-jelenet",
+      "path": "assets/memory/halaszcsonak.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Ввласенко (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fishing_boats_in_Ano_Symi_harbor._Greece.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "memory-fureszhal-jelenet",
+      "path": "assets/memory/fureszhal.jpg",
+      "altHu": "Fénykép a Figyeltél? játékhoz",
+      "credit": "Fotó: Diliff (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pristis_pristis_-_Georgia_Aquarium_Jan_2006.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
     }
   ]
 }

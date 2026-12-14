@@ -82,7 +82,7 @@ describe('Mire való ez?', () => {
 
   it('shows the object with neutral alt text and no answer before reveal', () => {
     renderSession(challenge);
-    expect(screen.getByRole('img')).toHaveAccessibleName('Egy ismeretlen tárgy rajza');
+    expect(screen.getByRole('img')).toHaveAccessibleName('Egy ismeretlen tárgy fényképe');
     expect(screen.queryByText(question.answerHu)).not.toBeInTheDocument();
     expect(screen.queryByText(/almapucoló/)).not.toBeInTheDocument();
     expect(screen.queryByText(question.explanationHu!)).not.toBeInTheDocument();
@@ -92,7 +92,7 @@ describe('Mire való ez?', () => {
     renderSession(step(challenge, { type: 'REVEAL' }));
     expect(screen.getByRole('heading', { name: question.answerHu })).toBeInTheDocument();
     expect(screen.getByRole('img')).toHaveAccessibleName(`A megfejtés: ${question.answerHu}`);
-    expect(screen.getByRole('img').getAttribute('src')).toContain('almahamozo-hasznalat.svg');
+    expect(screen.getByRole('img').getAttribute('src')).toContain('almahamozo-hasznalat.jpg');
     expect(screen.getByText(question.explanationHu!)).toBeInTheDocument();
   });
 

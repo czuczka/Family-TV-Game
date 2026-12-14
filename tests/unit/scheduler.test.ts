@@ -56,7 +56,7 @@ describe('createSchedule', () => {
       const games = createSchedule(questions, {
         gameIds: PLAYABLE_GAME_IDS,
         difficulty: 'family',
-        roundCount: 500,
+        roundCount: questions.length + 10,
         seed,
       }).map(gameOf);
       expect(games).toHaveLength(questions.length);
@@ -105,7 +105,7 @@ describe('createSchedule', () => {
     const memory = createSchedule(questions, {
       gameIds: ['memory'],
       difficulty: 'family',
-      roundCount: 20,
+      roundCount: 200,
       seed: 1,
     });
     expect(memory.length).toBe(

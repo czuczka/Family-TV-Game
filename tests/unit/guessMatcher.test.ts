@@ -14,5 +14,8 @@ describe('Pixeltipp guess matching', () => {
   it('rejects unrelated answers and empty input', () => {
     expect(isAcceptedPixelGuess('körte', ['Kerékpár', 'bicikli'])).toBe(false);
     expect(isAcceptedPixelGuess('   ', ['Bagoly'])).toBe(false);
+    // Very short answers need an exact match, so `sas` never opens `Sün`.
+    expect(isAcceptedPixelGuess('sas', ['Sün', 'sündisznó'])).toBe(false);
+    expect(isAcceptedPixelGuess('sun', ['Sün', 'sündisznó'])).toBe(true);
   });
 });

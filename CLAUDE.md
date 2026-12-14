@@ -30,6 +30,8 @@ Stack: Vite + React + TypeScript, Vitest + Testing Library, Playwright, ESLint, 
 - `public/assets/<game>/` — original local SVG assets
 - `tests/unit/*.test.ts(x)`, `tests/e2e/*.spec.ts` (viewports tv-720p, tv-1080p, tv-1366)
 - `scripts/check.mjs` — compact verification runner (see below)
+- `scripts/content-review.mjs` (review sheet) + `review-server.mjs`/`review-page.html` (local
+  review page that writes marks into `docs/content-review.md`)
 
 ## Which doc to read (read only the section you need)
 

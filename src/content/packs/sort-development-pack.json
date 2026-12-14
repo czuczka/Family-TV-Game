@@ -122,7 +122,7 @@
       "id": "sort-allatok-tomege",
       "gameId": "sort",
       "promptHu": "Rendezzétek sorba az állatokat a legkönnyebbtől a legnehezebbig!",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "tags": ["development"],
       "items": [
         {
@@ -207,7 +207,7 @@
       "id": "sort-tortenelem",
       "gameId": "sort",
       "promptHu": "Rendezzétek időrendbe az eseményeket, a legkorábbitól!",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "tags": ["development"],
       "items": [
         {
@@ -285,6 +285,2165 @@
         "https://en.wikipedia.org/wiki/Mont_Blanc",
         "https://en.wikipedia.org/wiki/K%C3%A9kes",
         "https://en.wikipedia.org/wiki/Eiffel_Tower"
+      ]
+    },
+    {
+      "id": "sort-sebesseg",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a leglassabbtól a leggyorsabbig!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "csiga",
+          "labelHu": "Kerti csiga",
+          "value": 0.05,
+          "displayValueHu": "kb. 0,05 km/h"
+        },
+        {
+          "id": "futo",
+          "labelHu": "Leggyorsabb emberi futó",
+          "value": 44,
+          "displayValueHu": "kb. 44 km/h"
+        },
+        {
+          "id": "lo",
+          "labelHu": "Vágtató versenyló",
+          "value": 70,
+          "displayValueHu": "kb. 70 km/h"
+        },
+        {
+          "id": "gepard",
+          "labelHu": "Gepárd",
+          "value": 100,
+          "displayValueHu": "kb. 100 km/h"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "km/h",
+      "explanationHu": "Kerekített csúcssebességek. A gepárd a leggyorsabb szárazföldi állat; Usain Bolt rekordfutása közben rövid ideig kb. 44 km/h-val haladt.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cheetah",
+        "https://en.wikipedia.org/wiki/Usain_Bolt",
+        "https://en.wikipedia.org/wiki/Horse_gait",
+        "https://en.wikipedia.org/wiki/Snail"
+      ]
+    },
+    {
+      "id": "sort-bolygok-merete",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a bolygókat a legnagyobbtól a legkisebbig!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "jupiter",
+          "labelHu": "Jupiter",
+          "value": 139820,
+          "displayValueHu": "kb. 140 000 km"
+        },
+        {
+          "id": "szaturnusz",
+          "labelHu": "Szaturnusz",
+          "value": 116460,
+          "displayValueHu": "kb. 116 000 km"
+        },
+        {
+          "id": "fold",
+          "labelHu": "Föld",
+          "value": 12742,
+          "displayValueHu": "kb. 12 700 km"
+        },
+        {
+          "id": "mars",
+          "labelHu": "Mars",
+          "value": 6779,
+          "displayValueHu": "kb. 6800 km"
+        },
+        {
+          "id": "merkur",
+          "labelHu": "Merkúr",
+          "value": 4879,
+          "displayValueHu": "kb. 4900 km"
+        }
+      ],
+      "direction": "descending",
+      "unitHu": "km átmérő",
+      "explanationHu": "Az átmérők kerekítettek. A Jupiter a Naprendszer legnagyobb, a Merkúr a legkisebb bolygója.",
+      "sources": ["https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size"]
+    },
+    {
+      "id": "sort-talalmanyok",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek időrendbe, a legkorábbitól!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "konyvnyomtatas",
+          "labelHu": "Gutenberg nyomdája",
+          "value": 1450,
+          "displayValueHu": "1450 körül"
+        },
+        {
+          "id": "telefon",
+          "labelHu": "Bell telefonja",
+          "value": 1876,
+          "displayValueHu": "1876"
+        },
+        {
+          "id": "repules",
+          "labelHu": "A Wright fivérek első motoros repülése",
+          "value": 1903,
+          "displayValueHu": "1903"
+        },
+        {
+          "id": "urrepules",
+          "labelHu": "Gagarin űrrepülése",
+          "value": 1961,
+          "displayValueHu": "1961"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "év",
+      "explanationHu": "Gutenberg nyomdája 1450 körül indult, Bell 1876-ban kapott szabadalmat a telefonra, a Wright fivérek 1903-ban repültek, Gagarin 1961-ben jutott a világűrbe.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Printing_press",
+        "https://en.wikipedia.org/wiki/Invention_of_the_telephone",
+        "https://en.wikipedia.org/wiki/Wright_brothers",
+        "https://en.wikipedia.org/wiki/Vostok_1"
+      ]
+    },
+    {
+      "id": "sort-uralkodok",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba az uralkodókat aszerint, hogy ki lépett előbb trónra!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "istvan",
+          "labelHu": "Szent István",
+          "value": 1000,
+          "displayValueHu": "1000 körül"
+        },
+        {
+          "id": "bela",
+          "labelHu": "IV. Béla",
+          "value": 1235,
+          "displayValueHu": "1235"
+        },
+        {
+          "id": "matyas",
+          "labelHu": "Mátyás király",
+          "value": 1458,
+          "displayValueHu": "1458"
+        },
+        {
+          "id": "maria-terezia",
+          "labelHu": "Mária Terézia",
+          "value": 1740,
+          "displayValueHu": "1740"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "év",
+      "explanationHu": "István 1000 körül lett király, IV. Béla 1235-ben, Mátyás 1458-ban, Mária Terézia 1740-ben került trónra.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Stephen_I_of_Hungary",
+        "https://en.wikipedia.org/wiki/B%C3%A9la_IV_of_Hungary",
+        "https://en.wikipedia.org/wiki/Matthias_Corvinus",
+        "https://en.wikipedia.org/wiki/Maria_Theresa"
+      ]
+    },
+    {
+      "id": "sort-orszagok-terulete",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba az országokat terület szerint, a legnagyobbtól!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "oroszorszag",
+          "labelHu": "Oroszország",
+          "value": 17098,
+          "displayValueHu": "kb. 17,1 millió km²"
+        },
+        {
+          "id": "kanada",
+          "labelHu": "Kanada",
+          "value": 9985,
+          "displayValueHu": "kb. 10,0 millió km²"
+        },
+        {
+          "id": "brazilia",
+          "labelHu": "Brazília",
+          "value": 8516,
+          "displayValueHu": "kb. 8,5 millió km²"
+        },
+        {
+          "id": "ausztralia",
+          "labelHu": "Ausztrália",
+          "value": 7688,
+          "displayValueHu": "kb. 7,7 millió km²"
+        },
+        {
+          "id": "magyarorszag",
+          "labelHu": "Magyarország",
+          "value": 93,
+          "displayValueHu": "kb. 93 ezer km²"
+        }
+      ],
+      "direction": "descending",
+      "unitHu": "ezer km²",
+      "explanationHu": "Oroszország a világ legnagyobb területű országa; Magyarország nagyjából kétszázszor kisebb nála.",
+      "sources": ["https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"]
+    },
+    {
+      "id": "sort-etkezesek",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek időrendbe a nap étkezéseit, a legkorábbitól!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "reggeli",
+          "labelHu": "Reggeli",
+          "value": 7,
+          "displayValueHu": "reggel"
+        },
+        {
+          "id": "tizorai",
+          "labelHu": "Tízórai",
+          "value": 10,
+          "displayValueHu": "délelőtt"
+        },
+        {
+          "id": "ebed",
+          "labelHu": "Ebéd",
+          "value": 12,
+          "displayValueHu": "délben"
+        },
+        {
+          "id": "uzsonna",
+          "labelHu": "Uzsonna",
+          "value": 16,
+          "displayValueHu": "délután"
+        },
+        {
+          "id": "vacsora",
+          "labelHu": "Vacsora",
+          "value": 19,
+          "displayValueHu": "este"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "napszak",
+      "explanationHu": "A nap reggelivel kezdődik, és vacsorával zárul."
+    },
+    {
+      "id": "sort-napszakok",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba egy nap részeit, a legkorábbitól!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "hajnal",
+          "labelHu": "Hajnal",
+          "value": 5,
+          "displayValueHu": "kb. 5 óra"
+        },
+        {
+          "id": "del",
+          "labelHu": "Dél",
+          "value": 12,
+          "displayValueHu": "12 óra"
+        },
+        {
+          "id": "alkonyat",
+          "labelHu": "Alkonyat",
+          "value": 19,
+          "displayValueHu": "kb. 19 óra"
+        },
+        {
+          "id": "ejfel",
+          "labelHu": "Éjfél",
+          "value": 24,
+          "displayValueHu": "24 óra"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "óra",
+      "explanationHu": "Hajnalban kel fel a nap, délben áll a legmagasabban, alkonyatkor lemegy, éjfélkor ér véget a nap."
+    },
+    {
+      "id": "sort-unnepek",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba az ünnepeket az év elejétől!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "valentin",
+          "labelHu": "Valentin-nap",
+          "value": 45,
+          "displayValueHu": "február 14."
+        },
+        {
+          "id": "marcius-15",
+          "labelHu": "Nemzeti ünnep (március 15.)",
+          "value": 74,
+          "displayValueHu": "március 15."
+        },
+        {
+          "id": "augusztus-20",
+          "labelHu": "Államalapítás ünnepe",
+          "value": 232,
+          "displayValueHu": "augusztus 20."
+        },
+        {
+          "id": "mikulas",
+          "labelHu": "Mikulás",
+          "value": 340,
+          "displayValueHu": "december 6."
+        },
+        {
+          "id": "karacsony",
+          "labelHu": "Szenteste",
+          "value": 358,
+          "displayValueHu": "december 24."
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "nap",
+      "explanationHu": "Februárban a Valentin-nap, márciusban a nemzeti ünnep, augusztusban az államalapítás, decemberben előbb a Mikulás, aztán a Szenteste jön.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Public_holidays_in_Hungary",
+        "https://en.wikipedia.org/wiki/Valentine%27s_Day",
+        "https://en.wikipedia.org/wiki/Saint_Nicholas_Day"
+      ]
+    },
+    {
+      "id": "sort-kerekek",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a kerekek száma szerint, a legkevesebbtől!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "egykereku",
+          "labelHu": "Egykerekű",
+          "value": 1,
+          "displayValueHu": "1 kerék"
+        },
+        {
+          "id": "kerekpar",
+          "labelHu": "Kerékpár",
+          "value": 2,
+          "displayValueHu": "2 kerék"
+        },
+        {
+          "id": "tricikli",
+          "labelHu": "Tricikli",
+          "value": 3,
+          "displayValueHu": "3 kerék"
+        },
+        {
+          "id": "szemelyauto",
+          "labelHu": "Személyautó",
+          "value": 4,
+          "displayValueHu": "4 kerék"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "kerék",
+      "explanationHu": "Az egykerekűnek egy, a kerékpárnak kettő, a triciklinek három, az autónak négy kereke van."
+    },
+    {
+      "id": "sort-het-napjai",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a napokat a hét elejétől!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "hetfo",
+          "labelHu": "Hétfő",
+          "value": 1,
+          "displayValueHu": "1. nap"
+        },
+        {
+          "id": "szerda",
+          "labelHu": "Szerda",
+          "value": 3,
+          "displayValueHu": "3. nap"
+        },
+        {
+          "id": "csutortok",
+          "labelHu": "Csütörtök",
+          "value": 4,
+          "displayValueHu": "4. nap"
+        },
+        {
+          "id": "szombat",
+          "labelHu": "Szombat",
+          "value": 6,
+          "displayValueHu": "6. nap"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "nap",
+      "explanationHu": "A hét hétfővel kezdődik, a szerda a közepe, a szombat a hétvége első napja."
+    },
+    {
+      "id": "sort-palacsinta",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a palacsintasütés lépéseit!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "teszta-kikeverese",
+          "labelHu": "Tészta kikeverése",
+          "value": 1,
+          "displayValueHu": "1. lépés"
+        },
+        {
+          "id": "teszta-a-serpenyobe",
+          "labelHu": "Tészta a serpenyőbe",
+          "value": 2,
+          "displayValueHu": "2. lépés"
+        },
+        {
+          "id": "megforditas",
+          "labelHu": "Megfordítás",
+          "value": 3,
+          "displayValueHu": "3. lépés"
+        },
+        {
+          "id": "megkenes-lekvarral",
+          "labelHu": "Megkenés lekvárral",
+          "value": 4,
+          "displayValueHu": "4. lépés"
+        },
+        {
+          "id": "feltekeres",
+          "labelHu": "Feltekerés",
+          "value": 5,
+          "displayValueHu": "5. lépés"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "lépés",
+      "explanationHu": "Előbb a tészta készül el, aztán kisütjük mindkét oldalát, végül megtöltjük és feltekerjük."
+    },
+    {
+      "id": "sort-beka",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a béka fejlődését, az elejétől!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "bekapete",
+          "labelHu": "Békapete",
+          "value": 1,
+          "displayValueHu": "1. szakasz"
+        },
+        {
+          "id": "ebihal",
+          "labelHu": "Ebihal",
+          "value": 2,
+          "displayValueHu": "2. szakasz"
+        },
+        {
+          "id": "labas-ebihal",
+          "labelHu": "Lábas ebihal",
+          "value": 3,
+          "displayValueHu": "3. szakasz"
+        },
+        {
+          "id": "kifejlett-beka",
+          "labelHu": "Kifejlett béka",
+          "value": 4,
+          "displayValueHu": "4. szakasz"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "szakasz",
+      "explanationHu": "A petéből ebihal kel ki, amelynek előbb lába nő, majd elveszíti a farkát, és békává alakul.",
+      "sources": ["https://en.wikipedia.org/wiki/Tadpole", "https://en.wikipedia.org/wiki/Frog"]
+    },
+    {
+      "id": "sort-lepke",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a lepke fejlődését, az elejétől!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "pete",
+          "labelHu": "Pete",
+          "value": 1,
+          "displayValueHu": "1. szakasz"
+        },
+        {
+          "id": "hernyo",
+          "labelHu": "Hernyó",
+          "value": 2,
+          "displayValueHu": "2. szakasz"
+        },
+        {
+          "id": "bab",
+          "labelHu": "Báb",
+          "value": 3,
+          "displayValueHu": "3. szakasz"
+        },
+        {
+          "id": "lepke",
+          "labelHu": "Lepke",
+          "value": 4,
+          "displayValueHu": "4. szakasz"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "szakasz",
+      "explanationHu": "A petéből hernyó kel ki, amely bebábozódik, és a bábból bújik elő a lepke."
+    },
+    {
+      "id": "sort-noveny",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba, hogyan fejlődik egy növény!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "mag",
+          "labelHu": "Mag",
+          "value": 1,
+          "displayValueHu": "1. szakasz"
+        },
+        {
+          "id": "csira",
+          "labelHu": "Csíra",
+          "value": 2,
+          "displayValueHu": "2. szakasz"
+        },
+        {
+          "id": "bimbo",
+          "labelHu": "Bimbó",
+          "value": 3,
+          "displayValueHu": "3. szakasz"
+        },
+        {
+          "id": "virag",
+          "labelHu": "Virág",
+          "value": 4,
+          "displayValueHu": "4. szakasz"
+        },
+        {
+          "id": "termes",
+          "labelHu": "Termés",
+          "value": 5,
+          "displayValueHu": "5. szakasz"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "szakasz",
+      "explanationHu": "A magból csíra lesz, a növény bimbót hoz, abból virág nyílik, és a virágból fejlődik a termés."
+    },
+    {
+      "id": "sort-szivarvany",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a szivárvány színeit, a külső ívtől befelé!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "piros",
+          "labelHu": "Piros",
+          "value": 1,
+          "displayValueHu": "legkülső"
+        },
+        {
+          "id": "narancssarga",
+          "labelHu": "Narancssárga",
+          "value": 2,
+          "displayValueHu": "2. sáv"
+        },
+        {
+          "id": "sarga",
+          "labelHu": "Sárga",
+          "value": 3,
+          "displayValueHu": "3. sáv"
+        },
+        {
+          "id": "zold",
+          "labelHu": "Zöld",
+          "value": 4,
+          "displayValueHu": "4. sáv"
+        },
+        {
+          "id": "kek",
+          "labelHu": "Kék",
+          "value": 5,
+          "displayValueHu": "5. sáv"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "sáv",
+      "explanationHu": "A szivárvány külső íve piros, utána narancs, sárga, zöld, kék, majd indigó és ibolya következik."
+    },
+    {
+      "id": "sort-gyumolcsok",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a gyümölcsöket a legkisebbtől a legnagyobbig!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "szoloszem",
+          "labelHu": "Szőlőszem",
+          "value": 5,
+          "displayValueHu": "kb. 5 g"
+        },
+        {
+          "id": "szilva",
+          "labelHu": "Szilva",
+          "value": 40,
+          "displayValueHu": "kb. 40 g"
+        },
+        {
+          "id": "alma",
+          "labelHu": "Alma",
+          "value": 180,
+          "displayValueHu": "kb. 180 g"
+        },
+        {
+          "id": "gorogdinnye",
+          "labelHu": "Görögdinnye",
+          "value": 5000,
+          "displayValueHu": "kb. 5 kg"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "gramm",
+      "explanationHu": "Egy szem szőlő pár gramm, egy görögdinnye akár több kiló is lehet."
+    },
+    {
+      "id": "sort-idoegysegek",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a legrövidebbtől a leghosszabbig!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "egy-het",
+          "labelHu": "Egy hét",
+          "value": 7,
+          "displayValueHu": "7 nap"
+        },
+        {
+          "id": "egy-honap",
+          "labelHu": "Egy hónap",
+          "value": 30,
+          "displayValueHu": "kb. 30 nap"
+        },
+        {
+          "id": "egy-ev",
+          "labelHu": "Egy év",
+          "value": 365,
+          "displayValueHu": "365 nap"
+        },
+        {
+          "id": "egy-evtized",
+          "labelHu": "Egy évtized",
+          "value": 3652,
+          "displayValueHu": "10 év"
+        },
+        {
+          "id": "egy-evszazad",
+          "labelHu": "Egy évszázad",
+          "value": 36524,
+          "displayValueHu": "100 év"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "nap",
+      "explanationHu": "Négy hét nagyjából egy hónap, tizenkét hónap egy év, tíz év egy évtized, száz év egy évszázad."
+    },
+    {
+      "id": "sort-szolmizacio",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a hangokat a skálán felfelé!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "do",
+          "labelHu": "Dó",
+          "value": 1,
+          "displayValueHu": "1. hang"
+        },
+        {
+          "id": "re",
+          "labelHu": "Ré",
+          "value": 2,
+          "displayValueHu": "2. hang"
+        },
+        {
+          "id": "mi",
+          "labelHu": "Mi",
+          "value": 3,
+          "displayValueHu": "3. hang"
+        },
+        {
+          "id": "fa",
+          "labelHu": "Fá",
+          "value": 4,
+          "displayValueHu": "4. hang"
+        },
+        {
+          "id": "szo",
+          "labelHu": "Szó",
+          "value": 5,
+          "displayValueHu": "5. hang"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "hang",
+      "explanationHu": "A skála: dó, ré, mi, fá, szó, lá, ti, dó."
+    },
+    {
+      "id": "sort-dobogo",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba az érmeket a dobogó szerint, az első helytől!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "aranyerem",
+          "labelHu": "Aranyérem",
+          "value": 1,
+          "displayValueHu": "1. hely"
+        },
+        {
+          "id": "ezusterem",
+          "labelHu": "Ezüstérem",
+          "value": 2,
+          "displayValueHu": "2. hely"
+        },
+        {
+          "id": "bronzerem",
+          "labelHu": "Bronzérem",
+          "value": 3,
+          "displayValueHu": "3. hely"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "helyezés",
+      "explanationHu": "Az első helyezett aranyat, a második ezüstöt, a harmadik bronzot kap."
+    },
+    {
+      "id": "sort-vonosok",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a vonós hangszereket a legkisebbtől a legnagyobbig!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "hegedu",
+          "labelHu": "Hegedű",
+          "value": 60,
+          "displayValueHu": "kb. 60 cm"
+        },
+        {
+          "id": "bracsa",
+          "labelHu": "Brácsa",
+          "value": 68,
+          "displayValueHu": "kb. 68 cm"
+        },
+        {
+          "id": "gordonka",
+          "labelHu": "Gordonka",
+          "value": 120,
+          "displayValueHu": "kb. 120 cm"
+        },
+        {
+          "id": "nagybogo",
+          "labelHu": "Nagybőgő",
+          "value": 180,
+          "displayValueHu": "kb. 180 cm"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "centiméter",
+      "explanationHu": "Minél nagyobb a vonós hangszer, annál mélyebb a hangja: a nagybőgő a legmélyebb.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Violin",
+        "https://en.wikipedia.org/wiki/Viola",
+        "https://en.wikipedia.org/wiki/Cello",
+        "https://en.wikipedia.org/wiki/Double_bass"
+      ]
+    },
+    {
+      "id": "sort-kutyak",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a kutyafajtákat a legkönnyebbtől!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "csivava",
+          "labelHu": "Csivava",
+          "value": 2,
+          "displayValueHu": "kb. 2 kg"
+        },
+        {
+          "id": "tacsko",
+          "labelHu": "Tacskó",
+          "value": 9,
+          "displayValueHu": "kb. 9 kg"
+        },
+        {
+          "id": "nemet-juhasz",
+          "labelHu": "Németjuhász",
+          "value": 35,
+          "displayValueHu": "kb. 35 kg"
+        },
+        {
+          "id": "bernathegyi",
+          "labelHu": "Bernáthegyi",
+          "value": 75,
+          "displayValueHu": "kb. 75 kg"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "kilogramm",
+      "explanationHu": "A csivava az egyik legkisebb kutyafajta, a bernáthegyi pedig az egyik legnehezebb: akár 70–90 kg is lehet."
+    },
+    {
+      "id": "sort-iskola",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba, ki hova jár, a legkisebbektől!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "bolcsode",
+          "labelHu": "Bölcsőde",
+          "value": 1,
+          "displayValueHu": "1."
+        },
+        {
+          "id": "ovoda",
+          "labelHu": "Óvoda",
+          "value": 2,
+          "displayValueHu": "2."
+        },
+        {
+          "id": "altalanos-iskola",
+          "labelHu": "Általános iskola",
+          "value": 3,
+          "displayValueHu": "3."
+        },
+        {
+          "id": "kozepiskola",
+          "labelHu": "Középiskola",
+          "value": 4,
+          "displayValueHu": "4."
+        },
+        {
+          "id": "egyetem",
+          "labelHu": "Egyetem",
+          "value": 5,
+          "displayValueHu": "5."
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "lépcső",
+      "explanationHu": "A bölcsődébe a legkisebbek járnak, az egyetemre az érettségi után lehet menni."
+    },
+    {
+      "id": "sort-jarmuvek",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a járműveket a legrövidebbtől a leghosszabbig!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "roller",
+          "labelHu": "Roller",
+          "value": 1,
+          "displayValueHu": "kb. 1 m"
+        },
+        {
+          "id": "kerekpar",
+          "labelHu": "Kerékpár",
+          "value": 1.8,
+          "displayValueHu": "kb. 1,8 m"
+        },
+        {
+          "id": "szemelyauto",
+          "labelHu": "Személyautó",
+          "value": 4.5,
+          "displayValueHu": "kb. 4,5 m"
+        },
+        {
+          "id": "csuklos-busz",
+          "labelHu": "Csuklós busz",
+          "value": 18,
+          "displayValueHu": "kb. 18 m"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "méter",
+      "explanationHu": "A csuklós busz két részből áll, ezért olyan hosszú, mint négy autó egymás után."
+    },
+    {
+      "id": "sort-tojasok",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a tojásokat a legkisebbtől a legnagyobbig!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "furjtojas",
+          "labelHu": "Fürjtojás",
+          "value": 10,
+          "displayValueHu": "kb. 10 g"
+        },
+        {
+          "id": "tyuktojas",
+          "labelHu": "Tyúktojás",
+          "value": 60,
+          "displayValueHu": "kb. 60 g"
+        },
+        {
+          "id": "ludtojas",
+          "labelHu": "Lúdtojás",
+          "value": 160,
+          "displayValueHu": "kb. 160 g"
+        },
+        {
+          "id": "strucctojas",
+          "labelHu": "Strucctojás",
+          "value": 1400,
+          "displayValueHu": "kb. 1,4 kg"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "gramm",
+      "explanationHu": "A strucc tojása a legnagyobb madártojás: annyi, mint két tucat tyúktojás."
+    },
+    {
+      "id": "sort-hosszegysegek",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a hosszmértékeket a legrövidebbtől!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "millimeter",
+          "labelHu": "Milliméter",
+          "value": 0.001,
+          "displayValueHu": "0,001 m"
+        },
+        {
+          "id": "centimeter",
+          "labelHu": "Centiméter",
+          "value": 0.01,
+          "displayValueHu": "0,01 m"
+        },
+        {
+          "id": "meter",
+          "labelHu": "Méter",
+          "value": 1,
+          "displayValueHu": "1 m"
+        },
+        {
+          "id": "kilometer",
+          "labelHu": "Kilométer",
+          "value": 1000,
+          "displayValueHu": "1000 m"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "méter",
+      "explanationHu": "Tíz milliméter egy centiméter, száz centiméter egy méter, ezer méter egy kilométer."
+    },
+    {
+      "id": "sort-hu-varosok",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a városokat lakosságuk szerint, a legnépesebbtől!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "budapest",
+          "labelHu": "Budapest",
+          "value": 1700000,
+          "displayValueHu": "kb. 1,7 millió"
+        },
+        {
+          "id": "debrecen",
+          "labelHu": "Debrecen",
+          "value": 200000,
+          "displayValueHu": "kb. 200 ezer"
+        },
+        {
+          "id": "szeged",
+          "labelHu": "Szeged",
+          "value": 160000,
+          "displayValueHu": "kb. 160 ezer"
+        },
+        {
+          "id": "pecs",
+          "labelHu": "Pécs",
+          "value": 140000,
+          "displayValueHu": "kb. 140 ezer"
+        }
+      ],
+      "direction": "descending",
+      "unitHu": "lakos",
+      "explanationHu": "Budapest után Debrecen Magyarország második legnépesebb városa.",
+      "sources": ["https://en.wikipedia.org/wiki/List_of_cities_and_towns_of_Hungary"]
+    },
+    {
+      "id": "sort-kontinensek",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a kontinenseket terület szerint, a legnagyobbtól!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "azsia",
+          "labelHu": "Ázsia",
+          "value": 44.6,
+          "displayValueHu": "kb. 44,6 millió km²"
+        },
+        {
+          "id": "afrika",
+          "labelHu": "Afrika",
+          "value": 30.4,
+          "displayValueHu": "kb. 30,4 millió km²"
+        },
+        {
+          "id": "eszak-amerika",
+          "labelHu": "Észak-Amerika",
+          "value": 24.7,
+          "displayValueHu": "kb. 24,7 millió km²"
+        },
+        {
+          "id": "europa",
+          "labelHu": "Európa",
+          "value": 10.2,
+          "displayValueHu": "kb. 10,2 millió km²"
+        },
+        {
+          "id": "ausztralia-es-oceania",
+          "labelHu": "Ausztrália és Óceánia",
+          "value": 8.5,
+          "displayValueHu": "kb. 8,5 millió km²"
+        }
+      ],
+      "direction": "descending",
+      "unitHu": "millió km²",
+      "explanationHu": "Ázsia a legnagyobb, Ausztrália a legkisebb kontinens.",
+      "sources": ["https://en.wikipedia.org/wiki/Continent"]
+    },
+    {
+      "id": "sort-oceanok",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba az óceánokat a legnagyobbtól!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "csendes-ocean",
+          "labelHu": "Csendes-óceán",
+          "value": 165,
+          "displayValueHu": "kb. 165 millió km²"
+        },
+        {
+          "id": "atlanti-ocean",
+          "labelHu": "Atlanti-óceán",
+          "value": 106,
+          "displayValueHu": "kb. 106 millió km²"
+        },
+        {
+          "id": "indiai-ocean",
+          "labelHu": "Indiai-óceán",
+          "value": 70,
+          "displayValueHu": "kb. 70 millió km²"
+        },
+        {
+          "id": "eszaki-sarki-ocean",
+          "labelHu": "Északi-sarki-óceán",
+          "value": 14,
+          "displayValueHu": "kb. 14 millió km²"
+        }
+      ],
+      "direction": "descending",
+      "unitHu": "millió km²",
+      "explanationHu": "A Csendes-óceán nagyobb, mint a Föld összes szárazföldje együtt.",
+      "sources": ["https://en.wikipedia.org/wiki/Ocean"]
+    },
+    {
+      "id": "sort-eu-folyok",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a folyókat hosszuk szerint, a leghosszabbtól!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "volga",
+          "labelHu": "Volga",
+          "value": 3530,
+          "displayValueHu": "kb. 3530 km"
+        },
+        {
+          "id": "duna",
+          "labelHu": "Duna",
+          "value": 2850,
+          "displayValueHu": "kb. 2850 km"
+        },
+        {
+          "id": "rajna",
+          "labelHu": "Rajna",
+          "value": 1230,
+          "displayValueHu": "kb. 1230 km"
+        },
+        {
+          "id": "tisza",
+          "labelHu": "Tisza",
+          "value": 962,
+          "displayValueHu": "kb. 960 km"
+        }
+      ],
+      "direction": "descending",
+      "unitHu": "kilométer",
+      "explanationHu": "Európa leghosszabb folyója a Volga, a második a Duna.",
+      "sources": ["https://en.wikipedia.org/wiki/List_of_rivers_of_Europe"]
+    },
+    {
+      "id": "sort-labdak",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a labdákat a legkisebbtől a legnagyobbig!",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "pingponglabda",
+          "labelHu": "Pingponglabda",
+          "value": 40,
+          "displayValueHu": "40 mm"
+        },
+        {
+          "id": "golflabda",
+          "labelHu": "Golflabda",
+          "value": 42.7,
+          "displayValueHu": "kb. 43 mm"
+        },
+        {
+          "id": "teniszlabda",
+          "labelHu": "Teniszlabda",
+          "value": 67,
+          "displayValueHu": "kb. 67 mm"
+        },
+        {
+          "id": "kosarlabda",
+          "labelHu": "Kosárlabda",
+          "value": 239,
+          "displayValueHu": "kb. 24 cm"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "milliméter",
+      "explanationHu": "A pingponglabda csak egy hajszállal kisebb a golflabdánál.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Table_tennis",
+        "https://en.wikipedia.org/wiki/Golf_ball",
+        "https://en.wikipedia.org/wiki/Tennis_ball",
+        "https://en.wikipedia.org/wiki/Basketball_(ball)"
+      ]
+    },
+    {
+      "id": "sort-csapatletszam",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba, hány játékos van egy csapatból egyszerre a pályán, a legkevesebbtől!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "strandroplabda",
+          "labelHu": "Strandröplabda",
+          "value": 2,
+          "displayValueHu": "2 játékos"
+        },
+        {
+          "id": "kosarlabda",
+          "labelHu": "Kosárlabda",
+          "value": 5,
+          "displayValueHu": "5 játékos"
+        },
+        {
+          "id": "roplabda",
+          "labelHu": "Röplabda",
+          "value": 6,
+          "displayValueHu": "6 játékos"
+        },
+        {
+          "id": "labdarugas",
+          "labelHu": "Labdarúgás",
+          "value": 11,
+          "displayValueHu": "11 játékos"
+        },
+        {
+          "id": "rogbi",
+          "labelHu": "Rögbi",
+          "value": 15,
+          "displayValueHu": "15 játékos"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "játékos",
+      "explanationHu": "A strandröplabdában ketten, a rögbiben (rugby union) tizenöten vannak egy csapatban a pályán.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Beach_volleyball",
+        "https://en.wikipedia.org/wiki/Basketball",
+        "https://en.wikipedia.org/wiki/Volleyball",
+        "https://en.wikipedia.org/wiki/Association_football",
+        "https://en.wikipedia.org/wiki/Rugby_union"
+      ]
+    },
+    {
+      "id": "sort-epuletek",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba az építményeket a legmagasabbtól!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "burdzs-kalifa-dubaj",
+          "labelHu": "Burdzs Kalifa (Dubaj)",
+          "value": 828,
+          "displayValueHu": "828 m"
+        },
+        {
+          "id": "empire-state-building",
+          "labelHu": "Empire State Building",
+          "value": 443,
+          "displayValueHu": "443 m"
+        },
+        {
+          "id": "eiffel-torony",
+          "labelHu": "Eiffel-torony",
+          "value": 330,
+          "displayValueHu": "kb. 330 m"
+        },
+        {
+          "id": "a-big-ben-tornya",
+          "labelHu": "A Big Ben tornya",
+          "value": 96,
+          "displayValueHu": "kb. 96 m"
+        }
+      ],
+      "direction": "descending",
+      "unitHu": "méter",
+      "explanationHu": "A dubaji Burdzs Kalifa a világ legmagasabb épülete.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Burj_Khalifa",
+        "https://en.wikipedia.org/wiki/Empire_State_Building",
+        "https://en.wikipedia.org/wiki/Eiffel_Tower",
+        "https://en.wikipedia.org/wiki/Big_Ben"
+      ]
+    },
+    {
+      "id": "sort-feltalalasok",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek időrendbe a találmányokat, a legkorábbitól!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "kerek",
+          "labelHu": "Kerék",
+          "value": -3500,
+          "displayValueHu": "Kr. e. 3500 körül"
+        },
+        {
+          "id": "papir",
+          "labelHu": "Papír",
+          "value": 105,
+          "displayValueHu": "Kr. u. 105 körül"
+        },
+        {
+          "id": "gozgep",
+          "labelHu": "Gőzgép",
+          "value": 1712,
+          "displayValueHu": "1712"
+        },
+        {
+          "id": "izzolampa",
+          "labelHu": "Izzólámpa",
+          "value": 1879,
+          "displayValueHu": "1879"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "év",
+      "explanationHu": "A kereket több mint ötezer éve használják, a papírt Kínában találták fel, a gőzgép a 18. század elején jelent meg.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Wheel",
+        "https://en.wikipedia.org/wiki/Paper",
+        "https://en.wikipedia.org/wiki/Newcomen_atmospheric_engine",
+        "https://en.wikipedia.org/wiki/Incandescent_light_bulb"
+      ]
+    },
+    {
+      "id": "sort-vemhesseg",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba, meddig hordja a kicsinyét az anyaállat, a legrövidebbtől!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "hazi-eger",
+          "labelHu": "Házi egér",
+          "value": 20,
+          "displayValueHu": "kb. 3 hét"
+        },
+        {
+          "id": "macska",
+          "labelHu": "Macska",
+          "value": 65,
+          "displayValueHu": "kb. 2 hónap"
+        },
+        {
+          "id": "ember",
+          "labelHu": "Ember",
+          "value": 280,
+          "displayValueHu": "kb. 9 hónap"
+        },
+        {
+          "id": "lo",
+          "labelHu": "Ló",
+          "value": 340,
+          "displayValueHu": "kb. 11 hónap"
+        },
+        {
+          "id": "afrikai-elefant",
+          "labelHu": "Afrikai elefánt",
+          "value": 660,
+          "displayValueHu": "kb. 22 hónap"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "nap",
+      "explanationHu": "Az elefánt közel két évig hordja a borját, ez a leghosszabb a szárazföldi állatok között.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/House_mouse",
+        "https://en.wikipedia.org/wiki/Cat",
+        "https://en.wikipedia.org/wiki/Pregnancy",
+        "https://en.wikipedia.org/wiki/Horse",
+        "https://en.wikipedia.org/wiki/African_bush_elephant"
+      ]
+    },
+    {
+      "id": "sort-zeneszerzok",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a zeneszerzőket születésük szerint, a legkorábbitól!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "johann-sebastian-bach",
+          "labelHu": "Johann Sebastian Bach",
+          "value": 1685,
+          "displayValueHu": "1685"
+        },
+        {
+          "id": "wolfgang-amadeus-mozart",
+          "labelHu": "Wolfgang Amadeus Mozart",
+          "value": 1756,
+          "displayValueHu": "1756"
+        },
+        {
+          "id": "liszt-ferenc",
+          "labelHu": "Liszt Ferenc",
+          "value": 1811,
+          "displayValueHu": "1811"
+        },
+        {
+          "id": "bartok-bela",
+          "labelHu": "Bartók Béla",
+          "value": 1881,
+          "displayValueHu": "1881"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "év",
+      "explanationHu": "Bach a barokk, Mozart a klasszikus, Liszt a romantikus korban élt, Bartók a 20. század zeneszerzője.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Johann_Sebastian_Bach",
+        "https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart",
+        "https://en.wikipedia.org/wiki/Franz_Liszt",
+        "https://en.wikipedia.org/wiki/Béla_Bartók"
+      ]
+    },
+    {
+      "id": "sort-madarak",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a madarakat a legkönnyebbtől a legnehezebbig!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "kolibri",
+          "labelHu": "Kolibri",
+          "value": 4,
+          "displayValueHu": "kb. 4 g"
+        },
+        {
+          "id": "hazi-vereb",
+          "labelHu": "Házi veréb",
+          "value": 30,
+          "displayValueHu": "kb. 30 g"
+        },
+        {
+          "id": "hazigalamb",
+          "labelHu": "Házigalamb",
+          "value": 300,
+          "displayValueHu": "kb. 300 g"
+        },
+        {
+          "id": "feher-golya",
+          "labelHu": "Fehér gólya",
+          "value": 3400,
+          "displayValueHu": "kb. 3,4 kg"
+        },
+        {
+          "id": "strucc",
+          "labelHu": "Strucc",
+          "value": 110000,
+          "displayValueHu": "kb. 110 kg"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "gramm",
+      "explanationHu": "A kolibri a legkisebb, a strucc a legnagyobb ma élő madár.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hummingbird",
+        "https://en.wikipedia.org/wiki/House_sparrow",
+        "https://en.wikipedia.org/wiki/Rock_dove",
+        "https://en.wikipedia.org/wiki/White_stork",
+        "https://en.wikipedia.org/wiki/Common_ostrich"
+      ]
+    },
+    {
+      "id": "sort-eu-nepesseg",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba az országokat lakosságuk szerint, a legnépesebbtől!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "nemetorszag",
+          "labelHu": "Németország",
+          "value": 84000000,
+          "displayValueHu": "kb. 84 millió"
+        },
+        {
+          "id": "lengyelorszag",
+          "labelHu": "Lengyelország",
+          "value": 37000000,
+          "displayValueHu": "kb. 37 millió"
+        },
+        {
+          "id": "magyarorszag",
+          "labelHu": "Magyarország",
+          "value": 9600000,
+          "displayValueHu": "kb. 9,6 millió"
+        },
+        {
+          "id": "szlovakia",
+          "labelHu": "Szlovákia",
+          "value": 5400000,
+          "displayValueHu": "kb. 5,4 millió"
+        }
+      ],
+      "direction": "descending",
+      "unitHu": "lakos",
+      "explanationHu": "Németország az Európai Unió legnépesebb országa.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Germany",
+        "https://en.wikipedia.org/wiki/Poland",
+        "https://en.wikipedia.org/wiki/Hungary",
+        "https://en.wikipedia.org/wiki/Slovakia"
+      ]
+    },
+    {
+      "id": "sort-hu-hegyek",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a magyar hegyeket a legmagasabbtól!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "kekes",
+          "labelHu": "Kékes",
+          "value": 1014,
+          "displayValueHu": "1014 m"
+        },
+        {
+          "id": "dobogo-ko",
+          "labelHu": "Dobogó-kő",
+          "value": 699,
+          "displayValueHu": "kb. 700 m"
+        },
+        {
+          "id": "badacsony",
+          "labelHu": "Badacsony",
+          "value": 437,
+          "displayValueHu": "kb. 440 m"
+        },
+        {
+          "id": "gellert-hegy",
+          "labelHu": "Gellért-hegy",
+          "value": 235,
+          "displayValueHu": "kb. 235 m"
+        }
+      ],
+      "direction": "descending",
+      "unitHu": "méter",
+      "explanationHu": "A Kékes a Mátrában, a Dobogó-kő a Pilisben, a Badacsony a Balaton partján, a Gellért-hegy Budapesten van.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kékes",
+        "https://en.wikipedia.org/wiki/Dobogó-kő",
+        "https://en.wikipedia.org/wiki/Badacsony",
+        "https://en.wikipedia.org/wiki/Gellért_Hill"
+      ]
+    },
+    {
+      "id": "sort-elettartam",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba az állatokat aszerint, meddig élnek általában, a legrövidebbtől!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "hazi-eger",
+          "labelHu": "Házi egér",
+          "value": 2,
+          "displayValueHu": "kb. 2 év"
+        },
+        {
+          "id": "kutya",
+          "labelHu": "Kutya",
+          "value": 12,
+          "displayValueHu": "kb. 10–13 év"
+        },
+        {
+          "id": "lo",
+          "labelHu": "Ló",
+          "value": 28,
+          "displayValueHu": "kb. 25–30 év"
+        },
+        {
+          "id": "galapagosi-oriasteknos",
+          "labelHu": "Galápagosi óriásteknős",
+          "value": 100,
+          "displayValueHu": "akár 100 év felett"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "év",
+      "explanationHu": "Az óriásteknősök a leghosszabb életű szárazföldi állatok közé tartoznak.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/House_mouse",
+        "https://en.wikipedia.org/wiki/Dog",
+        "https://en.wikipedia.org/wiki/Horse",
+        "https://en.wikipedia.org/wiki/Galápagos_tortoise"
+      ]
+    },
+    {
+      "id": "sort-hu-tavak",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a tavakat vízfelületük szerint, a legnagyobbtól!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "balaton",
+          "labelHu": "Balaton",
+          "value": 592,
+          "displayValueHu": "kb. 590 km²"
+        },
+        {
+          "id": "ferto-to-teljes",
+          "labelHu": "Fertő-tó (teljes)",
+          "value": 315,
+          "displayValueHu": "kb. 315 km²"
+        },
+        {
+          "id": "tisza-to",
+          "labelHu": "Tisza-tó",
+          "value": 127,
+          "displayValueHu": "kb. 127 km²"
+        },
+        {
+          "id": "velencei-to",
+          "labelHu": "Velencei-tó",
+          "value": 26,
+          "displayValueHu": "kb. 26 km²"
+        }
+      ],
+      "direction": "descending",
+      "unitHu": "km²",
+      "explanationHu": "A Fertő-tó nagyobb része Ausztriában van; a Tisza-tó mesterséges tó.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Lake_Balaton",
+        "https://en.wikipedia.org/wiki/Lake_Neusiedl",
+        "https://en.wikipedia.org/wiki/Lake_Tisza",
+        "https://en.wikipedia.org/wiki/Lake_Velence"
+      ]
+    },
+    {
+      "id": "sort-palyak",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a játékteret hossza szerint, a legrövidebbtől!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "asztalitenisz-asztal",
+          "labelHu": "Asztalitenisz-asztal",
+          "value": 2.74,
+          "displayValueHu": "2,74 m"
+        },
+        {
+          "id": "teniszpalya",
+          "labelHu": "Teniszpálya",
+          "value": 23.77,
+          "displayValueHu": "23,77 m"
+        },
+        {
+          "id": "kosarlabdapalya",
+          "labelHu": "Kosárlabdapálya",
+          "value": 28,
+          "displayValueHu": "28 m"
+        },
+        {
+          "id": "labdarugopalya",
+          "labelHu": "Labdarúgópálya",
+          "value": 105,
+          "displayValueHu": "kb. 100–110 m"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "méter",
+      "explanationHu": "A focipálya hossza nem rögzített pontosan, de nemzetközi meccseken 100 és 110 méter között van.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Table_tennis",
+        "https://en.wikipedia.org/wiki/Tennis_court",
+        "https://en.wikipedia.org/wiki/Basketball_court",
+        "https://en.wikipedia.org/wiki/Football_pitch"
+      ]
+    },
+    {
+      "id": "sort-szivveres",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a szívverés gyorsasága szerint, a leggyorsabbtól!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "kolibri",
+          "labelHu": "Kolibri",
+          "value": 1200,
+          "displayValueHu": "akár 1200 percenként"
+        },
+        {
+          "id": "hazi-eger",
+          "labelHu": "Házi egér",
+          "value": 600,
+          "displayValueHu": "kb. 600 percenként"
+        },
+        {
+          "id": "ember",
+          "labelHu": "Ember",
+          "value": 70,
+          "displayValueHu": "kb. 70 percenként"
+        },
+        {
+          "id": "elefant",
+          "labelHu": "Elefánt",
+          "value": 30,
+          "displayValueHu": "kb. 30 percenként"
+        }
+      ],
+      "direction": "descending",
+      "unitHu": "ütés percenként",
+      "explanationHu": "Minél kisebb egy állat, általában annál gyorsabban ver a szíve.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hummingbird",
+        "https://en.wikipedia.org/wiki/House_mouse",
+        "https://en.wikipedia.org/wiki/Heart_rate",
+        "https://en.wikipedia.org/wiki/Elephant"
+      ]
+    },
+    {
+      "id": "sort-tudosok",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a tudósokat születésük szerint, a legkorábbitól!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "kopernikusz",
+          "labelHu": "Kopernikusz",
+          "value": 1473,
+          "displayValueHu": "1473"
+        },
+        {
+          "id": "galileo-galilei",
+          "labelHu": "Galileo Galilei",
+          "value": 1564,
+          "displayValueHu": "1564"
+        },
+        {
+          "id": "isaac-newton",
+          "labelHu": "Isaac Newton",
+          "value": 1643,
+          "displayValueHu": "1643"
+        },
+        {
+          "id": "albert-einstein",
+          "labelHu": "Albert Einstein",
+          "value": 1879,
+          "displayValueHu": "1879"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "év",
+      "explanationHu": "Kopernikusz szerint a Föld kering a Nap körül; Galilei távcsővel bizonyította, Newton leírta a gravitációt, Einstein a relativitást.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Nicolaus_Copernicus",
+        "https://en.wikipedia.org/wiki/Galileo_Galilei",
+        "https://en.wikipedia.org/wiki/Isaac_Newton",
+        "https://en.wikipedia.org/wiki/Albert_Einstein"
+      ]
+    },
+    {
+      "id": "sort-hu-koltok",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a költőket születésük szerint, a legkorábbitól!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "arany-janos",
+          "labelHu": "Arany János",
+          "value": 1817,
+          "displayValueHu": "1817"
+        },
+        {
+          "id": "petofi-sandor",
+          "labelHu": "Petőfi Sándor",
+          "value": 1823,
+          "displayValueHu": "1823"
+        },
+        {
+          "id": "ady-endre",
+          "labelHu": "Ady Endre",
+          "value": 1877,
+          "displayValueHu": "1877"
+        },
+        {
+          "id": "jozsef-attila",
+          "labelHu": "József Attila",
+          "value": 1905,
+          "displayValueHu": "1905"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "év",
+      "explanationHu": "Arany János és Petőfi Sándor barátok voltak; Ady és József Attila a 20. század költői.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/János_Arany",
+        "https://en.wikipedia.org/wiki/Sándor_Petőfi",
+        "https://en.wikipedia.org/wiki/Endre_Ady",
+        "https://en.wikipedia.org/wiki/Attila_József"
+      ]
+    },
+    {
+      "id": "sort-hu-talalmanyok",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek időrendbe a magyar találmányokat, a legkorábbitól!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "zajtalan-gyufa",
+          "labelHu": "Zajtalan gyufa",
+          "value": 1836,
+          "displayValueHu": "1836"
+        },
+        {
+          "id": "jedlik-anyos-dinamoja",
+          "labelHu": "Jedlik Ányos dinamója",
+          "value": 1861,
+          "displayValueHu": "1861 körül"
+        },
+        {
+          "id": "golyostoll",
+          "labelHu": "Golyóstoll",
+          "value": 1938,
+          "displayValueHu": "1938"
+        },
+        {
+          "id": "rubik-kocka",
+          "labelHu": "Rubik-kocka",
+          "value": 1974,
+          "displayValueHu": "1974"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "év",
+      "explanationHu": "Irinyi János gyufája, Jedlik Ányos dinamója, Bíró László golyóstolla és Rubik Ernő kockája.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/János_Irinyi",
+        "https://en.wikipedia.org/wiki/Ányos_Jedlik",
+        "https://en.wikipedia.org/wiki/László_Bíró",
+        "https://en.wikipedia.org/wiki/Rubik's_Cube"
+      ]
+    },
+    {
+      "id": "sort-urkutatas",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek időrendbe az űrkutatás eseményeit, a legkorábbitól!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "az-elso-muhold-a-szputnyik-1",
+          "labelHu": "Az első műhold, a Szputnyik–1",
+          "value": 1957,
+          "displayValueHu": "1957"
+        },
+        {
+          "id": "az-elso-holdraszallas",
+          "labelHu": "Az első holdraszállás",
+          "value": 1969,
+          "displayValueHu": "1969"
+        },
+        {
+          "id": "farkas-bertalan-urrepulese",
+          "labelHu": "Farkas Bertalan űrrepülése",
+          "value": 1980,
+          "displayValueHu": "1980"
+        },
+        {
+          "id": "a-nemzetkozi-urallomas-elso-eleme",
+          "labelHu": "A Nemzetközi Űrállomás első eleme",
+          "value": 1998,
+          "displayValueHu": "1998"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "év",
+      "explanationHu": "Farkas Bertalan volt az első magyar az űrben; a Nemzetközi Űrállomás építése 1998-ban kezdődött.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sputnik_1",
+        "https://en.wikipedia.org/wiki/Apollo_11",
+        "https://en.wikipedia.org/wiki/Bertalan_Farkas",
+        "https://en.wikipedia.org/wiki/International_Space_Station"
+      ]
+    },
+    {
+      "id": "sort-hu-tortenelem",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek időrendbe a magyar történelem eseményeit, a legkorábbitól!",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "a-tatarjaras",
+          "labelHu": "A tatárjárás",
+          "value": 1241,
+          "displayValueHu": "1241"
+        },
+        {
+          "id": "buda-visszafoglalasa-a-toroktol",
+          "labelHu": "Buda visszafoglalása a töröktől",
+          "value": 1686,
+          "displayValueHu": "1686"
+        },
+        {
+          "id": "a-kiegyezes",
+          "labelHu": "A kiegyezés",
+          "value": 1867,
+          "displayValueHu": "1867"
+        },
+        {
+          "id": "az-elso-szabad-valasztas",
+          "labelHu": "Az első szabad választás",
+          "value": 1990,
+          "displayValueHu": "1990"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "év",
+      "explanationHu": "A tatárok 1241-ben törtek be, Budát 1686-ban foglalták vissza, a kiegyezés 1867-ben jött létre.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mongol_invasion_of_Hungary",
+        "https://en.wikipedia.org/wiki/Siege_of_Buda_(1686)",
+        "https://en.wikipedia.org/wiki/Austro-Hungarian_Compromise_of_1867",
+        "https://en.wikipedia.org/wiki/1990_Hungarian_parliamentary_election"
+      ]
+    },
+    {
+      "id": "sort-hidak",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek a budapesti Duna-hidakat átadásuk szerint, a legkorábbitól!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "lanchid",
+          "labelHu": "Lánchíd",
+          "value": 1849,
+          "displayValueHu": "1849"
+        },
+        {
+          "id": "margit-hid",
+          "labelHu": "Margit híd",
+          "value": 1876,
+          "displayValueHu": "1876"
+        },
+        {
+          "id": "szabadsag-hid",
+          "labelHu": "Szabadság híd",
+          "value": 1896,
+          "displayValueHu": "1896"
+        },
+        {
+          "id": "erzsebet-hid",
+          "labelHu": "Erzsébet híd",
+          "value": 1903,
+          "displayValueHu": "1903"
+        },
+        {
+          "id": "megyeri-hid",
+          "labelHu": "Megyeri híd",
+          "value": 2008,
+          "displayValueHu": "2008"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "év",
+      "explanationHu": "Az első állandó híd a Lánchíd volt; az Erzsébet hidat a háború után újjá kellett építeni, a Megyeri híd a legújabb.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Széchenyi_Chain_Bridge",
+        "https://en.wikipedia.org/wiki/Margaret_Bridge",
+        "https://en.wikipedia.org/wiki/Liberty_Bridge_(Budapest)",
+        "https://en.wikipedia.org/wiki/Elisabeth_Bridge_(Budapest)",
+        "https://en.wikipedia.org/wiki/Megyeri_Bridge"
+      ]
+    },
+    {
+      "id": "sort-vilag-hegyek",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba a hegyeket a legmagasabbtól!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "k2",
+          "labelHu": "K2",
+          "value": 8611,
+          "displayValueHu": "8611 m"
+        },
+        {
+          "id": "kilimandzsaro",
+          "labelHu": "Kilimandzsáró",
+          "value": 5895,
+          "displayValueHu": "5895 m"
+        },
+        {
+          "id": "mont-blanc",
+          "labelHu": "Mont Blanc",
+          "value": 4806,
+          "displayValueHu": "kb. 4806 m"
+        },
+        {
+          "id": "fudzsi",
+          "labelHu": "Fudzsi",
+          "value": 3776,
+          "displayValueHu": "3776 m"
+        }
+      ],
+      "direction": "descending",
+      "unitHu": "méter",
+      "explanationHu": "A K2 a Föld második legmagasabb hegye, a Kilimandzsáró Afrika legmagasabb pontja.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/K2",
+        "https://en.wikipedia.org/wiki/Mount_Kilimanjaro",
+        "https://en.wikipedia.org/wiki/Mont_Blanc",
+        "https://en.wikipedia.org/wiki/Mount_Fuji"
+      ]
+    },
+    {
+      "id": "sort-vilag-nepesseg",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba az országokat lakosságuk szerint, a legnépesebbtől!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "india",
+          "labelHu": "India",
+          "value": 1430000000,
+          "displayValueHu": "kb. 1,43 milliárd"
+        },
+        {
+          "id": "kina",
+          "labelHu": "Kína",
+          "value": 1410000000,
+          "displayValueHu": "kb. 1,41 milliárd"
+        },
+        {
+          "id": "egyesult-allamok",
+          "labelHu": "Egyesült Államok",
+          "value": 335000000,
+          "displayValueHu": "kb. 335 millió"
+        },
+        {
+          "id": "indonezia",
+          "labelHu": "Indonézia",
+          "value": 277000000,
+          "displayValueHu": "kb. 277 millió"
+        }
+      ],
+      "direction": "descending",
+      "unitHu": "lakos",
+      "explanationHu": "India 2023-ban előzte meg Kínát, és lett a világ legnépesebb országa.",
+      "sources": ["https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population"]
+    },
+    {
+      "id": "sort-hangsebesseg",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba, miben terjed a leggyorsabban a hang, a leglassabbtól!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "levego",
+          "labelHu": "Levegő",
+          "value": 343,
+          "displayValueHu": "kb. 343 m/s"
+        },
+        {
+          "id": "viz",
+          "labelHu": "Víz",
+          "value": 1480,
+          "displayValueHu": "kb. 1480 m/s"
+        },
+        {
+          "id": "acel",
+          "labelHu": "Acél",
+          "value": 5900,
+          "displayValueHu": "kb. 5900 m/s"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "m/s",
+      "explanationHu": "Minél sűrűbb és merevebb az anyag, annál gyorsabban terjed benne a hang.",
+      "sources": ["https://en.wikipedia.org/wiki/Speed_of_sound"]
+    },
+    {
+      "id": "sort-olvadaspont",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba az anyagokat olvadáspontjuk szerint, a legalacsonyabbtól!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "jeg",
+          "labelHu": "Jég",
+          "value": 0,
+          "displayValueHu": "0 °C"
+        },
+        {
+          "id": "olom",
+          "labelHu": "Ólom",
+          "value": 327,
+          "displayValueHu": "kb. 327 °C"
+        },
+        {
+          "id": "arany",
+          "labelHu": "Arany",
+          "value": 1064,
+          "displayValueHu": "kb. 1064 °C"
+        },
+        {
+          "id": "vas",
+          "labelHu": "Vas",
+          "value": 1538,
+          "displayValueHu": "kb. 1538 °C"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "°C",
+      "explanationHu": "Az ólom már egy erős tűzhelyen megolvad, a vashoz kohó kell.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Lead",
+        "https://en.wikipedia.org/wiki/Gold",
+        "https://en.wikipedia.org/wiki/Iron"
+      ]
+    },
+    {
+      "id": "sort-egitestek",
+      "gameId": "sort",
+      "promptHu": "Rendezzétek sorba az égitesteket a Földtől mért távolságuk szerint, a legközelebbitől!",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "items": [
+        {
+          "id": "hold",
+          "labelHu": "Hold",
+          "value": 384400,
+          "displayValueHu": "kb. 384 ezer km"
+        },
+        {
+          "id": "nap",
+          "labelHu": "Nap",
+          "value": 150000000,
+          "displayValueHu": "kb. 150 millió km"
+        },
+        {
+          "id": "sziriusz",
+          "labelHu": "Szíriusz",
+          "value": 81000000000000,
+          "displayValueHu": "kb. 8,6 fényév"
+        },
+        {
+          "id": "andromeda-galaxis",
+          "labelHu": "Androméda-galaxis",
+          "value": 24000000000000000000,
+          "displayValueHu": "kb. 2,5 millió fényév"
+        }
+      ],
+      "direction": "ascending",
+      "unitHu": "km",
+      "explanationHu": "A Nap fénye 8 perc alatt ér ide, a Szíriuszé 8,6 év alatt, az Androméda-galaxisé 2,5 millió év alatt.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Moon",
+        "https://en.wikipedia.org/wiki/Sun",
+        "https://en.wikipedia.org/wiki/Sirius",
+        "https://en.wikipedia.org/wiki/Andromeda_Galaxy"
       ]
     }
   ]

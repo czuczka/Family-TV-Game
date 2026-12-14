@@ -1,4 +1,5 @@
 import type { MotionPreference } from '../services/preferences';
+import { ImageCredits } from './ImageCredits';
 import { usePreferences } from './preferencesContext';
 
 const MOTION_OPTIONS: ReadonlyArray<{ id: MotionPreference; label: string }> = [
@@ -141,6 +142,7 @@ export function SettingsScreen({ onBack }: Readonly<{ onBack: () => void }>) {
           Billentyűk: <kbd>Szóköz</kbd> fő művelet · <kbd>Esc</kbd> szünet · <kbd>M</kbd> némítás ·{' '}
           <kbd>F</kbd> teljes képernyő
         </p>
+        <ImageCredits />
       </div>
       <footer className="host-bar">
         <span />

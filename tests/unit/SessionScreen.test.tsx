@@ -9,7 +9,7 @@ import {
   type SessionState,
 } from '../../src/engine/session';
 import { createTimer, startTimer } from '../../src/engine/timer';
-import { articleFor } from '../../src/games/format';
+import { articleFor, elativeSuffix } from '../../src/games/format';
 import { findQuestion, makeSettings, pixelQuestions, sessionFor } from './helpers';
 
 function renderSession(state: SessionState, dispatch: (action: SessionAction) => void = () => {}) {
@@ -32,7 +32,7 @@ describe('SessionScreen — Pixeltipp', () => {
 
     const { rerender } = renderSession(challenge);
     expect(screen.queryByText(answer)).not.toBeInTheDocument();
-    expect(screen.getByRole('img')).toHaveAccessibleName('Színes rajz a Pixeltipp játékhoz');
+    expect(screen.getByRole('img')).toHaveAccessibleName('Fénykép a Pixeltipp játékhoz');
 
     rerender(
       <SessionScreen
@@ -68,7 +68,7 @@ describe('SessionScreen — Figyeltél?', () => {
 
   it('shows the scene but neither the question nor the options while observing', () => {
     renderSession(observing);
-    expect(screen.getByRole('img', { name: /Eredeti színes jelenet/ })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Fénykép a Figyeltél/ })).toBeInTheDocument();
     expect(screen.getByRole('timer')).toBeInTheDocument();
     expect(screen.queryByText(question.questionHu)).not.toBeInTheDocument();
     for (const option of question.options) {
@@ -82,7 +82,7 @@ describe('SessionScreen — Figyeltél?', () => {
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
     expect(screen.queryByTestId('memory-scene')).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: question.questionHu })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Kék/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Szív alakú/ })).toBeInTheDocument();
     expect(screen.queryByText(/Helyes/)).not.toBeInTheDocument();
   });
 
@@ -98,13 +98,13 @@ describe('SessionScreen — Figyeltél?', () => {
       step(
         observing,
         { type: 'END_OBSERVATION' },
-        { type: 'SELECT_OPTION', optionId: 'piros' },
+        { type: 'SELECT_OPTION', optionId: 'kerek' },
         { type: 'REVEAL' },
       ),
     );
-    expect(screen.getByRole('heading', { name: 'Kék' })).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: /Eredeti színes jelenet/ })).toBeInTheDocument();
-    expect(screen.getByText(/A ti tippetek/)).toHaveTextContent('✗ A ti tippetek: Piros');
+    expect(screen.getByRole('heading', { name: 'Szív alakú' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Fénykép a Figyeltél/ })).toBeInTheDocument();
+    expect(screen.getByText(/A ti tippetek/)).toHaveTextContent('✗ A ti tippetek: Kerek');
   });
 });
 
@@ -180,7 +180,7 @@ describe('SessionScreen — no answer leaks in knowledge rounds', () => {
       expect(document.querySelector('.round-panel.is-revealed'), question.id).not.toBeNull();
       revealed.unmount();
     }
-  });
+  }, 60_000);
 });
 
 describe('SessionScreen — keyboard and summary', () => {
@@ -207,6 +207,24 @@ describe('SessionScreen — keyboard and summary', () => {
     expect(articleFor(10)).toBe('a');
     expect(articleFor(15)).toBe('a');
     expect(articleFor(20)).toBe('a');
+    const suffixes = [1, 3, 5, 6, 8, 10, 15, 16, 20, 30, 40, 100, 1000].map(
+      (count) => `${count}-${elativeSuffix(count)}`,
+    );
+    expect(suffixes).toEqual([
+      '1-ből',
+      '3-ból',
+      '5-ből',
+      '6-ból',
+      '8-ból',
+      '10-ből',
+      '15-ből',
+      '16-ból',
+      '20-ból',
+      '30-ból',
+      '40-ből',
+      '100-ból',
+      '1000-ből',
+    ]);
   });
 });
 

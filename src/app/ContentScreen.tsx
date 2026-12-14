@@ -8,6 +8,7 @@ import {
 } from '../content/packImport';
 import type { Difficulty, QuestionPack } from '../content/schemas';
 import { familyExamplePack, packTemplate } from '../content/templates';
+import authoringGuide from '../../docs/sajat-kerdesek.md?raw';
 import { PLAYABLE_GAME_IDS, getGameDefinition } from '../games/registry';
 import { downloadText } from '../services/download';
 import { readBlobText } from '../services/fileRead';
@@ -326,9 +327,18 @@ export function ContentScreen({ onBack }: Readonly<{ onBack: () => void }>) {
               </li>
             </ol>
             <p className="settings-note">
-              Részletes leírás: <code>docs/sajat-kerdesek.md</code>. A fájlokat a játék csak ezen a
+              A részletes leírást szövegfájlként is letölthetitek. A fájlokat a játék csak ezen a
               gépen olvassa be, sehová nem tölti fel.
             </p>
+            <button
+              className="secondary-button"
+              type="button"
+              onClick={() =>
+                downloadText('sajat-kerdesek-leiras.md', authoringGuide, 'text/markdown')
+              }
+            >
+              Részletes leírás letöltése
+            </button>
           </fieldset>
 
           <fieldset className="settings-group">

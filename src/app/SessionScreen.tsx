@@ -21,7 +21,7 @@ import { CompareRound } from '../games/compare/CompareRound';
 import { FamilyVoteRound } from '../games/family_vote/FamilyVoteRound';
 import { GenerationsRound } from '../games/generations/GenerationsRound';
 import { getChallengeControls } from '../games/controls';
-import { articleFor } from '../games/format';
+import { articleFor, elativeSuffix } from '../games/format';
 import { MemoryRound } from '../games/memory/MemoryRound';
 import { ObjectRound } from '../games/object/ObjectRound';
 import { PixelRound } from '../games/pixel/PixelRound';
@@ -140,7 +140,7 @@ export function SessionScreen({
         ) : (
           <div
             className="round-progress"
-            aria-label={`${state.currentRoundIndex + 1}. kör ${articleFor(total)} ${total}-ből`}
+            aria-label={`${state.currentRoundIndex + 1}. kör ${articleFor(total)} ${total}-${elativeSuffix(total)}`}
           >
             <span>
               {state.currentRoundIndex + 1} / {total}. kör

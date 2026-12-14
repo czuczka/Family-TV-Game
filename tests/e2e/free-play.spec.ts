@@ -30,7 +30,7 @@ test('free play: pick games round by round, use a hint, reveal by voice, then fi
   await page.getByRole('button', { name: 'Kezdődhet' }).click();
   await expect(page.locator('.object-frame img')).toHaveAttribute(
     'alt',
-    'Egy ismeretlen tárgy rajza',
+    'Egy ismeretlen tárgy fényképe',
   );
   await page.getByRole('button', { name: 'Megoldás' }).click();
   await expect(page.locator('.round-panel.is-revealed')).toBeVisible();

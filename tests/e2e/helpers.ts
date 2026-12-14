@@ -27,13 +27,23 @@ export function collectErrors(page: Page): string[] {
   return errors;
 }
 
-/** Fresh app, open setup, keep only the listed games and pick a session length. */
+/**
+ * Fresh app, open setup, keep only the listed games and pick a session length. `customContent`
+ * is stored as the custom pack library before the app loads.
+ */
 export async function openSetup(
   page: Page,
-  options: { games?: readonly GameLabel[]; rounds?: 5 | 10 | 15 | 20 | 'free' } = {},
+  options: {
+    games?: readonly GameLabel[];
+    rounds?: 5 | 10 | 15 | 20 | 'free';
+    customContent?: unknown;
+  } = {},
 ) {
   await page.goto('/');
-  await page.evaluate(() => localStorage.clear());
+  await page.evaluate((content) => {
+    localStorage.clear();
+    if (content) localStorage.setItem('csaladi-vetelkedo.content.v1', JSON.stringify(content));
+  }, options.customContent);
   await page.reload();
   await page.getByRole('button', { name: 'Játék indítása' }).click();
 

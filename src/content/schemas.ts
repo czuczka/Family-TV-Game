@@ -373,6 +373,9 @@ export const assetRefSchema = z.object({
   altHu: hungarianText,
   credit: hungarianText.optional(),
   license: hungarianText.optional(),
+  /** Where a licensed image came from, and its licence text; shown in the image credits list. */
+  sourceUrl: z.string().url().optional(),
+  licenseUrl: z.string().url().optional(),
 });
 
 export const questionPackSchema = z.object({

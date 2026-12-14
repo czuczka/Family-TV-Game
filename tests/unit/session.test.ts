@@ -152,7 +152,7 @@ describe('Figyeltél? round', () => {
 
   it('cannot select or reveal while the scene is still being observed', () => {
     let state = sessionReducer(sessionFor(question), { type: 'START_ROUND', now: 0 });
-    state = sessionReducer(state, { type: 'SELECT_OPTION', optionId: 'kek' });
+    state = sessionReducer(state, { type: 'SELECT_OPTION', optionId: 'sziv' });
     state = sessionReducer(state, { type: 'REVEAL' });
     expect(state.rounds[0].selection).toEqual([]);
     expect(state.phase).toBe('challenge');
@@ -168,8 +168,8 @@ describe('Figyeltél? round', () => {
 
     state = sessionReducer(state, { type: 'SELECT_OPTION', optionId: 'not-an-option' });
     expect(state.rounds[0].selection).toEqual([]);
-    state = sessionReducer(state, { type: 'SELECT_OPTION', optionId: 'kek' });
-    expect(state.rounds[0].selection).toEqual(['kek']);
+    state = sessionReducer(state, { type: 'SELECT_OPTION', optionId: 'sziv' });
+    expect(state.rounds[0].selection).toEqual(['sziv']);
     state = sessionReducer(state, { type: 'REVEAL' });
     expect(state.phase).toBe('reveal');
   });

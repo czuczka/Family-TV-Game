@@ -146,78 +146,1600 @@
       "explanationHu": "Számítógépbe vagy tévébe dugva fájlokat – fotókat, dokumentumokat – lehet rajta tárolni és magunkkal vinni.",
       "sources": ["https://en.wikipedia.org/wiki/USB_flash_drive"],
       "era": "modern"
+    },
+    {
+      "id": "object-fokhagymanyomo",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "objectAssetId": "object-fokhagymanyomo-kep",
+      "answerHu": "Fokhagymanyomó",
+      "aliasesHu": ["fokhagymaprés", "fokhagymazúzó", "fokhagymát nyom"],
+      "hintHu": "Egy erős illatú fűszer kerül bele, és pépesen jön ki.",
+      "explanationHu": "A fokhagymagerezdet a kis kosárba kell tenni, majd a két nyelet összenyomni: a fokhagyma pépesen préselődik ki az apró lyukakon.",
+      "sources": ["https://en.wikipedia.org/wiki/Garlic_press"],
+      "era": "shared",
+      "options": [
+        {
+          "id": "fokhagymanyomo",
+          "labelHu": "Fokhagymanyomó"
+        },
+        {
+          "id": "diotoro",
+          "labelHu": "Diótörő"
+        },
+        {
+          "id": "lyukaszto",
+          "labelHu": "Jegylyukasztó"
+        }
+      ],
+      "correctOptionId": "fokhagymanyomo"
+    },
+    {
+      "id": "object-szenes-vasalo",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "hard",
+      "tags": ["development", "generations"],
+      "objectAssetId": "object-szenes-vasalo-kep",
+      "answerHu": "Szenes vasaló",
+      "aliasesHu": ["vasaló", "régi vasaló", "vasalás", "vasaláshoz"],
+      "hintHu": "Áram nélkül is forró lett, mert parázs volt a belsejében.",
+      "explanationHu": "A vasaló üreges belsejébe izzó faszenet tettek, ez melegítette a talpát. Az oldalán lévő lyukakon jutott levegő a parázshoz, a kéményen távozott a füst.",
+      "sources": ["https://en.wikipedia.org/wiki/Clothes_iron"],
+      "era": "retro"
+    },
+    {
+      "id": "object-habvero",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "objectAssetId": "object-habvero-kep",
+      "answerHu": "Habverő",
+      "aliasesHu": ["habverö", "drótkeverő"],
+      "hintHu": "Tojásfehérjéből ezzel lesz kemény hab.",
+      "explanationHu": "A drótkarikák levegőt kevernek a tojásfehérjébe vagy a tejszínbe, ettől lesz habos.",
+      "sources": ["https://en.wikipedia.org/wiki/Whisk"],
+      "era": "shared",
+      "options": [
+        {
+          "id": "hajcsavaro",
+          "labelHu": "Hajcsavaró"
+        },
+        {
+          "id": "madarkalitka-ajto",
+          "labelHu": "Madárkalitka-ajtó"
+        },
+        {
+          "id": "habvero",
+          "labelHu": "Habverő"
+        }
+      ],
+      "correctOptionId": "habvero"
+    },
+    {
+      "id": "object-citromfacsaro",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "objectAssetId": "object-citromfacsaro-kep",
+      "answerHu": "Citromfacsaró",
+      "aliasesHu": ["facsaró", "citrusprés", "gyümölcsprés"],
+      "hintHu": "Limonádé készítésénél jól jön.",
+      "explanationHu": "A félbevágott citromot a bordás kúpra nyomják és forgatják; a lé a tálkában gyűlik össze, a magok fennakadnak.",
+      "sources": ["https://en.wikipedia.org/wiki/Juicer"],
+      "era": "shared",
+      "options": [
+        {
+          "id": "gyertyatarto",
+          "labelHu": "Gyertyatartó"
+        },
+        {
+          "id": "citromfacsaro",
+          "labelHu": "Citromfacsaró"
+        },
+        {
+          "id": "szappantarto",
+          "labelHu": "Szappantartó"
+        }
+      ],
+      "correctOptionId": "citromfacsaro"
+    },
+    {
+      "id": "object-gyusu",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "objectAssetId": "object-gyusu-kep",
+      "answerHu": "Gyűszű",
+      "aliasesHu": ["gyüszü", "gyűszük"],
+      "hintHu": "Varrásnál az ujjhegyre húzzák.",
+      "explanationHu": "Védi az ujjat, miközben a tűt átnyomják a vastag anyagon; a kis mélyedések megtartják a tű végét.",
+      "sources": ["https://en.wikipedia.org/wiki/Thimble"],
+      "era": "shared",
+      "options": [
+        {
+          "id": "gyusu",
+          "labelHu": "Gyűszű"
+        },
+        {
+          "id": "babapohar",
+          "labelHu": "Babapohár"
+        },
+        {
+          "id": "sotarto",
+          "labelHu": "Sótartó"
+        }
+      ],
+      "correctOptionId": "gyusu"
+    },
+    {
+      "id": "object-homokora",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "objectAssetId": "object-homokora-kep",
+      "answerHu": "Homokóra",
+      "aliasesHu": ["homok óra", "időmérő"],
+      "hintHu": "Ha megfordítod, lassan pereg benne valami.",
+      "explanationHu": "A homok a szűk nyíláson át meghatározott idő alatt pereg le; társasjátékokban és tojásfőzéshez is használják.",
+      "sources": ["https://en.wikipedia.org/wiki/Hourglass"],
+      "era": "shared",
+      "options": [
+        {
+          "id": "borospohar",
+          "labelHu": "Borospohár"
+        },
+        {
+          "id": "sotarto",
+          "labelHu": "Sótartó"
+        },
+        {
+          "id": "homokora",
+          "labelHu": "Homokóra"
+        }
+      ],
+      "correctOptionId": "homokora"
+    },
+    {
+      "id": "object-lyukaszto",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "objectAssetId": "object-lyukaszto-kep",
+      "answerHu": "Lyukasztó",
+      "aliasesHu": ["papírlyukasztó", "irodai lyukasztó"],
+      "hintHu": "Irodában használják, mielőtt a papír a dossziéba kerül.",
+      "explanationHu": "Lenyomva két kerek lyukat vág a papírba, így be lehet fűzni a gyűrűs mappába.",
+      "sources": ["https://en.wikipedia.org/wiki/Hole_punch"],
+      "era": "shared",
+      "options": [
+        {
+          "id": "szamologep",
+          "labelHu": "Számológép"
+        },
+        {
+          "id": "lyukaszto",
+          "labelHu": "Lyukasztó"
+        },
+        {
+          "id": "tuzogep",
+          "labelHu": "Tűzőgép"
+        }
+      ],
+      "correctOptionId": "lyukaszto"
+    },
+    {
+      "id": "object-diotoro",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "objectAssetId": "object-diotoro-kep",
+      "answerHu": "Diótörő",
+      "aliasesHu": ["diótörő fogó", "mogyorótörő"],
+      "hintHu": "Karácsonykor gyakran előkerül, amikor a dió a tálban van.",
+      "explanationHu": "A két kar összenyomásával feltöri a dió kemény héját, de a belsejét nem zúzza össze.",
+      "sources": ["https://en.wikipedia.org/wiki/Nutcracker"],
+      "era": "shared",
+      "options": [
+        {
+          "id": "diotoro",
+          "labelHu": "Diótörő"
+        },
+        {
+          "id": "hajvasalo",
+          "labelHu": "Hajvasaló"
+        },
+        {
+          "id": "csipesz",
+          "labelHu": "Csipesz"
+        }
+      ],
+      "correctOptionId": "diotoro"
+    },
+    {
+      "id": "object-tuzogep",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "objectAssetId": "object-tuzogep-kep",
+      "answerHu": "Tűzőgép",
+      "aliasesHu": ["tűzögép", "fűzőgép"],
+      "hintHu": "Irodában ezzel fogják össze a lapokat.",
+      "explanationHu": "Egy kis fémkapcsot nyom át a papírokon, majd a végeit visszahajlítja.",
+      "sources": ["https://en.wikipedia.org/wiki/Stapler"],
+      "era": "modern",
+      "options": [
+        {
+          "id": "ragasztopisztoly",
+          "labelHu": "Ragasztópisztoly"
+        },
+        {
+          "id": "tuzogep",
+          "labelHu": "Tűzőgép"
+        },
+        {
+          "id": "lyukaszto",
+          "labelHu": "Lyukasztó"
+        }
+      ],
+      "correctOptionId": "tuzogep"
+    },
+    {
+      "id": "object-stopperora",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "objectAssetId": "object-stopperora-kep",
+      "answerHu": "Stopperóra",
+      "aliasesHu": ["stopper", "stoppolóóra"],
+      "hintHu": "Futóversenyen mérik vele az időt.",
+      "explanationHu": "Egy gombnyomással indítják és állítják meg, így tizedmásodpercre mérhető, mennyi ideig tartott valami.",
+      "sources": ["https://en.wikipedia.org/wiki/Stopwatch"],
+      "era": "shared",
+      "options": [
+        {
+          "id": "iranytu",
+          "labelHu": "Iránytű"
+        },
+        {
+          "id": "homero",
+          "labelHu": "Hőmérő"
+        },
+        {
+          "id": "stopperora",
+          "labelHu": "Stopperóra"
+        }
+      ],
+      "correctOptionId": "stopperora"
+    },
+    {
+      "id": "object-nagyito",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "objectAssetId": "object-nagyito-kep",
+      "answerHu": "Nagyító",
+      "aliasesHu": ["nagyítóüveg", "lupe"],
+      "hintHu": "A nyomozók kedvenc eszköze a mesékben.",
+      "explanationHu": "A domború lencse a mögötte lévő dolgot nagyobbnak mutatja, így az apró betűk is olvashatók.",
+      "sources": ["https://en.wikipedia.org/wiki/Magnifying_glass"],
+      "era": "shared",
+      "options": [
+        {
+          "id": "teniszuto",
+          "labelHu": "Teniszütő"
+        },
+        {
+          "id": "nagyito",
+          "labelHu": "Nagyító"
+        },
+        {
+          "id": "kezitukor",
+          "labelHu": "Kézitükör"
+        }
+      ],
+      "correctOptionId": "nagyito"
+    },
+    {
+      "id": "object-fonendoszkop",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "objectAssetId": "object-fonendoszkop-kep",
+      "answerHu": "Fonendoszkóp",
+      "aliasesHu": ["sztetoszkóp", "orvosi hallgató", "fonendoszkop"],
+      "hintHu": "Az orvos nyakában lóg.",
+      "explanationHu": "Az orvos a fülébe teszi a két végét, a kerek részt a mellkasra, és meghallgatja a szívet és a tüdőt.",
+      "sources": ["https://en.wikipedia.org/wiki/Stethoscope"],
+      "era": "modern",
+      "options": [
+        {
+          "id": "fonendoszkop",
+          "labelHu": "Fonendoszkóp"
+        },
+        {
+          "id": "ugrokotel",
+          "labelHu": "Ugrókötél"
+        },
+        {
+          "id": "fejhallgato",
+          "labelHu": "Fejhallgató"
+        }
+      ],
+      "correctOptionId": "fonendoszkop"
+    },
+    {
+      "id": "object-ebresztoora",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "objectAssetId": "object-ebresztoora-kep",
+      "answerHu": "Ébresztőóra",
+      "aliasesHu": ["vekker", "ébresztő"],
+      "hintHu": "Reggel hangosan szól az éjjeliszekrényen.",
+      "explanationHu": "A régi vekker tetején két csengő van; ébresztéskor egy kis kalapács gyorsan üti őket.",
+      "sources": ["https://en.wikipedia.org/wiki/Alarm_clock"],
+      "era": "retro",
+      "options": [
+        {
+          "id": "sotarto",
+          "labelHu": "Sótartó"
+        },
+        {
+          "id": "ebresztoora",
+          "labelHu": "Ébresztőóra"
+        },
+        {
+          "id": "konyhai-merleg",
+          "labelHu": "Konyhai mérleg"
+        }
+      ],
+      "correctOptionId": "ebresztoora"
+    },
+    {
+      "id": "object-ruhacsipesz",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "objectAssetId": "object-ruhacsipesz-kep",
+      "answerHu": "Ruhacsipesz",
+      "aliasesHu": ["csipesz", "ruhaszárító csipesz"],
+      "hintHu": "Teregetéskor használják.",
+      "explanationHu": "A rugós csipesz a vizes ruhát a szárítókötélen tartja, hogy a szél ne fújja le.",
+      "sources": ["https://en.wikipedia.org/wiki/Clothespin"],
+      "era": "shared",
+      "options": [
+        {
+          "id": "ruhacsipesz",
+          "labelHu": "Ruhacsipesz"
+        },
+        {
+          "id": "hajcsat",
+          "labelHu": "Hajcsat"
+        },
+        {
+          "id": "kulcstarto",
+          "labelHu": "Kulcstartó"
+        }
+      ],
+      "correctOptionId": "ruhacsipesz"
+    },
+    {
+      "id": "object-talicska",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "objectAssetId": "object-talicska-kep",
+      "answerHu": "Talicska",
+      "aliasesHu": ["taliga", "kerti talicska"],
+      "hintHu": "A kertben ezzel tolják a földet.",
+      "explanationHu": "Egy kerekű kocsi két fogantyúval: a terhet a kerék viszi, a nehezét nem kell emelni.",
+      "sources": ["https://en.wikipedia.org/wiki/Wheelbarrow"],
+      "era": "shared",
+      "options": [
+        {
+          "id": "talicska",
+          "labelHu": "Talicska"
+        },
+        {
+          "id": "babakocsi",
+          "labelHu": "Babakocsi"
+        },
+        {
+          "id": "bevasarlokocsi",
+          "labelHu": "Bevásárlókocsi"
+        }
+      ],
+      "correctOptionId": "talicska"
+    },
+    {
+      "id": "object-lakat",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "objectAssetId": "object-lakat-kep",
+      "answerHu": "Lakat",
+      "aliasesHu": ["lakatok", "zár"],
+      "hintHu": "Kulccsal nyílik, kapura vagy szekrényre teszik.",
+      "explanationHu": "A kengyelt átvetik a záródó részen, és csak a kulccsal lehet újra kinyitni.",
+      "sources": ["https://en.wikipedia.org/wiki/Padlock"],
+      "era": "shared",
+      "options": [
+        {
+          "id": "lakat",
+          "labelHu": "Lakat"
+        },
+        {
+          "id": "kilincs",
+          "labelHu": "Kilincs"
+        },
+        {
+          "id": "csengo",
+          "labelHu": "Csengő"
+        }
+      ],
+      "correctOptionId": "lakat"
+    },
+    {
+      "id": "object-meroszalag",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "objectAssetId": "object-meroszalag-kep",
+      "answerHu": "Mérőszalag",
+      "aliasesHu": ["colstok", "szalagos mérő"],
+      "hintHu": "Bútorvásárlás előtt jól jön.",
+      "explanationHu": "A tokból kihúzható fémszalagon centiméteres beosztás van, a rugó magától visszahúzza.",
+      "sources": ["https://en.wikipedia.org/wiki/Tape_measure"],
+      "era": "shared",
+      "options": [
+        {
+          "id": "meroszalag",
+          "labelHu": "Mérőszalag"
+        },
+        {
+          "id": "ragasztoszalag",
+          "labelHu": "Ragasztószalag"
+        },
+        {
+          "id": "kulcstarto",
+          "labelHu": "Kulcstartó"
+        }
+      ],
+      "correctOptionId": "meroszalag"
+    },
+    {
+      "id": "object-kototu",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "objectAssetId": "object-kototu-kep",
+      "answerHu": "Kötőtű",
+      "aliasesHu": ["kötőtűk", "kötés"],
+      "hintHu": "A nagyi ezzel készít sálat és pulóvert.",
+      "explanationHu": "Két tűvel a fonalból hurkokat fűznek egymásba, sorról sorra így készül a kötött anyag.",
+      "sources": ["https://en.wikipedia.org/wiki/Knitting_needle"],
+      "era": "shared",
+      "options": [
+        {
+          "id": "kototu",
+          "labelHu": "Kötőtű"
+        },
+        {
+          "id": "evopalcika",
+          "labelHu": "Evőpálcika"
+        },
+        {
+          "id": "dobvero",
+          "labelHu": "Dobverő"
+        }
+      ],
+      "correctOptionId": "kototu"
+    },
+    {
+      "id": "object-patko",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "objectAssetId": "object-patko-kep",
+      "answerHu": "Patkó",
+      "aliasesHu": ["lópatkó"],
+      "hintHu": "Szerencsét hozónak is tartják, ha az ajtó fölé akasztják.",
+      "explanationHu": "A ló patájára szögezik, hogy a kemény úton ne kopjon le a patája.",
+      "sources": ["https://en.wikipedia.org/wiki/Horseshoe"],
+      "era": "retro",
+      "options": [
+        {
+          "id": "patko",
+          "labelHu": "Patkó"
+        },
+        {
+          "id": "kulcskarika",
+          "labelHu": "Kulcskarika"
+        },
+        {
+          "id": "magnes",
+          "labelHu": "Mágnes"
+        }
+      ],
+      "correctOptionId": "patko"
+    },
+    {
+      "id": "object-nyujtofa",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "objectAssetId": "object-nyujtofa-kep",
+      "answerHu": "Nyújtófa",
+      "aliasesHu": ["sodrófa", "nyújtó"],
+      "hintHu": "Pogácsa és pizza készítésénél is elővesszük.",
+      "explanationHu": "A tésztát ezzel nyújtják vékonyra; a két végén lévő fogantyúnál fogva gurítják.",
+      "sources": ["https://en.wikipedia.org/wiki/Rolling_pin"],
+      "era": "shared",
+      "options": [
+        {
+          "id": "nyujtofa",
+          "labelHu": "Nyújtófa"
+        },
+        {
+          "id": "baseballuto",
+          "labelHu": "Baseballütő"
+        },
+        {
+          "id": "gyertyatarto",
+          "labelHu": "Gyertyatartó"
+        }
+      ],
+      "correctOptionId": "nyujtofa"
+    },
+    {
+      "id": "object-dugohuzo",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "objectAssetId": "object-dugohuzo-kep",
+      "answerHu": "Dugóhúzó",
+      "aliasesHu": ["dugóhúzo", "bornyitó"],
+      "hintHu": "Egy üveg bor kinyitásához kell.",
+      "explanationHu": "A csavart fémet a parafadugóba tekerik, majd a karokat lenyomva kihúzzák a dugót.",
+      "sources": ["https://en.wikipedia.org/wiki/Corkscrew"],
+      "era": "shared",
+      "options": [
+        {
+          "id": "diotoro",
+          "labelHu": "Diótörő"
+        },
+        {
+          "id": "fokhagymanyomo",
+          "labelHu": "Fokhagymanyomó"
+        },
+        {
+          "id": "dugohuzo",
+          "labelHu": "Dugóhúzó"
+        }
+      ],
+      "correctOptionId": "dugohuzo"
+    },
+    {
+      "id": "object-konzervnyito",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "objectAssetId": "object-konzervnyito-kep",
+      "answerHu": "Konzervnyitó",
+      "aliasesHu": ["konzervbontó", "dobozbontó"],
+      "hintHu": "A konyhában a babkonzerv mellett kell.",
+      "explanationHu": "A kis éles kerék körbevágja a konzervdoboz tetejét, miközben a fogantyút tekerik.",
+      "sources": ["https://en.wikipedia.org/wiki/Can_opener"],
+      "era": "shared",
+      "options": [
+        {
+          "id": "konzervnyito",
+          "labelHu": "Konzervnyitó"
+        },
+        {
+          "id": "fokhagymanyomo",
+          "labelHu": "Fokhagymanyomó"
+        },
+        {
+          "id": "tuzogep",
+          "labelHu": "Tűzőgép"
+        }
+      ],
+      "correctOptionId": "konzervnyito"
+    },
+    {
+      "id": "object-sajtreszelo",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "objectAssetId": "object-sajtreszelo-kep",
+      "answerHu": "Sajtreszelő",
+      "aliasesHu": ["forgó sajtreszelő", "reszelő", "parmezánreszelő"],
+      "hintHu": "Tésztára szórják vele, amit lereszelt.",
+      "explanationHu": "A sajtot a tartóba teszik, a kart lenyomják, és a hengert tekerve finomra reszelik.",
+      "sources": ["https://en.wikipedia.org/wiki/Grater"],
+      "era": "shared"
+    },
+    {
+      "id": "object-tavcso",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "objectAssetId": "object-tavcso-kep",
+      "answerHu": "Kihúzható távcső",
+      "aliasesHu": ["távcső", "messzelátó", "látcső", "kukker"],
+      "hintHu": "A kalózok és a hajóskapitányok kedvence.",
+      "explanationHu": "A rézcsöveket kihúzva egy lencserendszer messze lévő dolgokat hoz közel; összetolva zsebre tehető.",
+      "sources": ["https://en.wikipedia.org/wiki/Telescope"],
+      "era": "retro"
+    },
+    {
+      "id": "object-krumplinyomo",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "objectAssetId": "object-krumplinyomo-kep",
+      "answerHu": "Krumplinyomó",
+      "aliasesHu": ["burgonyanyomó", "pürésítő", "krumplitörő"],
+      "hintHu": "Krumplipüré készítésénél használják.",
+      "explanationHu": "A főtt krumplit a hullámos drótvéggel nyomkodják, amíg pépes nem lesz.",
+      "sources": ["https://en.wikipedia.org/wiki/Potato_masher"],
+      "era": "shared"
+    },
+    {
+      "id": "object-mozsar",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "objectAssetId": "object-mozsar-kep",
+      "answerHu": "Mozsár és törő",
+      "aliasesHu": ["mozsár", "mozsártörő", "törő"],
+      "hintHu": "Fűszerek porításához használják.",
+      "explanationHu": "A fűszert a tálba teszik, és a törővel addig zúzzák, amíg por nem lesz belőle. Patikákban is használták.",
+      "sources": ["https://en.wikipedia.org/wiki/Mortar_and_pestle"],
+      "era": "shared"
+    },
+    {
+      "id": "object-szaggato",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "objectAssetId": "object-szaggato-kep",
+      "answerHu": "Sütikiszúró",
+      "aliasesHu": ["kiszúró", "pogácsaszaggató", "szaggató", "süteményszaggató"],
+      "hintHu": "Karácsonyi mézeskalács készítésénél jól jön.",
+      "explanationHu": "A kinyújtott tésztából ezzel nyomnak ki egyforma alakú sütiket.",
+      "sources": ["https://en.wikipedia.org/wiki/Cookie_cutter"],
+      "era": "shared"
+    },
+    {
+      "id": "object-derelyevago",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "objectAssetId": "object-derelyevago-kep",
+      "answerHu": "Derelyevágó",
+      "aliasesHu": ["tésztavágó", "pizzavágó", "tésztaradír"],
+      "hintHu": "Csak egy kis kerék van a nyél végén.",
+      "explanationHu": "A recés kerékkel a tésztát hullámos szélűre vágják, például derelyéhez vagy linzerhez.",
+      "sources": ["https://en.wikipedia.org/wiki/Pastry_wheel"],
+      "era": "shared"
+    },
+    {
+      "id": "object-husdaralo",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "objectAssetId": "object-husdaralo-kep",
+      "answerHu": "Kézi húsdaráló",
+      "aliasesHu": ["húsdaráló", "daráló"],
+      "hintHu": "Az asztal szélére csavarják, és tekerni kell.",
+      "explanationHu": "A hús a csigán át a kések felé halad, és a lyukas tárcsán darált hús jön ki – kolbászhoz is használták.",
+      "sources": ["https://en.wikipedia.org/wiki/Meat_grinder"],
+      "era": "retro"
+    },
+    {
+      "id": "object-petroleumlampa",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "objectAssetId": "object-petroleumlampa-kep",
+      "answerHu": "Petróleumlámpa",
+      "aliasesHu": ["petróleum lámpa", "olajlámpa", "lámpás"],
+      "hintHu": "Villany előtt ez világított esténként.",
+      "explanationHu": "A tartályban lévő petróleumot egy kanóc szívja fel, amelynek lángját üvegcilinder védi.",
+      "sources": ["https://en.wikipedia.org/wiki/Kerosene_lamp"],
+      "era": "retro"
+    },
+    {
+      "id": "object-varrogep",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "objectAssetId": "object-varrogep-kep",
+      "answerHu": "Varrógép",
+      "aliasesHu": ["régi varrógép", "lábhajtós varrógép"],
+      "hintHu": "A nagymamák ruhát és függönyt készítettek vele.",
+      "explanationHu": "A régi varrógépet lábbal, pedállal hajtották; a tű gyorsan le-fel járva összevarrta az anyagot.",
+      "sources": ["https://en.wikipedia.org/wiki/Sewing_machine"],
+      "era": "retro"
+    },
+    {
+      "id": "object-metronom",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "objectAssetId": "object-metronom-kep",
+      "answerHu": "Metronóm",
+      "aliasesHu": ["ütemjelző", "metronom"],
+      "hintHu": "Zenetanulásnál használják, kattog.",
+      "explanationHu": "Az inga egyenletesen ketyeg, így a zenész tudja tartani az ütemet. A súly feljebb tolásával lassul.",
+      "sources": ["https://en.wikipedia.org/wiki/Metronome"],
+      "era": "shared"
+    },
+    {
+      "id": "object-napora",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "objectAssetId": "object-napora-kep",
+      "answerHu": "Napóra",
+      "aliasesHu": ["nap óra"],
+      "hintHu": "Csak akkor működik, ha süt a nap.",
+      "explanationHu": "A pálca árnyéka a nap járásával vándorol a számlapon, és megmutatja, hány óra van.",
+      "sources": ["https://en.wikipedia.org/wiki/Sundial"],
+      "era": "retro"
+    },
+    {
+      "id": "object-abakusz",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "objectAssetId": "object-abakusz-kep",
+      "answerHu": "Abakusz (golyós számolótábla)",
+      "aliasesHu": ["abakusz", "golyós számológép", "számolótábla", "golyós számolókeret"],
+      "hintHu": "Az elektronikus gépek előtt ezen számoltak.",
+      "explanationHu": "A pálcákon tologatott golyók egyeseket, tízeseket, százasokat jelentenek; gyakorlott kézzel gyorsabb lehet egy számológépnél.",
+      "sources": ["https://en.wikipedia.org/wiki/Abacus"],
+      "era": "retro"
+    },
+    {
+      "id": "object-zsebora",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "objectAssetId": "object-zsebora-kep",
+      "answerHu": "Zsebóra",
+      "aliasesHu": ["láncos óra"],
+      "hintHu": "Láncon lógott a mellényzsebben.",
+      "explanationHu": "A karóra elterjedése előtt az urak a mellényük zsebében hordták, és felpattintható fedele volt.",
+      "sources": ["https://en.wikipedia.org/wiki/Pocket_watch"],
+      "era": "retro"
+    },
+    {
+      "id": "object-kotyogo",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "objectAssetId": "object-kotyogo-kep",
+      "answerHu": "Kotyogós kávéfőző",
+      "aliasesHu": ["kotyogós", "kávéfőző", "mokkafőző", "kotyogó"],
+      "hintHu": "A gázon fortyog, és erős italt készít.",
+      "explanationHu": "Az alsó részben forró víz a gőz nyomására felszökik a kávéporon át a felső tartályba – közben kotyog.",
+      "sources": ["https://en.wikipedia.org/wiki/Moka_pot"],
+      "era": "shared"
+    },
+    {
+      "id": "object-kasza",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "objectAssetId": "object-kasza-kep",
+      "answerHu": "Kasza",
+      "aliasesHu": ["kaszák"],
+      "hintHu": "Aratáskor és fűvágáskor használták.",
+      "explanationHu": "A hosszú, ívelt pengét lendítve vágták a füvet vagy a gabonát; a kaszát fenőkővel élezték.",
+      "sources": ["https://en.wikipedia.org/wiki/Scythe"],
+      "era": "retro"
+    },
+    {
+      "id": "object-kolomp",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "objectAssetId": "object-kolomp-kep",
+      "answerHu": "Kolomp",
+      "aliasesHu": ["tehénkolomp", "csengő", "kolompok"],
+      "hintHu": "A legelőn lógott egy állat nyakában.",
+      "explanationHu": "A hangjáról a pásztor messziről is hallotta, merre jár a jószág.",
+      "sources": ["https://en.wikipedia.org/wiki/Cowbell"],
+      "era": "retro"
+    },
+    {
+      "id": "object-ullo",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "objectAssetId": "object-ullo-kep",
+      "answerHu": "Üllő",
+      "aliasesHu": ["kovácsüllő"],
+      "hintHu": "A kovácsműhelyben ezen kalapálták a forró vasat.",
+      "explanationHu": "A nehéz acéltömbön formálták a felhevített fémet, például patkót kovácsoltak rajta.",
+      "sources": ["https://en.wikipedia.org/wiki/Anvil"],
+      "era": "retro"
+    },
+    {
+      "id": "object-vizmertek",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "objectAssetId": "object-vizmertek-kep",
+      "answerHu": "Vízmérték",
+      "aliasesHu": ["libella", "vízszintező"],
+      "hintHu": "Képakasztásnál megmutatja, hogy egyenes-e.",
+      "explanationHu": "A kis folyadékos üvegcsőben egy buborék van; ha középen áll, a felület pontosan vízszintes.",
+      "sources": ["https://en.wikipedia.org/wiki/Spirit_level"],
+      "era": "shared"
+    },
+    {
+      "id": "object-gyalu",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "objectAssetId": "object-gyalu-kep",
+      "answerHu": "Gyalu",
+      "aliasesHu": ["fagyalu", "asztalosgyalu"],
+      "hintHu": "Az asztalos ezzel simítja a deszkát.",
+      "explanationHu": "A fába ferdén beállított penge vékony forgácsot vág le, így simává és egyenessé teszi a fát.",
+      "sources": ["https://en.wikipedia.org/wiki/Plane_(tool)"],
+      "era": "retro"
+    },
+    {
+      "id": "object-kaptar",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "objectAssetId": "object-kaptar-kep",
+      "answerHu": "Méhkaptár",
+      "aliasesHu": ["kaptár", "kaptárok", "méhes"],
+      "hintHu": "A méhész dolgozik vele.",
+      "explanationHu": "A méhcsalád a fadobozban lakik; a kivehető keretekre építik a lépet, ebből pergetik a mézet.",
+      "sources": ["https://en.wikipedia.org/wiki/Beehive"],
+      "era": "shared"
+    },
+    {
+      "id": "object-rokka",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "objectAssetId": "object-rokka-kep",
+      "answerHu": "Rokka",
+      "aliasesHu": ["guzsaly", "fonókerék", "rokkák"],
+      "hintHu": "A mesékben a királylány ujját is megszúrta.",
+      "explanationHu": "A kereket lábbal hajtották, és a gyapjúból vagy lenből vékony fonalat sodortak vele.",
+      "sources": ["https://en.wikipedia.org/wiki/Spinning_wheel"],
+      "era": "retro"
+    },
+    {
+      "id": "object-kopulo",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "objectAssetId": "object-kopulo-kep",
+      "answerHu": "Vajköpülő",
+      "aliasesHu": ["köpülő", "köpü", "vajköpü"],
+      "hintHu": "A tejszínből készült vele valami, amit kenyérre kennek.",
+      "explanationHu": "A tejfölt vagy tejszínt addig köpülték benne, amíg a zsír vajjá nem állt össze.",
+      "sources": ["https://en.wikipedia.org/wiki/Churning_(butter)"],
+      "era": "retro"
+    },
+    {
+      "id": "object-gyertyakoppanto",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "objectAssetId": "object-gyertyakoppanto-kep",
+      "answerHu": "Gyertyakoppantó",
+      "aliasesHu": ["koppantó", "gyertyaoltó"],
+      "hintHu": "Templomban és kastélyban használták.",
+      "explanationHu": "A kis fémkúpot a lángra borították, így a gyertya füst és fröcskölés nélkül aludt ki.",
+      "sources": ["https://en.wikipedia.org/wiki/Candle_snuffer"],
+      "era": "retro"
+    },
+    {
+      "id": "object-hangvilla",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "objectAssetId": "object-hangvilla-kep",
+      "answerHu": "Hangvilla",
+      "aliasesHu": ["hangolóvilla"],
+      "hintHu": "Zenészek és orvosok is használják.",
+      "explanationHu": "Megütve mindig ugyanazt a tiszta hangot adja (általában az A hangot), ehhez hangolják a hangszereket.",
+      "sources": ["https://en.wikipedia.org/wiki/Tuning_fork"],
+      "era": "shared"
+    },
+    {
+      "id": "object-barometer",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "objectAssetId": "object-barometer-kep",
+      "answerHu": "Barométer (légnyomásmérő)",
+      "aliasesHu": ["barométer", "légnyomásmérő"],
+      "hintHu": "Az időjárás változását jelzi előre.",
+      "explanationHu": "A légnyomás csökkenése általában esőt, növekedése szép időt jelez; a mutató ezt mutatja.",
+      "sources": ["https://en.wikipedia.org/wiki/Barometer"],
+      "era": "retro"
+    },
+    {
+      "id": "object-logarlec",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "objectAssetId": "object-logarlec-kep",
+      "answerHu": "Logarléc",
+      "aliasesHu": ["számolóléc"],
+      "hintHu": "A mérnökök zsebszámológépe volt a 70-es évekig.",
+      "explanationHu": "Az eltolható skálákkal szorozni, osztani és gyököt vonni lehetett – az Apollo-űrhajósok is vittek magukkal.",
+      "sources": ["https://en.wikipedia.org/wiki/Slide_rule"],
+      "era": "retro"
+    },
+    {
+      "id": "object-sakkora",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "objectAssetId": "object-sakkora-kep",
+      "answerHu": "Sakkóra",
+      "aliasesHu": ["sakk óra", "sakkórák"],
+      "hintHu": "Versenyeken két játékos között áll.",
+      "explanationHu": "Két óra van egy dobozban: lépés után a gombot lenyomva a saját óra megáll, és az ellenfélé indul.",
+      "sources": ["https://en.wikipedia.org/wiki/Chess_clock"],
+      "era": "shared"
+    },
+    {
+      "id": "object-fujtato",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "objectAssetId": "object-fujtato-kep",
+      "answerHu": "Fújtató",
+      "aliasesHu": ["kandallófújtató", "fujtató"],
+      "hintHu": "A tüzet élesztik vele a kandallóban.",
+      "explanationHu": "Összenyomva a bőr harmonikarész levegőt fúj a szűk csövön át a parázsra, és fellobban a tűz.",
+      "sources": ["https://en.wikipedia.org/wiki/Bellows"],
+      "era": "retro"
+    },
+    {
+      "id": "object-makdaralo",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "objectAssetId": "object-makdaralo-kep",
+      "answerHu": "Mákdaráló",
+      "aliasesHu": ["mákőrlő", "daráló"],
+      "hintHu": "Bejgli és mákos guba előtt kerül elő.",
+      "explanationHu": "A kemény mákszemeket a tölcsérből a tekerős őrlőkő zúzza meg, így lesz édes töltelék belőle.",
+      "sources": ["https://en.wikipedia.org/wiki/Poppy_seed"],
+      "era": "shared"
+    },
+    {
+      "id": "object-satu",
+      "gameId": "object",
+      "promptHu": "Mire való ez a tárgy?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "objectAssetId": "object-satu-kep",
+      "answerHu": "Satu",
+      "aliasesHu": ["asztali satu", "szorító"],
+      "hintHu": "A műhelyben a munkapadra csavarják.",
+      "explanationHu": "A két pofa közé fogott tárgyat a csavar erősen összeszorítja, így két kézzel lehet fűrészelni vagy reszelni.",
+      "sources": ["https://en.wikipedia.org/wiki/Vise"],
+      "era": "shared"
     }
   ],
   "assets": [
     {
       "id": "object-almahamozo-kep",
-      "path": "assets/object/almahamozo.svg",
-      "altHu": "Egy ismeretlen tárgy rajza",
-      "credit": "Saját, eredeti SVG illusztráció",
-      "license": "Projekt saját tartalma"
+      "path": "assets/object/almahamozo.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Scott Manufacturing Co (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Corer,_apple_(AM_70067-2).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
     },
     {
       "id": "object-almahamozo-hasznalat",
-      "path": "assets/object/almahamozo-hasznalat.svg",
+      "path": "assets/object/almahamozo-hasznalat.jpg",
       "altHu": "A tárgy használat közben",
-      "credit": "Saját, eredeti SVG illusztráció",
-      "license": "Projekt saját tartalma"
+      "credit": "Fotó: Peter Halasz (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apple_peeler_with_potato_01_Pengo.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     },
     {
       "id": "object-tojasszeletelo-kep",
-      "path": "assets/object/tojasszeletelo.svg",
-      "altHu": "Egy ismeretlen tárgy rajza",
-      "credit": "Saját, eredeti SVG illusztráció",
-      "license": "Projekt saját tartalma"
+      "path": "assets/object/tojasszeletelo.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: de:user:Rainer Zenz (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eierschneider.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
       "id": "object-tarcsas-telefon-kep",
-      "path": "assets/object/tarcsas-telefon.svg",
-      "altHu": "Egy ismeretlen tárgy rajza",
-      "credit": "Saját, eredeti SVG illusztráció",
-      "license": "Projekt saját tartalma"
+      "path": "assets/object/tarcsas-telefon.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Berthold Werner (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Telefon_BW_2012-02-18_13-44-32.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     },
     {
       "id": "object-floppy-kep",
-      "path": "assets/object/floppy.svg",
-      "altHu": "Egy ismeretlen tárgy rajza",
-      "credit": "Saját, eredeti SVG illusztráció",
-      "license": "Projekt saját tartalma"
+      "path": "assets/object/floppy.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Ivan Radic (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Floppy_disk_(back).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     },
     {
       "id": "object-cipokanal-kep",
-      "path": "assets/object/cipokanal.svg",
-      "altHu": "Egy ismeretlen tárgy rajza",
-      "credit": "Saját, eredeti SVG illusztráció",
-      "license": "Projekt saját tartalma"
+      "path": "assets/object/cipokanal.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Batholith (talk) (Wikimedia Commons), vágva és átméretezve",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shoehorn_20101109.jpg"
     },
     {
       "id": "object-cipokanal-hasznalat",
-      "path": "assets/object/cipokanal-hasznalat.svg",
+      "path": "assets/object/cipokanal-hasznalat.jpg",
       "altHu": "A tárgy használat közben",
-      "credit": "Saját, eredeti SVG illusztráció",
-      "license": "Projekt saját tartalma"
+      "credit": "Fotó: Infrogmation of New Orleans (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Use_of_shoe_horn_putting_on_shoe_01.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     },
     {
       "id": "object-mosodeszka-kep",
-      "path": "assets/object/mosodeszka.svg",
-      "altHu": "Egy ismeretlen tárgy rajza",
-      "credit": "Saját, eredeti SVG illusztráció",
-      "license": "Projekt saját tartalma"
+      "path": "assets/object/mosodeszka.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Kora27 (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zwei_Waschbretter_2H1A8698WI.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     },
     {
       "id": "object-kavedaralo-kep",
-      "path": "assets/object/kavedaralo.svg",
-      "altHu": "Egy ismeretlen tárgy rajza",
-      "credit": "Saját, eredeti SVG illusztráció",
-      "license": "Projekt saját tartalma"
+      "path": "assets/object/kavedaralo.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Samira hiba (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%B7%D8%AD%D9%86%D8%A9_%D8%A7%D9%84%D9%82%D9%87%D9%88%D8%A9_%D9%8A%D8%AF%D9%88%D9%8A%D8%A7_%D9%82%D8%AF%D9%8A%D9%85%D8%A7.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
     },
     {
       "id": "object-pendrive-kep",
-      "path": "assets/object/pendrive.svg",
-      "altHu": "Egy ismeretlen tárgy rajza",
-      "credit": "Saját, eredeti SVG illusztráció",
-      "license": "Projekt saját tartalma"
+      "path": "assets/object/pendrive.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Evan-Amos (Wikimedia Commons), vágva és átméretezve",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SanDisk-Cruzer-USB-4GB-ThumbDrive.jpg"
+    },
+    {
+      "id": "object-fokhagymanyomo-kep",
+      "path": "assets/object/fokhagymanyomo.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Jonatan Svensson Glad (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_garlic_press_isolated_on_white_background_01.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "object-szenes-vasalo-kep",
+      "path": "assets/object/szenes-vasalo.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Adam Jones, Ph.D. (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Still_Life_with_Antique_Iron_on_Street_-_Abomey_-_Benin.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "object-habvero-kep",
+      "path": "assets/object/habvero.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Matti Blume (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Whisk_(IMG_0265).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+    },
+    {
+      "id": "object-citromfacsaro-kep",
+      "path": "assets/object/citromfacsaro.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: User:JeLuF (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:LemonSqueezer.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "id": "object-gyusu-kep",
+      "path": "assets/object/gyusu.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: chris_hertel (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thimble_white_sewing_(5730136039).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "object-homokora-kep",
+      "path": "assets/object/homokora.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: ismeretlen (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:3_Hourglasses_Wellcome_L0011331.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "id": "object-lyukaszto-kep",
+      "path": "assets/object/lyukaszto.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: BGN-WMCO (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hole_punch.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+    },
+    {
+      "id": "object-diotoro-kep",
+      "path": "assets/object/diotoro.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Coyau (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Casse-noix_ouvre-bouteille_01.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "object-tuzogep-kep",
+      "path": "assets/object/tuzogep.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Jiafei Slay Queen (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_green_stapler.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+      "id": "object-stopperora-kep",
+      "path": "assets/object/stopperora.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Ikonicstopwatch (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ref._913_HEUER_S.A.V.I.C_stopwatch.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "object-nagyito-kep",
+      "path": "assets/object/nagyito.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Tomomarusan (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Magnifying_glass.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+    },
+    {
+      "id": "object-fonendoszkop-kep",
+      "path": "assets/object/fonendoszkop.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Jacek Halicki (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Stetoskop.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "object-ebresztoora-kep",
+      "path": "assets/object/ebresztoora.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Shixart1985 (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Black_alarm_clock_on_wooden_surface_shows_time_in_simple_design.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "object-ruhacsipesz-kep",
+      "path": "assets/object/ruhacsipesz.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Włodzimierz Wysocki (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_clothespin.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "object-talicska-kep",
+      "path": "assets/object/talicska.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Oto Zapletal (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Two_wheelbarrows.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "id": "object-lakat-kep",
+      "path": "assets/object/lakat.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Trougnouf (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Solex_99_30_padlock_with_keys_(DSCF2659).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "id": "object-meroszalag-kep",
+      "path": "assets/object/meroszalag.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Evan-Amos (Wikimedia Commons), vágva és átméretezve",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Measuring-tape.jpg"
+    },
+    {
+      "id": "object-kototu-kep",
+      "path": "assets/object/kototu.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Olliss fomaolea (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Knitting_needles_and_yarn_(Unsplash).jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+      "id": "object-patko-kep",
+      "path": "assets/object/patko.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Norfolk County Council, Ellen Bales, 2006-03-07 12:22:50 (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Medieval_iron_horseshoe_(FindID_124879).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "object-nyujtofa-kep",
+      "path": "assets/object/nyujtofa.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Peter Kammer (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rollingpin.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "id": "object-dugohuzo-kep",
+      "path": "assets/object/dugohuzo.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: David Monniaux (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Corkscrew_P1150886.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "id": "object-konzervnyito-kep",
+      "path": "assets/object/konzervnyito.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Evan-Amos (Wikimedia Commons), vágva és átméretezve",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kitchen-Modern-Can-Opener.jpg"
+    },
+    {
+      "id": "object-sajtreszelo-kep",
+      "path": "assets/object/sajtreszelo.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Clément Bucco-Lechat (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:R%C3%A2pe_%C3%A0_fromage_-_envers.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "object-tavcso-kep",
+      "path": "assets/object/tavcso.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: ismeretlen (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Large_SMG00031540.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "id": "object-krumplinyomo-kep",
+      "path": "assets/object/krumplinyomo.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Museum Rotterdam (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aardappelstamper_van_gedraaid_en_gebogen_dik_metaaldraad_in_een_houten_handvat,_objectnr_80191.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "object-mozsar-kep",
+      "path": "assets/object/mozsar.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Nikodem Nijaki (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mortar_and_pestle_02.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "object-szaggato-kep",
+      "path": "assets/object/szaggato.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Personal Creations (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apple_Shaped_Cookies_(14888835148).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "object-derelyevago-kep",
+      "path": "assets/object/derelyevago.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Dnor (Wikimedia Commons), vágva és átméretezve",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Degsporre.JPG"
+    },
+    {
+      "id": "object-husdaralo-kep",
+      "path": "assets/object/husdaralo.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Cantons-de-l'Est (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manual_meat_grinders.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+      "id": "object-petroleumlampa-kep",
+      "path": "assets/object/petroleumlampa.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Ilovemydoodle (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oil_lamp_on_table.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "object-varrogep-kep",
+      "path": "assets/object/varrogep.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Dennis van Zuijlekom from Ermelo, The Netherlands (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Singer_66K_Treadle_Sewing_Machine_(49632257126).png",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+      "id": "object-metronom-kep",
+      "path": "assets/object/metronom.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Paco from Badajoz, España (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wittner_metronome.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "object-napora-kep",
+      "path": "assets/object/napora.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: DocteurCosmos (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sundial_Lannion_Brittany_France.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "object-abakusz-kep",
+      "path": "assets/object/abakusz.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Deinodactyla (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20th_Century_Small_Wooden_Abacus.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+      "id": "object-zsebora-kep",
+      "path": "assets/object/zsebora.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Prunk (Wikimedia Commons), vágva és átméretezve",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zenith_pocket_watch_inside.jpg"
+    },
+    {
+      "id": "object-kotyogo-kep",
+      "path": "assets/object/kotyogo.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Coyau (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moka_KILT._01.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "object-kasza-kep",
+      "path": "assets/object/kasza.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Unknown authorUnknown author (Wikimedia Commons), vágva és átméretezve",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Scythe_symbol.jpg"
+    },
+    {
+      "id": "object-kolomp-kep",
+      "path": "assets/object/kolomp.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: R. Henrik Nilsson (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1910s_cow_bells_Solberga_parish_Kungaelv_municipality_Sweden.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "id": "object-ullo-kep",
+      "path": "assets/object/ullo.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Tool Dude8mm (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anvil_Ironworks_Blacksmith_Forge_Edited_2020_(49917508321).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "object-vizmertek-kep",
+      "path": "assets/object/vizmertek.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Evan-Amos (Wikimedia Commons), vágva és átméretezve",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tool-level.jpg"
+    },
+    {
+      "id": "object-gyalu-kep",
+      "path": "assets/object/gyalu.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: CEphoto, Uwe Aranas (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Germany_Side-Rabbet-Plane--01.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "object-kaptar-kep",
+      "path": "assets/object/kaptar.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Sdkb (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:White_House_beehive.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "object-rokka-kep",
+      "path": "assets/object/rokka.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: MrPanyGoff (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spinning_wheel_-_Sopot.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "object-kopulo-kep",
+      "path": "assets/object/kopulo.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Geertivp (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wooden_butter_churn_from_Lanhydrock.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "object-gyertyakoppanto-kep",
+      "path": "assets/object/gyertyakoppanto.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Jett Brooks (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Snuffers.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "object-hangvilla-kep",
+      "path": "assets/object/hangvilla.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Édouard Hue (User:EdouardHue) (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diapason_Wittner_%C3%A0_branches_carr%C3%A9es_%C3%A0_440_Hz.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "object-barometer-kep",
+      "path": "assets/object/barometer.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: ismeretlen (Wikimedia Commons), vágva és átméretezve",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Modern_Aneroid_Barometer.jpg"
+    },
+    {
+      "id": "object-logarlec-kep",
+      "path": "assets/object/logarlec.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Jacek Halicki (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Suwak_logarytmiczny_(1).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "object-sakkora-kep",
+      "path": "assets/object/sakkora.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Thomas Depenbusch (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chess_clock.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "object-fujtato-kep",
+      "path": "assets/object/fujtato.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Andy / Andrew Fogg from near Cambridge, UK (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fire_bellows,_UK_(112893227).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "object-makdaralo-kep",
+      "path": "assets/object/makdaralo.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: SKopp (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poppy_seed_grinder_Jupiter_560,_in_operation.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "id": "object-satu-kep",
+      "path": "assets/object/satu.jpg",
+      "altHu": "Egy ismeretlen tárgy fényképe",
+      "credit": "Fotó: Dmitry Makeev (Wikimedia Commons), vágva és átméretezve",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_engineer%27s_vise.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   ]
 }

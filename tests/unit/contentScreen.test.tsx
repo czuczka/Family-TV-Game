@@ -203,6 +203,18 @@ it('warns about photos a pack needs but the library lacks', async () => {
   expect(await screen.findByText(/még hiányoznak a fotótárból: foto:nagyi/)).toBeInTheDocument();
 });
 
+it('offers the bundled authoring guide as a local download', () => {
+  const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+  const createUrl = vi.spyOn(URL, 'createObjectURL');
+  renderScreen();
+  fireEvent.click(screen.getByRole('button', { name: 'Részletes leírás letöltése' }));
+  expect(click).toHaveBeenCalledTimes(1);
+  const blob = createUrl.mock.calls[0][0] as Blob;
+  expect(blob.type).toContain('text/markdown');
+  expect(blob.size).toBeGreaterThan(1000);
+  expect(network.fetch).not.toHaveBeenCalled();
+});
+
 it('never contacts the network while importing packs or photos', async () => {
   renderScreen();
   choosePackFile(serializePack(packTemplate));

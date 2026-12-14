@@ -173,6 +173,1325 @@
         "https://en.wikipedia.org/wiki/Hungarian_Parliament_Building",
         "https://en.wikipedia.org/wiki/St._Stephen%27s_Basilica"
       ]
+    },
+    {
+      "id": "compare-foci-kezi",
+      "gameId": "compare",
+      "promptHu": "Melyik csapatban áll több játékos egyszerre a pályán?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "foci",
+        "labelHu": "Focicsapat",
+        "value": 11,
+        "displayValueHu": "11 játékos"
+      },
+      "right": {
+        "id": "kezi",
+        "labelHu": "Kézilabdacsapat",
+        "value": 7,
+        "displayValueHu": "7 játékos"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "játékos",
+      "explanationHu": "A kapussal együtt a fociban 11, a kézilabdában 7 játékos van egy csapatból a pályán.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Association_football",
+        "https://en.wikipedia.org/wiki/Handball"
+      ]
+    },
+    {
+      "id": "compare-magyarorszag-ausztria",
+      "gameId": "compare",
+      "promptHu": "Melyik ország területe nagyobb?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "left": {
+        "id": "magyarorszag",
+        "labelHu": "Magyarország",
+        "value": 93030,
+        "displayValueHu": "kb. 93 000 km²"
+      },
+      "right": {
+        "id": "ausztria",
+        "labelHu": "Ausztria",
+        "value": 83879,
+        "displayValueHu": "kb. 84 000 km²"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "km²",
+      "explanationHu": "Magyarország kicsivel nagyobb: nagyjából 93 ezer, Ausztria 84 ezer négyzetkilométer.",
+      "sources": ["https://en.wikipedia.org/wiki/Hungary", "https://en.wikipedia.org/wiki/Austria"]
+    },
+    {
+      "id": "compare-szabadsagszobor-orszaghaz",
+      "gameId": "compare",
+      "promptHu": "Melyik a magasabb?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "left": {
+        "id": "szabadsagszobor",
+        "labelHu": "A New York-i Szabadság-szobor a talapzatával",
+        "value": 93,
+        "displayValueHu": "kb. 93 m"
+      },
+      "right": {
+        "id": "orszaghaz",
+        "labelHu": "Az Országház",
+        "value": 96,
+        "displayValueHu": "96 m"
+      },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "m",
+      "explanationHu": "Szoros verseny: a szobor a talapzattal együtt kb. 93 méter, az Országház 96 méter magas.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+        "https://en.wikipedia.org/wiki/Hungarian_Parliament_Building"
+      ]
+    },
+    {
+      "id": "compare-balaton-busz",
+      "gameId": "compare",
+      "promptHu": "Melyik a nagyobb?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "left": {
+        "id": "balaton-melyseg",
+        "labelHu": "A Balaton átlagos mélysége",
+        "value": 3,
+        "displayValueHu": "kb. 3 m (a vízállástól függően)"
+      },
+      "right": {
+        "id": "emeletes-busz",
+        "labelHu": "Egy emeletes busz magassága",
+        "value": 4.4,
+        "displayValueHu": "kb. 4,4 m"
+      },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "m",
+      "explanationHu": "A Balaton nagyon sekély: átlagosan csak kb. 3 méter mély, alacsony vízállásnál még kevesebb. Egy emeletes busz ennél magasabb, kb. 4,4 méter.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Lake_Balaton",
+        "https://en.wikipedia.org/wiki/Double-decker_bus"
+      ]
+    },
+    {
+      "id": "compare-hang-repulo",
+      "gameId": "compare",
+      "promptHu": "Melyik a gyorsabb?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "left": {
+        "id": "hang",
+        "labelHu": "A hang a levegőben",
+        "value": 1235,
+        "displayValueHu": "kb. 1235 km/h"
+      },
+      "right": {
+        "id": "utasszallito",
+        "labelHu": "Egy utasszállító repülőgép utazósebessége",
+        "value": 900,
+        "displayValueHu": "kb. 900 km/h"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "km/h",
+      "explanationHu": "A hang szobahőmérsékletű levegőben kb. 343 métert tesz meg másodpercenként, ez kb. 1235 km/h. A hagyományos utasszállítók ennél lassabbak.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Speed_of_sound",
+        "https://en.wikipedia.org/wiki/Cruise_(aeronautics)"
+      ]
+    },
+    {
+      "id": "compare-het-szivarvany",
+      "gameId": "compare",
+      "promptHu": "Melyikből van több?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "napok-egy-heten",
+        "labelHu": "Napok egy héten",
+        "value": 7,
+        "displayValueHu": "7 nap"
+      },
+      "right": {
+        "id": "szinek-a-szivarvanyban",
+        "labelHu": "Színek a szivárványban",
+        "value": 7,
+        "displayValueHu": "7 szín"
+      },
+      "relation": "equal",
+      "allowEqual": true,
+      "unitHu": "darab",
+      "explanationHu": "Mindkettőből hét van: hét nap a héten, és hét színt szoktunk megkülönböztetni a szivárványban."
+    },
+    {
+      "id": "compare-torpek-malacok",
+      "gameId": "compare",
+      "promptHu": "Melyikből van több a mesében?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "hofeherke-torpei",
+        "labelHu": "Hófehérke törpéi",
+        "value": 7,
+        "displayValueHu": "7 törpe"
+      },
+      "right": {
+        "id": "a-kismalacok",
+        "labelHu": "A kismalacok",
+        "value": 3,
+        "displayValueHu": "3 kismalac"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "szereplő",
+      "explanationHu": "Hófehérkének hét törpe segít, a mesében pedig három kismalac épít házat."
+    },
+    {
+      "id": "compare-hangya-pok",
+      "gameId": "compare",
+      "promptHu": "Melyiknek van több lába?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "hangya",
+        "labelHu": "Hangya",
+        "value": 6,
+        "displayValueHu": "6 láb"
+      },
+      "right": {
+        "id": "pok",
+        "labelHu": "Pók",
+        "value": 8,
+        "displayValueHu": "8 láb"
+      },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "láb",
+      "explanationHu": "A rovaroknak, így a hangyának is hat lába van, a póknak nyolc."
+    },
+    {
+      "id": "compare-zsiraf-elefant",
+      "gameId": "compare",
+      "promptHu": "Melyik állat a magasabb?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "zsiraf",
+        "labelHu": "Zsiráf",
+        "value": 5.5,
+        "displayValueHu": "akár 5,5 m"
+      },
+      "right": {
+        "id": "afrikai-elefant",
+        "labelHu": "Afrikai elefánt",
+        "value": 3.5,
+        "displayValueHu": "kb. 3–4 m"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "méter",
+      "explanationHu": "A zsiráf a legmagasabb állat a Földön, a hosszú nyaka miatt."
+    },
+    {
+      "id": "compare-balna-elefant",
+      "gameId": "compare",
+      "promptHu": "Melyik állat a nehezebb?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "kek-balna",
+        "labelHu": "Kék bálna",
+        "value": 150,
+        "displayValueHu": "akár 150 t"
+      },
+      "right": {
+        "id": "afrikai-elefant",
+        "labelHu": "Afrikai elefánt",
+        "value": 6,
+        "displayValueHu": "kb. 6 t"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "tonna",
+      "explanationHu": "A kék bálna annyit nyom, mint nagyjából huszonöt elefánt."
+    },
+    {
+      "id": "compare-nap-hold",
+      "gameId": "compare",
+      "promptHu": "Melyik a nagyobb?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "nap",
+        "labelHu": "Nap",
+        "value": 1392000,
+        "displayValueHu": "kb. 1,4 millió km"
+      },
+      "right": {
+        "id": "hold",
+        "labelHu": "Hold",
+        "value": 3474,
+        "displayValueHu": "kb. 3500 km"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "km átmérő",
+      "explanationHu": "Az égen nagyjából egyformának látszanak, de a Nap sokkal nagyobb – csak sokkal messzebb is van."
+    },
+    {
+      "id": "compare-perc-ora",
+      "gameId": "compare",
+      "promptHu": "Melyikből van több?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "masodpercek-egy-percben",
+        "labelHu": "Másodpercek egy percben",
+        "value": 60,
+        "displayValueHu": "60"
+      },
+      "right": {
+        "id": "percek-egy-oraban",
+        "labelHu": "Percek egy órában",
+        "value": 60,
+        "displayValueHu": "60"
+      },
+      "relation": "equal",
+      "allowEqual": true,
+      "unitHu": "darab",
+      "explanationHu": "Egy percben 60 másodperc, egy órában 60 perc van."
+    },
+    {
+      "id": "compare-ev-szokoev",
+      "gameId": "compare",
+      "promptHu": "Melyik év hosszabb?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "left": {
+        "id": "egy-atlagos-ev",
+        "labelHu": "Egy átlagos év",
+        "value": 365,
+        "displayValueHu": "365 nap"
+      },
+      "right": {
+        "id": "egy-szokoev",
+        "labelHu": "Egy szökőév",
+        "value": 366,
+        "displayValueHu": "366 nap"
+      },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "nap",
+      "explanationHu": "Szökőévben a február 29 napos, így az év egy nappal hosszabb.",
+      "sources": ["https://en.wikipedia.org/wiki/Leap_year"]
+    },
+    {
+      "id": "compare-teknos-nyul",
+      "gameId": "compare",
+      "promptHu": "Melyik a gyorsabb?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "teknos",
+        "labelHu": "Teknős",
+        "value": 0.3,
+        "displayValueHu": "kb. 0,3 km/h"
+      },
+      "right": {
+        "id": "mezei-nyul",
+        "labelHu": "Mezei nyúl",
+        "value": 70,
+        "displayValueHu": "akár 70 km/h"
+      },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "km/h",
+      "explanationHu": "A mesében a teknős nyer, a valóságban a nyúl sokkal gyorsabb."
+    },
+    {
+      "id": "compare-kosar-tenisz",
+      "gameId": "compare",
+      "promptHu": "Melyik labda a nagyobb?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "kosarlabda",
+        "labelHu": "Kosárlabda",
+        "value": 24,
+        "displayValueHu": "kb. 24 cm"
+      },
+      "right": {
+        "id": "teniszlabda",
+        "labelHu": "Teniszlabda",
+        "value": 6.7,
+        "displayValueHu": "kb. 6,7 cm"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "centiméter",
+      "explanationHu": "Egy kosárlabda mellett a teniszlabda egészen apró."
+    },
+    {
+      "id": "compare-strucc-tyuk-tojas",
+      "gameId": "compare",
+      "promptHu": "Melyik tojás a nehezebb?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "strucctojas",
+        "labelHu": "Strucctojás",
+        "value": 1400,
+        "displayValueHu": "kb. 1,4 kg"
+      },
+      "right": {
+        "id": "tyuktojas",
+        "labelHu": "Tyúktojás",
+        "value": 60,
+        "displayValueHu": "kb. 60 g"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "gramm",
+      "explanationHu": "Egy strucctojás annyi, mint körülbelül két tucat tyúktojás."
+    },
+    {
+      "id": "compare-dobokocka",
+      "gameId": "compare",
+      "promptHu": "Melyikből van több egy dobókockán?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "lapok",
+        "labelHu": "Lapok",
+        "value": 6,
+        "displayValueHu": "6 lap"
+      },
+      "right": {
+        "id": "pottyok-osszesen",
+        "labelHu": "Pöttyök összesen",
+        "value": 21,
+        "displayValueHu": "1+2+3+4+5+6 = 21"
+      },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "darab",
+      "explanationHu": "A dobókocka hat lapján összesen 21 pötty van."
+    },
+    {
+      "id": "compare-pok-ember-szem",
+      "gameId": "compare",
+      "promptHu": "Melyiknek van több szeme?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "a-legtobb-pok",
+        "labelHu": "A legtöbb pók",
+        "value": 8,
+        "displayValueHu": "8 szem"
+      },
+      "right": {
+        "id": "ember",
+        "labelHu": "Ember",
+        "value": 2,
+        "displayValueHu": "2 szem"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "szem",
+      "explanationHu": "A legtöbb póknak nyolc szeme van, bár nem mindegyik lát élesen."
+    },
+    {
+      "id": "compare-zaszlok-szinek",
+      "gameId": "compare",
+      "promptHu": "Melyik zászlón van több szín?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "a-magyar-zaszlo",
+        "labelHu": "A magyar zászló",
+        "value": 3,
+        "displayValueHu": "piros, fehér, zöld"
+      },
+      "right": {
+        "id": "az-olasz-zaszlo",
+        "labelHu": "Az olasz zászló",
+        "value": 3,
+        "displayValueHu": "zöld, fehér, piros"
+      },
+      "relation": "equal",
+      "allowEqual": true,
+      "unitHu": "szín",
+      "explanationHu": "Mindkettőn ugyanaz a három szín van: a magyaron vízszintes, az olaszon függőleges csíkokban."
+    },
+    {
+      "id": "compare-hetkoznap-hetvege",
+      "gameId": "compare",
+      "promptHu": "Melyikből van több egy héten?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "hetkoznapok",
+        "labelHu": "Hétköznapok",
+        "value": 5,
+        "displayValueHu": "5 nap"
+      },
+      "right": {
+        "id": "hetvegi-napok",
+        "labelHu": "Hétvégi napok",
+        "value": 2,
+        "displayValueHu": "2 nap"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "nap",
+      "explanationHu": "Hétfőtől péntekig öt hétköznap van, a hétvége két nap."
+    },
+    {
+      "id": "compare-eiffel-orszaghaz",
+      "gameId": "compare",
+      "promptHu": "Melyik a magasabb?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "eiffel-torony",
+        "labelHu": "Eiffel-torony",
+        "value": 330,
+        "displayValueHu": "kb. 330 m"
+      },
+      "right": {
+        "id": "az-orszaghaz",
+        "labelHu": "Az Országház",
+        "value": 96,
+        "displayValueHu": "96 m"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "méter",
+      "explanationHu": "Az Eiffel-torony több mint háromszor olyan magas, mint az Országház kupolája."
+    },
+    {
+      "id": "compare-gepard-lo",
+      "gameId": "compare",
+      "promptHu": "Melyik a gyorsabb?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "gepard",
+        "labelHu": "Gepárd",
+        "value": 110,
+        "displayValueHu": "akár 110 km/h"
+      },
+      "right": {
+        "id": "versenylo",
+        "labelHu": "Versenyló",
+        "value": 70,
+        "displayValueHu": "kb. 70 km/h"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "km/h",
+      "explanationHu": "A gepárd a leggyorsabb szárazföldi állat, de csak rövid ideig bírja ezt a tempót."
+    },
+    {
+      "id": "compare-ujjak",
+      "gameId": "compare",
+      "promptHu": "Melyikből van több?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "ujjak-a-ket-kezeden",
+        "labelHu": "Ujjak a két kezeden",
+        "value": 10,
+        "displayValueHu": "10"
+      },
+      "right": {
+        "id": "labujjak-a-ket-labadon",
+        "labelHu": "Lábujjak a két lábadon",
+        "value": 10,
+        "displayValueHu": "10"
+      },
+      "relation": "equal",
+      "allowEqual": true,
+      "unitHu": "darab",
+      "explanationHu": "Kezeden is, lábadon is öt-öt ujj van, így mindkettőből tíz."
+    },
+    {
+      "id": "compare-pingvin-strucc",
+      "gameId": "compare",
+      "promptHu": "Melyik madár a magasabb?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "csaszarpingvin",
+        "labelHu": "Császárpingvin",
+        "value": 1.1,
+        "displayValueHu": "kb. 1,1 m"
+      },
+      "right": {
+        "id": "strucc",
+        "labelHu": "Strucc",
+        "value": 2.5,
+        "displayValueHu": "akár 2,5 m"
+      },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "méter",
+      "explanationHu": "A császárpingvin a legnagyobb pingvin, de a strucc még a felnőtt embernél is magasabb."
+    },
+    {
+      "id": "compare-nap-hold-tavolsag",
+      "gameId": "compare",
+      "promptHu": "Melyik van messzebb a Földtől?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "hold",
+        "labelHu": "Hold",
+        "value": 384400,
+        "displayValueHu": "kb. 384 ezer km"
+      },
+      "right": {
+        "id": "nap",
+        "labelHu": "Nap",
+        "value": 150000000,
+        "displayValueHu": "kb. 150 millió km"
+      },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "km",
+      "explanationHu": "A Nap körülbelül négyszázszor messzebb van, mint a Hold."
+    },
+    {
+      "id": "compare-sakk-dama",
+      "gameId": "compare",
+      "promptHu": "Melyik játékban van több bábu a játék elején?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "left": {
+        "id": "sakk",
+        "labelHu": "Sakk",
+        "value": 32,
+        "displayValueHu": "32 bábu"
+      },
+      "right": {
+        "id": "dama",
+        "labelHu": "Dáma",
+        "value": 24,
+        "displayValueHu": "24 korong"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "bábu",
+      "explanationHu": "A sakkban mindkét félnek 16, a dámában 12–12 korongja van.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chess",
+        "https://en.wikipedia.org/wiki/English_draughts"
+      ]
+    },
+    {
+      "id": "compare-kartyak",
+      "gameId": "compare",
+      "promptHu": "Melyik pakliban van több lap?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "left": {
+        "id": "magyar-kartya",
+        "labelHu": "Magyar kártya",
+        "value": 32,
+        "displayValueHu": "32 lap"
+      },
+      "right": {
+        "id": "francia-kartya-jokerek-nelkul",
+        "labelHu": "Francia kártya (jokerek nélkül)",
+        "value": 52,
+        "displayValueHu": "52 lap"
+      },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "lap",
+      "explanationHu": "A magyar kártyában négy szín van, színenként nyolc lap; a franciában színenként tizenhárom.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/German-suited_playing_cards",
+        "https://en.wikipedia.org/wiki/Standard_52-card_deck"
+      ]
+    },
+    {
+      "id": "compare-pok-rak",
+      "gameId": "compare",
+      "promptHu": "Melyiknek van több lába?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "left": {
+        "id": "pok",
+        "labelHu": "Pók",
+        "value": 8,
+        "displayValueHu": "8 láb"
+      },
+      "right": {
+        "id": "folyami-rak",
+        "labelHu": "Folyami rák",
+        "value": 10,
+        "displayValueHu": "10 láb"
+      },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "láb",
+      "explanationHu": "A rák a tízlábú rákok közé tartozik: az ollói is lábak.",
+      "sources": ["https://en.wikipedia.org/wiki/Spider", "https://en.wikipedia.org/wiki/Decapoda"]
+    },
+    {
+      "id": "compare-polip-tintahal",
+      "gameId": "compare",
+      "promptHu": "Melyiknek van több karja?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "left": {
+        "id": "polip",
+        "labelHu": "Polip",
+        "value": 8,
+        "displayValueHu": "8 kar"
+      },
+      "right": {
+        "id": "tintahal",
+        "labelHu": "Tintahal",
+        "value": 10,
+        "displayValueHu": "8 kar + 2 fogókar"
+      },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "kar",
+      "explanationHu": "A polipnak nyolc karja van, a tintahalnak nyolc karja és két hosszabb fogókarja.",
+      "sources": ["https://en.wikipedia.org/wiki/Octopus", "https://en.wikipedia.org/wiki/Squid"]
+    },
+    {
+      "id": "compare-fogak",
+      "gameId": "compare",
+      "promptHu": "Melyikből van több?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "left": {
+        "id": "tejfogak",
+        "labelHu": "Tejfogak",
+        "value": 20,
+        "displayValueHu": "20 fog"
+      },
+      "right": {
+        "id": "marado-fogak",
+        "labelHu": "Maradó fogak",
+        "value": 32,
+        "displayValueHu": "32 fog, a bölcsességfogakkal"
+      },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "fog",
+      "explanationHu": "A gyerekeknek 20 tejfoguk van, a felnőtteknek a bölcsességfogakkal együtt 32 foguk.",
+      "sources": ["https://en.wikipedia.org/wiki/Human_tooth"]
+    },
+    {
+      "id": "compare-zaszlo-csillagok",
+      "gameId": "compare",
+      "promptHu": "Melyik zászlón van több csillag?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "left": {
+        "id": "az-egyesult-allamok-zaszlaja",
+        "labelHu": "Az Egyesült Államok zászlaja",
+        "value": 50,
+        "displayValueHu": "50 csillag"
+      },
+      "right": {
+        "id": "az-europai-unio-zaszlaja",
+        "labelHu": "Az Európai Unió zászlaja",
+        "value": 12,
+        "displayValueHu": "12 csillag"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "csillag",
+      "explanationHu": "Az amerikai zászló csillagai a tagállamokat jelölik; az uniós zászló tizenkét csillaga a teljességet jelképezi.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flag_of_the_United_States",
+        "https://en.wikipedia.org/wiki/Flag_of_Europe"
+      ]
+    },
+    {
+      "id": "compare-abc",
+      "gameId": "compare",
+      "promptHu": "Melyik ábécében van több betű?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "left": {
+        "id": "magyar-abece",
+        "labelHu": "Magyar ábécé",
+        "value": 44,
+        "displayValueHu": "44 betű"
+      },
+      "right": {
+        "id": "angol-abece",
+        "labelHu": "Angol ábécé",
+        "value": 26,
+        "displayValueHu": "26 betű"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "betű",
+      "explanationHu": "A magyar ábécében a kettős betűk (pl. cs, gy, sz) és az ékezetes betűk is külön betűnek számítanak.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hungarian_alphabet",
+        "https://en.wikipedia.org/wiki/English_alphabet"
+      ]
+    },
+    {
+      "id": "compare-megyek-keruletek",
+      "gameId": "compare",
+      "promptHu": "Melyikből van több?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "left": {
+        "id": "megyek-magyarorszagon",
+        "labelHu": "Megyék Magyarországon",
+        "value": 19,
+        "displayValueHu": "19 megye"
+      },
+      "right": {
+        "id": "keruletek-budapesten",
+        "labelHu": "Kerületek Budapesten",
+        "value": 23,
+        "displayValueHu": "23 kerület"
+      },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "darab",
+      "explanationHu": "Magyarországnak 19 megyéje van, Budapest pedig 23 kerületre oszlik.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Counties_of_Hungary",
+        "https://en.wikipedia.org/wiki/List_of_districts_in_Budapest"
+      ]
+    },
+    {
+      "id": "compare-everest-repulo",
+      "gameId": "compare",
+      "promptHu": "Melyik van magasabban?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "left": {
+        "id": "a-mount-everest-csucsa",
+        "labelHu": "A Mount Everest csúcsa",
+        "value": 8849,
+        "displayValueHu": "8849 m"
+      },
+      "right": {
+        "id": "egy-utasszallito-repulo-utazomagassaga",
+        "labelHu": "Egy utasszállító repülő utazómagassága",
+        "value": 11000,
+        "displayValueHu": "kb. 10–12 km"
+      },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "méter",
+      "explanationHu": "Az utasszállító gépek általában 10–12 kilométer magasan repülnek, a Mount Everest felett.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mount_Everest",
+        "https://en.wikipedia.org/wiki/Cruise_(aeronautics)"
+      ]
+    },
+    {
+      "id": "compare-budapest-becs",
+      "gameId": "compare",
+      "promptHu": "Melyik városban élnek többen?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "left": {
+        "id": "budapest",
+        "labelHu": "Budapest",
+        "value": 1700000,
+        "displayValueHu": "kb. 1,7 millió"
+      },
+      "right": {
+        "id": "becs",
+        "labelHu": "Bécs",
+        "value": 2000000,
+        "displayValueHu": "kb. 2 millió"
+      },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "lakos",
+      "explanationHu": "Bécs lakossága az utóbbi években átlépte a kétmilliót, így megelőzte Budapestet.",
+      "sources": ["https://en.wikipedia.org/wiki/Budapest", "https://en.wikipedia.org/wiki/Vienna"]
+    },
+    {
+      "id": "compare-maraton-balaton",
+      "gameId": "compare",
+      "promptHu": "Melyik a hosszabb?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "left": {
+        "id": "egy-maratoni-futas",
+        "labelHu": "Egy maratoni futás",
+        "value": 42.195,
+        "displayValueHu": "42,195 km"
+      },
+      "right": {
+        "id": "a-balaton-hossza",
+        "labelHu": "A Balaton hossza",
+        "value": 77,
+        "displayValueHu": "kb. 77 km"
+      },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "kilométer",
+      "explanationHu": "A Balaton hosszában majdnem két maratont kellene lefutni.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Marathon",
+        "https://en.wikipedia.org/wiki/Lake_Balaton"
+      ]
+    },
+    {
+      "id": "compare-hu-szlovakia",
+      "gameId": "compare",
+      "promptHu": "Melyik ország területe nagyobb?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "left": {
+        "id": "magyarorszag",
+        "labelHu": "Magyarország",
+        "value": 93030,
+        "displayValueHu": "kb. 93 ezer km²"
+      },
+      "right": {
+        "id": "szlovakia",
+        "labelHu": "Szlovákia",
+        "value": 49035,
+        "displayValueHu": "kb. 49 ezer km²"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "km²",
+      "explanationHu": "Magyarország majdnem kétszer akkora, mint Szlovákia.",
+      "sources": ["https://en.wikipedia.org/wiki/Hungary", "https://en.wikipedia.org/wiki/Slovakia"]
+    },
+    {
+      "id": "compare-kekes-burdzs",
+      "gameId": "compare",
+      "promptHu": "Melyik a nagyobb szám?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "left": {
+        "id": "a-kekes-magassaga-a-tengerszint-felett",
+        "labelHu": "A Kékes magassága a tengerszint felett",
+        "value": 1014,
+        "displayValueHu": "1014 m"
+      },
+      "right": {
+        "id": "a-burdzs-kalifa-magassaga-a-talpatol",
+        "labelHu": "A Burdzs Kalifa magassága a talpától",
+        "value": 828,
+        "displayValueHu": "828 m"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "méter",
+      "explanationHu": "A világ legmagasabb épülete is alacsonyabb, mint amilyen magasan a Kékes csúcsa van a tenger felett.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kékes",
+        "https://en.wikipedia.org/wiki/Burj_Khalifa"
+      ]
+    },
+    {
+      "id": "compare-gepard-autopalya",
+      "gameId": "compare",
+      "promptHu": "Melyik a gyorsabb?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "left": {
+        "id": "gepard-a-leggyorsabb-vagtajaban",
+        "labelHu": "Gepárd a leggyorsabb vágtájában",
+        "value": 110,
+        "displayValueHu": "kb. 100–120 km/h"
+      },
+      "right": {
+        "id": "auto-a-magyar-autopalyan-a-megengedett-legnagyobb-sebesseggel",
+        "labelHu": "Autó a magyar autópályán, a megengedett legnagyobb sebességgel",
+        "value": 130,
+        "displayValueHu": "130 km/h"
+      },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "km/h",
+      "explanationHu": "Egy szabályosan haladó autó az autópályán gyorsabb a gepárdnál.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cheetah",
+        "https://en.wikipedia.org/wiki/Speed_limits_in_Hungary"
+      ]
+    },
+    {
+      "id": "compare-holdraszallas-rubik",
+      "gameId": "compare",
+      "promptHu": "Melyik évszám a későbbi?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "left": {
+        "id": "az-elso-holdraszallas",
+        "labelHu": "Az első holdraszállás",
+        "value": 1969,
+        "displayValueHu": "1969"
+      },
+      "right": {
+        "id": "a-rubik-kocka-feltalalasa",
+        "labelHu": "A Rubik-kocka feltalálása",
+        "value": 1974,
+        "displayValueHu": "1974"
+      },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "év",
+      "explanationHu": "Az ember 1969-ben lépett a Holdra, Rubik Ernő öt évvel később készítette el a kockát.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Apollo_11",
+        "https://en.wikipedia.org/wiki/Rubik's_Cube"
+      ]
+    },
+    {
+      "id": "compare-titanic-focipalya",
+      "gameId": "compare",
+      "promptHu": "Melyik a hosszabb?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "left": {
+        "id": "a-titanic",
+        "labelHu": "A Titanic",
+        "value": 269,
+        "displayValueHu": "kb. 269 m"
+      },
+      "right": {
+        "id": "egy-labdarugopalya",
+        "labelHu": "Egy labdarúgópálya",
+        "value": 105,
+        "displayValueHu": "kb. 105 m"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "méter",
+      "explanationHu": "A Titanic hosszabb volt, mint két és fél focipálya egymás után.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Titanic",
+        "https://en.wikipedia.org/wiki/Football_pitch"
+      ]
+    },
+    {
+      "id": "compare-elefant-ember-vemhesseg",
+      "gameId": "compare",
+      "promptHu": "Melyik baba fejlődik tovább az anyja hasában?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "left": {
+        "id": "afrikai-elefant",
+        "labelHu": "Afrikai elefánt",
+        "value": 22,
+        "displayValueHu": "kb. 22 hónap"
+      },
+      "right": {
+        "id": "ember",
+        "labelHu": "Ember",
+        "value": 9,
+        "displayValueHu": "kb. 9 hónap"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "hónap",
+      "explanationHu": "Az elefántborjú majdnem két évig fejlődik, mielőtt megszületik.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/African_bush_elephant",
+        "https://en.wikipedia.org/wiki/Pregnancy"
+      ]
+    },
+    {
+      "id": "compare-zongora-kartya",
+      "gameId": "compare",
+      "promptHu": "Melyikből van több?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "left": {
+        "id": "zongora-feher-billentyuk",
+        "labelHu": "Fehér billentyűk egy normál zongorán",
+        "value": 52,
+        "displayValueHu": "52 fehér billentyű"
+      },
+      "right": {
+        "id": "lapok-a-francia-kartyaban-jokerek-nelkul",
+        "labelHu": "Lapok a francia kártyában (jokerek nélkül)",
+        "value": 52,
+        "displayValueHu": "52 lap"
+      },
+      "relation": "equal",
+      "allowEqual": true,
+      "unitHu": "darab",
+      "explanationHu": "Egy normál, 88 billentyűs zongorán 52 fehér és 36 fekete billentyű van, a francia kártyapakliban pedig szintén 52 lap.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Piano",
+        "https://en.wikipedia.org/wiki/Standard_52-card_deck"
+      ]
+    },
+    {
+      "id": "compare-macska-ember-alvas",
+      "gameId": "compare",
+      "promptHu": "Ki alszik többet egy nap?",
+      "difficulty": "easy",
+      "tags": ["development"],
+      "left": {
+        "id": "macska",
+        "labelHu": "Macska",
+        "value": 15,
+        "displayValueHu": "kb. 12–16 óra"
+      },
+      "right": {
+        "id": "felnott-ember",
+        "labelHu": "Felnőtt ember",
+        "value": 8,
+        "displayValueHu": "kb. 7–9 óra"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "óra",
+      "explanationHu": "A macska a nap nagyobb részét átalussza vagy átszunyókálja.",
+      "sources": ["https://en.wikipedia.org/wiki/Cat", "https://en.wikipedia.org/wiki/Sleep"]
+    },
+    {
+      "id": "compare-hu-portugalia",
+      "gameId": "compare",
+      "promptHu": "Melyik ország területe nagyobb?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "left": {
+        "id": "magyarorszag",
+        "labelHu": "Magyarország",
+        "value": 93030,
+        "displayValueHu": "kb. 93 030 km²"
+      },
+      "right": {
+        "id": "portugalia-szigetekkel",
+        "labelHu": "Portugália (szigetekkel)",
+        "value": 92230,
+        "displayValueHu": "kb. 92 230 km²"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "km²",
+      "explanationHu": "Nagyon szoros: Magyarország alig 800 km²-rel nagyobb Portugáliánál.",
+      "sources": ["https://en.wikipedia.org/wiki/Hungary", "https://en.wikipedia.org/wiki/Portugal"]
+    },
+    {
+      "id": "compare-nyakcsigolya",
+      "gameId": "compare",
+      "promptHu": "Melyiknek van több nyakcsigolyája?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "left": {
+        "id": "ember",
+        "labelHu": "Ember",
+        "value": 7,
+        "displayValueHu": "7 csigolya"
+      },
+      "right": {
+        "id": "zsiraf",
+        "labelHu": "Zsiráf",
+        "value": 7,
+        "displayValueHu": "7 csigolya"
+      },
+      "relation": "equal",
+      "allowEqual": true,
+      "unitHu": "csigolya",
+      "explanationHu": "A zsiráfnak is csak hét nyakcsigolyája van, csak azok sokkal hosszabbak.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Giraffe",
+        "https://en.wikipedia.org/wiki/Cervical_vertebrae"
+      ]
+    },
+    {
+      "id": "compare-kez-labfej",
+      "gameId": "compare",
+      "promptHu": "Melyikben van több csont?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "left": {
+        "id": "egy-kezben-a-csukloval",
+        "labelHu": "Egy kézben (a csuklóval)",
+        "value": 27,
+        "displayValueHu": "27 csont"
+      },
+      "right": {
+        "id": "egy-labfejben",
+        "labelHu": "Egy lábfejben",
+        "value": 26,
+        "displayValueHu": "26 csont"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "csont",
+      "explanationHu": "Nagyon szoros: a kézben 27, a lábfejben 26 csont van.",
+      "sources": ["https://en.wikipedia.org/wiki/Hand", "https://en.wikipedia.org/wiki/Foot"]
+    },
+    {
+      "id": "compare-zongora-csillagkep",
+      "gameId": "compare",
+      "promptHu": "Melyikből van több?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "left": {
+        "id": "billentyuk-egy-zongoran",
+        "labelHu": "Billentyűk egy zongorán",
+        "value": 88,
+        "displayValueHu": "88 billentyű"
+      },
+      "right": {
+        "id": "hivatalos-csillagkepek-az-egen",
+        "labelHu": "Hivatalos csillagképek az égen",
+        "value": 88,
+        "displayValueHu": "88 csillagkép"
+      },
+      "relation": "equal",
+      "allowEqual": true,
+      "unitHu": "darab",
+      "explanationHu": "A modern zongorának 88 billentyűje van, és a csillagászok is pontosan 88 csillagképet tartanak számon.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Piano",
+        "https://en.wikipedia.org/wiki/Constellation"
+      ]
+    },
+    {
+      "id": "compare-everest-mariana",
+      "gameId": "compare",
+      "promptHu": "Melyik a nagyobb?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "left": {
+        "id": "a-mount-everest-magassaga",
+        "labelHu": "A Mount Everest magassága",
+        "value": 8849,
+        "displayValueHu": "8849 m"
+      },
+      "right": {
+        "id": "a-mariana-arok-legmelyebb-pontja",
+        "labelHu": "A Mariana-árok legmélyebb pontja",
+        "value": 10935,
+        "displayValueHu": "kb. 10 900 m"
+      },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "méter",
+      "explanationHu": "Ha a Mount Everestet a Mariana-árok aljára tennék, a csúcsa is bő két kilométerrel a víz alatt lenne.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mount_Everest",
+        "https://en.wikipedia.org/wiki/Challenger_Deep"
+      ]
+    },
+    {
+      "id": "compare-viz-test-fold",
+      "gameId": "compare",
+      "promptHu": "Melyik arány a nagyobb?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "left": {
+        "id": "viz-az-emberi-testben",
+        "labelHu": "Víz az emberi testben",
+        "value": 60,
+        "displayValueHu": "kb. 60%"
+      },
+      "right": {
+        "id": "a-fold-felszinebol-viz-boritotta-resz",
+        "labelHu": "A Föld felszínéből víz borította rész",
+        "value": 71,
+        "displayValueHu": "kb. 71%"
+      },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "százalék",
+      "explanationHu": "A testünk nagyjából 60 százaléka víz, a Föld felszínének 71 százalékát víz borítja.",
+      "sources": ["https://en.wikipedia.org/wiki/Body_water", "https://en.wikipedia.org/wiki/Earth"]
+    },
+    {
+      "id": "compare-napfeny-felido",
+      "gameId": "compare",
+      "promptHu": "Melyik tart tovább?",
+      "difficulty": "medium",
+      "tags": ["development"],
+      "left": {
+        "id": "amig-a-nap-fenye-a-foldre-er",
+        "labelHu": "Amíg a Nap fénye a Földre ér",
+        "value": 500,
+        "displayValueHu": "kb. 8 perc 20 mp"
+      },
+      "right": {
+        "id": "egy-focimeccs-felideje",
+        "labelHu": "Egy focimeccs félideje",
+        "value": 2700,
+        "displayValueHu": "45 perc"
+      },
+      "relation": "right",
+      "allowEqual": true,
+      "unitHu": "másodperc",
+      "explanationHu": "A napfény 8 perc 20 másodperc alatt ér ide, ez sokkal rövidebb egy félidőnél.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sunlight",
+        "https://en.wikipedia.org/wiki/Association_football"
+      ]
+    },
+    {
+      "id": "compare-mars-fold-holdak",
+      "gameId": "compare",
+      "promptHu": "Melyik bolygónak van több holdja?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "left": {
+        "id": "mars",
+        "labelHu": "Mars",
+        "value": 2,
+        "displayValueHu": "2 hold"
+      },
+      "right": {
+        "id": "fold",
+        "labelHu": "Föld",
+        "value": 1,
+        "displayValueHu": "1 hold"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "hold",
+      "explanationHu": "A Marsnak két apró holdja van: a Phobosz és a Deimosz.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Moons_of_Mars",
+        "https://en.wikipedia.org/wiki/Moon"
+      ]
+    },
+    {
+      "id": "compare-budapest-praga",
+      "gameId": "compare",
+      "promptHu": "Melyik városban élnek többen?",
+      "difficulty": "hard",
+      "tags": ["development"],
+      "left": {
+        "id": "budapest",
+        "labelHu": "Budapest",
+        "value": 1700000,
+        "displayValueHu": "kb. 1,7 millió"
+      },
+      "right": {
+        "id": "praga",
+        "labelHu": "Prága",
+        "value": 1380000,
+        "displayValueHu": "kb. 1,4 millió"
+      },
+      "relation": "left",
+      "allowEqual": true,
+      "unitHu": "lakos",
+      "explanationHu": "Budapestnek több lakosa van, mint Prágának.",
+      "sources": ["https://en.wikipedia.org/wiki/Budapest", "https://en.wikipedia.org/wiki/Prague"]
     }
   ]
 }

@@ -106,12 +106,40 @@ test('on-screen answers can be marked for ordering, comparison and truth rounds'
 });
 
 test('setup fits the TV and offers a shorter session when content runs out', async ({ page }) => {
-  await openSetup(page, { games: ['Figyeltél?'], rounds: 20 });
-  await page.getByRole('button', { name: /Gyerek/ }).click();
-  await expect(page.getByRole('status')).toContainText('körös lesz a játék');
-  await expect(page.getByRole('button', { name: /^Játék indítása \(\d+ kör\)$/ })).toBeEnabled();
+  // Every bundled game has 20+ prompts per level, so the short pool comes from a custom pack
+  // that replaces the bundled true-or-false pack.
+  const claim = (id: string, claimHu: string, isTrue: boolean) => ({
+    id: `teszt-${id}`,
+    gameId: 'truth',
+    promptHu: 'Igaz ez az állítás, vagy kamu?',
+    difficulty: 'easy',
+    tags: [],
+    claimHu,
+    isTrue,
+    explanationHu: 'Tesztállítás.',
+    sources: [],
+  });
+  const customContent = {
+    disabledPackIds: ['truth-development'],
+    packs: [
+      {
+        schemaVersion: 1,
+        id: 'teszt-rovid',
+        titleHu: 'Rövid tesztcsomag',
+        assets: [],
+        questions: [
+          claim('nap', 'A Nap egy csillag.', true),
+          claim('hold', 'A Hold sajtból van.', false),
+          claim('viz', 'A víz 100 °C-on forr a tengerszinten.', true),
+        ],
+      },
+    ],
+  };
+  await openSetup(page, { games: ['Igaz vagy kamu?'], rounds: 20, customContent });
+  await expect(page.getByRole('status')).toContainText('3 körös lesz a játék');
+  await expect(page.getByRole('button', { name: 'Játék indítása (3 kör)' })).toBeEnabled();
 
-  await page.getByRole('button', { name: /^Figyeltél\?/ }).click();
+  await page.getByRole('button', { name: /^Igaz vagy kamu\?/ }).click();
   await expect(page.getByRole('status')).toContainText('Válasszatok legalább egy játékot!');
   await expect(page.getByRole('button', { name: /^Játék indítása/ })).toBeDisabled();
 
